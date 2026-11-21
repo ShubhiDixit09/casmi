@@ -8,3 +8,8 @@ Experiment archive for the Kaggle small-molecule identification competition. The
 - [E003 offline evaluator and coverage probe](experiments/e003/README.md)
 
 The ledger records each candidate, saved version, submission status, evidence and decision. Add newly verified results to the same entry. Kaggle hosts the upstream forks, competition inputs and run logs. This archive contains original experiment code, aggregate results, and links to those artifacts.
+
+
+## Notebook visibility preference
+
+User instruction recorded 2026-11-21. Create and publish every future Kaggle notebook as public, including experiment, validation and diagnostic notebooks. Verify public visibility when saving each new notebook.
