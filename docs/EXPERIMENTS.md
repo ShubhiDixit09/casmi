@@ -76,3 +76,10 @@ V1/script372162146 succeeded in 1997.3 seconds on dual T4. execution_receipt.jso
 After the documented diagnostic HOLD, the user explicitly instructed continued execution and submission. Submitted the existing public E004 V1/script372162146, output submission.csv, through Kaggle's notebook submission workflow. Native competition Submissions confirmed a new E004 entry as **Notebook Running**. This consumes one scoring slot. No new code version was introduced. Kaggle reruns the notebook with the hidden dataset; the saved smoke CSV is not uploaded as a standalone prediction file.
 
 Submission description discloses zero qualifying visible hits/vetoes and no validated MRR gain. This renewed exploratory action supersedes the earlier hold decision for this one run. E002 remains confirmed at 0.495. E003 still showed Notebook Running (approximately five hours after entry) at this check despite its completed saved notebook. E004 score and hidden proposal yield remain pending. Existing final selections were preserved.
+
+
+## Hidden scoring check — 2026-11-21 approximately 21:42 IST
+
+Refreshed the signed-in native competition [Submissions page](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/submissions). **E003 V1/script372155937 Succeeded with public score 0.495**, matching the confirmed E002 V1/script372067903 control (delta 0.000 at displayed precision). This is hidden scoring success, distinct from the previously completed saved commit. Proposal count, detailed hidden runtime and affected rankings were not exposed by this listing; equal displayed scores do not establish identical predictions.
+
+**E004 V1/script372162146 remains Notebook Running**, listed approximately 26 minutes after submission. Its earlier 1997.3-second success applies only to the saved 12-molecule smoke diagnostic and is not a hidden scoring result. No E004 score is available yet. No submissions, reruns, final selections or unrelated jobs were changed. Keep the existing read-only checker enabled until E004 reaches a terminal outcome, then disable it.
