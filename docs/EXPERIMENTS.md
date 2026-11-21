@@ -69,3 +69,10 @@ Refreshed native Kaggle pages. E004 V1 remains Queued for dual T4 with 0 B outpu
 ## E004 terminal diagnostic decision — 2026-11-21 approximately 21:00 IST
 
 V1/script372162146 succeeded in 1997.3 seconds on dual T4. execution_receipt.json confirms 12 real molecules, is_full_run=false, with 388 other rows filled by placeholders. The external overlay found zero hits and made zero promotions; e004_audit.json records zero vetoes and an empty trace list. **HOLD, no E004 leaderboard submission.** No real affected candidate satisfies the exploratory submission condition. No paired independent MRR or gain was measured. The inherited P5 tail kept its parent file after a 12-versus-400 smoke-ID assertion, so full P5 execution is also unverified by this diagnostic. See [detailed result](https://github.com/ShubhiDixit09/casmi/blob/main/experiments/e004/RESULT.md) and observed JSON receipts. E002 remains 0.495; E003 remains pending. The E004 checker is paused after the hold decision.
+
+
+## E004 exploratory submission on renewed instruction — 2026-11-21
+
+After the documented diagnostic HOLD, the user explicitly instructed continued execution and submission. Submitted the existing public E004 V1/script372162146, output submission.csv, through Kaggle's notebook submission workflow. Native competition Submissions confirmed a new E004 entry as **Notebook Running**. This consumes one scoring slot. No new code version was introduced. Kaggle reruns the notebook with the hidden dataset; the saved smoke CSV is not uploaded as a standalone prediction file.
+
+Submission description discloses zero qualifying visible hits/vetoes and no validated MRR gain. This renewed exploratory action supersedes the earlier hold decision for this one run. E002 remains confirmed at 0.495. E003 still showed Notebook Running (approximately five hours after entry) at this check despite its completed saved notebook. E004 score and hidden proposal yield remain pending. Existing final selections were preserved.
