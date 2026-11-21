@@ -249,15 +249,25 @@ def evaluate(baseline, labels, queries, index, *, fold_safe=False, key=connectiv
     return report, pd.DataFrame(details)
 
 
+def view_id(value):
+    if isinstance(value, (list, tuple, np.ndarray)):
+        energies = sorted({float(item) for item in value if item is not None
+                           and math.isfinite(float(item))})
+        return ','.join(format(item, '.12g') for item in energies)
+    return '' if pd.isna(value) else str(value)
+
+
 def load_queries(path, *, view_column):
-    frame = pd.read_parquet(path)
+    columns = ['molecule_id', 'ms2_mzs', 'ms2_normalized_intensities',
+               'precursor_mz', 'adduct']
+    frame = pd.read_parquet(path, columns=list(dict.fromkeys([*columns, view_column])))
     result = defaultdict(list)
     for i, row in enumerate(frame.itertuples(index=False)):
-        view = getattr(row, view_column)
+        view = view_id(getattr(row, view_column))
         result[str(row.molecule_id)].append(spectrum(
             row.ms2_mzs, row.ms2_normalized_intensities, row.precursor_mz,
             row.adduct, f'query-row:{i}',
-            '' if pd.isna(view) else view))
+            view))
     return result
 
 
