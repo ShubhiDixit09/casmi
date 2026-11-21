@@ -54,3 +54,8 @@ Local checks passed under RDKit 2026.03.3, including synthetic mismatch through 
 ## Status check — 2026-11-21 approximately 16:50 IST
 
 Native signed-in Kaggle Submissions confirms E002 V1/script372067903 **Succeeded, public score 0.495**. This is now our measured personal control, matching its upstream historical score. The listing shows submitted approximately six hours earlier; exact execution duration was not exposed in this check. E003 V1/script372155937 remains Notebook Running, posted approximately one hour earlier. E004 V1/script372162146 remains Queued for dual T4, output 0 B, posted approximately thirty minutes earlier. No diagnostic output exists yet to inspect and no E004 scoring slot was used. Continuation remains pending the worker. Chrome extension access was unavailable in this scheduled check; the existing signed-in cloud browser supplied the native Kaggle evidence. No jobs or final selections were changed.
+
+
+## Status check — 2026-11-21 approximately 17:24 IST
+
+Native Kaggle evidence remains E002 Succeeded, public 0.495; E003 Notebook Running; E004 V1/script372162146 Queued, dual T4, output 0 B. E004's Share control now explicitly shows public visibility, consistent with the latest user preference. No new notebook, submission or selection was created. Real candidate traces, processed-ID receipts and paired validation remain unavailable until execution. Continue waiting for the existing run.
