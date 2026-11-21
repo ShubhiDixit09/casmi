@@ -64,3 +64,8 @@ Native Kaggle evidence remains E002 Succeeded, public 0.495; E003 Notebook Runni
 ## Status check — 2026-11-21 approximately 18:09 IST
 
 Refreshed native Kaggle pages. E004 V1 remains Queued for dual T4 with 0 B output. E003 remains Notebook Running, posted approximately two hours earlier. E002 remains Succeeded at 0.495. No new outputs to evaluate, no new scoring submission and no jobs or final selections changed. The external worker queue remains the current dependency; the continuation check stays enabled.
+
+
+## E004 terminal diagnostic decision — 2026-11-21 approximately 21:00 IST
+
+V1/script372162146 succeeded in 1997.3 seconds on dual T4. execution_receipt.json confirms 12 real molecules, is_full_run=false, with 388 other rows filled by placeholders. The external overlay found zero hits and made zero promotions; e004_audit.json records zero vetoes and an empty trace list. **HOLD, no E004 leaderboard submission.** No real affected candidate satisfies the exploratory submission condition. No paired independent MRR or gain was measured. The inherited P5 tail kept its parent file after a 12-versus-400 smoke-ID assertion, so full P5 execution is also unverified by this diagnostic. See [detailed result](https://github.com/ShubhiDixit09/casmi/blob/main/experiments/e004/RESULT.md) and observed JSON receipts. E002 remains 0.495; E003 remains pending. The E004 checker is paused after the hold decision.
