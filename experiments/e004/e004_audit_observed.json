@@ -1,0 +1,17 @@
+{
+  "version": "e004-1",
+  "enabled": true,
+  "pipeline_done": true,
+  "adduct_counts": {
+    "[M+H]+": 959,
+    "[M-H]-": 193,
+    "[M+CH2O2-H]-": 31,
+    "[M+Na]+": 22,
+    "[M+NH4]+": 4,
+    "[M+K]+": 2,
+    "[M+Cl]-": 2
+  },
+  "molecules": 400,
+  "records": [],
+  "vetoes": 0
+}
