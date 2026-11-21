@@ -13,9 +13,12 @@ refs = next(path for path in root.rglob('ext_meta.parquet')
 source = pq.ParquetFile(train)
 columns = source.schema_arrow.names
 print('Train fields:', columns)
+id_column = 'molecule_id' if 'molecule_id' in columns else 'inchikey14'
 views = [name for name in columns
          if any(term in name.lower() for term in ('collision_energy', 'acquisition'))]
-cols = ['molecule_id', 'adduct', 'precursor_mz', 'ms2_mzs',
+if 'collision_energy_ev' in views:
+    views = ['collision_energy_ev']
+cols = [id_column, 'adduct', 'precursor_mz', 'ms2_mzs',
         'ms2_normalized_intensities', *views]
 reference = pq.read_table(refs, columns=['adduct', 'precursor_mz']).to_pandas()
 reference['adduct'] = reference.adduct.str.strip().str.replace(' ', '', regex=False)
@@ -26,10 +29,12 @@ molecules = set()
 observations = {}
 for batch in source.iter_batches(batch_size=8192, columns=cols):
     for row in batch.to_pylist():
-        mid = row['molecule_id']
+        mid = row[id_column]
+        if mid is None:
+            continue
         molecules.add(mid)
         prec = row['precursor_mz']
-        if not prec or not np.isfinite(prec) or row['ms2_mzs'] is None:
+        if not prec or not np.isfinite(prec) or row['ms2_mzs'] is None or row['ms2_normalized_intensities'] is None:
             continue
         mz = np.asarray(row['ms2_mzs'], float)
         intensity = np.asarray(row['ms2_normalized_intensities'], float)
@@ -38,11 +43,17 @@ for batch in source.iter_batches(batch_size=8192, columns=cols):
         if good.sum() < 4:
             continue
         adduct = str(row['adduct']).strip().replace(' ', '')
+        if adduct not in {'[M+H]+', '[M+Na]+', '[M+K]+', '[M+NH4]+', '[M-H]-', '[M+HCOO]-'}:
+            continue
         library = masses.get(adduct)
         covered = bool(library is not None and
                        np.searchsorted(library, prec*(1-1e-5)) <
                        np.searchsorted(library, prec*(1+1e-5), side='right'))
-        view = tuple(str(row[key]) for key in views if row[key] is not None)
+        view = tuple(
+            str(sorted({float(v) for v in row[key] if v is not None and np.isfinite(v)}))
+            if isinstance(row[key], list) else str(row[key])
+            for key in views if row[key] is not None and row[key] != []
+        )
         if not view:
             continue
         order = np.argsort(mz[good])
