@@ -28,3 +28,8 @@ Wait for the diagnostic worker, inspect logs and audit files, then follow docs/E
 E002 and E003 were both still Notebook Running at the start of this execution, with no account score available. E003's event also appeared queued. Avoid interpreting that display as successful inference.
 
 An hourly continuation check has been scheduled for up to twelve checks. It should recover this notebook, inspect results, fix recoverable failures and follow the existing conditional submission instructions. Disable it upon completion or a concrete blocker requiring user action.
+
+
+## E004 terminal diagnostic decision — 2026-11-21 approximately 21:00 IST
+
+V1/script372162146 succeeded in 1997.3 seconds on dual T4. execution_receipt.json confirms 12 real molecules, is_full_run=false, with 388 other rows filled by placeholders. The external overlay found zero hits and made zero promotions; e004_audit.json records zero vetoes and an empty trace list. **HOLD, no E004 leaderboard submission.** No real affected candidate satisfies the exploratory submission condition. No paired independent MRR or gain was measured. The inherited P5 tail kept its parent file after a 12-versus-400 smoke-ID assertion, so full P5 execution is also unverified by this diagnostic. See [detailed result](https://github.com/ShubhiDixit09/casmi/blob/main/experiments/e004/RESULT.md) and observed JSON receipts. E002 remains 0.495; E003 remains pending. The E004 checker is paused after the hold decision.
