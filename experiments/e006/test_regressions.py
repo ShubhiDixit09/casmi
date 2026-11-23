@@ -43,3 +43,15 @@ class LocalizationRegression(unittest.TestCase):
         reference = [Peak(100,1,(frozenset({0}),))]
         result = score_sites([Peak(100,1),Peak(116,1)],reference,16,[0])
         self.assertEqual(result['matched_peaks'],1)
+
+class AtomMappingRegression(unittest.TestCase):
+    def test_single_substitution_and_same_structure(self):
+        from atom_mapping import single_edit_sites
+        self.assertEqual(single_edit_sites('c1ccccc1','c1ccccc1'),[])
+        self.assertTrue(single_edit_sites('CCCO','CCCOC'))
+
+    def test_precise_reference_annotation(self):
+        from atom_mapping import annotate_reference,fragment_atoms,PROTON
+        mass,atoms=fragment_atoms('CCCO')[0]
+        peaks=annotate_reference('CCCO',[mass+PROTON],[1.0],'[M+H]+')
+        self.assertIn(atoms,peaks[0].assignments)
