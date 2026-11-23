@@ -26,3 +26,11 @@ The panel_audit.json explicitly states public_pretraining_overlap UNKNOWN and fu
 No challenger has been trained on a qualifying real cache. No official scoring slot was used for E006. A full-path validation result and a score improvement remain unverified.
 
 Run local regression checks with `python -m unittest discover -s experiments/e006 -p test_regressions.py -v`.
+
+## Continued execution on 24 November IST
+
+Added replay.py to route the archived final writer to an explicit external query directory. The only source adaptations are competition-file routing in the outer notebook and two inner source cells. Hashes for the adapted source are regenerated and checked by the inherited runner. The adapter has a regression check that preserves unrelated scoring constants.
+
+An external census found 114 structure keys outside the competition labels, and 62 keys (78 spectra) also outside the attached GNPS and MassBank metadata keys. After supported-adduct and peak-count filtering, an eight-molecule/nine-spectrum routing pilot was launched on dual T4 in the E006 draft. The second engine completed all eight molecules in 614 seconds, and the PubChem channel completed all eight. The main engine remains in progress at this checkpoint. Canonicalized cross-library identity and per-checkpoint pretraining audits remain unverified.
+
+Added bounded single-edit atom mapping, reference fragment atom assignments, acquisition deduplication, precursor/adduct consistency, site scoring with per-molecule time budgets, a shuffled-atom ablation, final ranking cache assembly, and automatic pilot reports. These components are implemented. The end-to-end pilot and the new site-feature integration remain unverified until the running job finishes. Nine targeted local regression checks pass under RDKit 2026.03.3.
