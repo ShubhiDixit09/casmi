@@ -1,5 +1,6 @@
 """Candidate-specific site evidence for compatible single-edit reference pairs."""
 import hashlib
+import time
 import numpy as np
 from rdkit import Chem
 from rdkit.Chem import Descriptors
@@ -10,7 +11,7 @@ from atom_mapping import PROTON
 FEATURE_NAMES=['site_score','site_margin','explained_intensity','informative_peaks','distinct_views']
 
 
-def candidate_features(candidate_smiles,query_views,references,shuffle_seed=None):
+def candidate_features(candidate_smiles,query_views,references,shuffle_seed=None,deadline=None):
     candidate=Chem.MolFromSmiles(candidate_smiles)
     if candidate is None:
         return [None]*4+[0]
@@ -18,6 +19,8 @@ def candidate_features(candidate_smiles,query_views,references,shuffle_seed=None
     evidence=[]
     signatures=set()
     for reference in references[:3]:
+        if deadline is not None and time.monotonic()>=deadline:
+            break
         molecule=Chem.MolFromSmiles(reference['smiles'])
         if molecule is None:
             continue
