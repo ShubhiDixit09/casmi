@@ -9,10 +9,15 @@ PROTON=1.007276466621
 HYDROGEN=1.00782503223
 
 
+@lru_cache(maxsize=4096)
 def single_edit_sites(reference_smiles, candidate_smiles, timeout=2):
     reference=Chem.MolFromSmiles(reference_smiles)
     candidate=Chem.MolFromSmiles(candidate_smiles)
     if reference is None or candidate is None:
+        return []
+    if len(Chem.GetMolFrags(reference))!=1 or len(Chem.GetMolFrags(candidate))!=1:
+        return []
+    if Chem.GetFormalCharge(reference)!=0 or Chem.GetFormalCharge(candidate)!=0:
         return []
     match=rdFMCS.FindMCS([reference,candidate],timeout=timeout,
                         ringMatchesRingOnly=True,completeRingsOnly=True,
