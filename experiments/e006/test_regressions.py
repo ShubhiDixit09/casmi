@@ -28,3 +28,18 @@ class RankingRegression(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class LocalizationRegression(unittest.TestCase):
+    def test_shift_and_unchanged_peaks_select_site(self):
+        from localization import Peak, score_sites
+        reference = [Peak(100,1,(frozenset({0}),)),Peak(200,1,(frozenset({1}),))]
+        query = [Peak(116,1),Peak(200,1)]
+        result = score_sites(query,reference,16,[0,1])
+        self.assertGreater(result['sites']['0']['score'],result['sites']['1']['score'])
+        self.assertEqual(result['matched_peaks'],2)
+
+    def test_single_reference_peak_cannot_vote_twice(self):
+        from localization import Peak, score_sites
+        reference = [Peak(100,1,(frozenset({0}),))]
+        result = score_sites([Peak(100,1),Peak(116,1)],reference,16,[0])
+        self.assertEqual(result['matched_peaks'],1)
