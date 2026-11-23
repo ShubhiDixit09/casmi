@@ -94,9 +94,7 @@ def run(cache, manifest, out):
     rows = [json.loads(line) for line in cache.read_text().splitlines() if line.strip()]
     validate(rows, manifest['feature_names'])
     parts = {s: [r for r in rows if r['split'] == s] for s in ('fit', 'dev', 'locked')}
-    if not all(parts.values()):
-        raise ValueError('Fit, development and locked sets are required')
-    dev = parts['dev']
+    dev = parts['dev'] or rows
     ceiling = np.mean([max([rr(r, promote(r['ordered_keys'], c['key'])) - rr(r, r['ordered_keys']) for c in choices(r)] + [0]) for r in dev])
     ranks = {'rank1': 0, 'rank2_5': 0, 'rank6_25': 0, 'absent': 0}
     for row in dev:
@@ -110,6 +108,9 @@ def run(cache, manifest, out):
                 'p5_executed', 'disabled_parity_verified', 'representative']
     if manifest.get('rdkit') != '2026.03.3' or not all(manifest.get(k) is True for k in required):
         result['reason'] = 'Provenance incomplete; opportunity report only'
+        return result
+    if not all(parts.values()):
+        result['reason'] = 'Opportunity measured; all three independent splits required for fitting'
         return result
     x, y, weights = [], [], []
     for row in parts['fit']:
