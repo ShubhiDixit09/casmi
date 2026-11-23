@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import time
 from pathlib import Path
 
 import numpy as np
@@ -27,7 +28,9 @@ def finite(value):
         return None
 
 
-def build(work,input_root,out):
+def build(work,input_root,out,variant="site"):
+    if variant not in ("site","base","shuffle"):
+        raise ValueError("Unknown feature ablation")
     final=[json.loads(line) for line in (work/'e006_capture/final_candidates.jsonl').read_text().splitlines()]
     labels=pd.read_parquet(work/'e006_comp/labels.parquet').set_index('molecule_id')
     queries=pd.read_parquet(work/'e006_comp/test.parquet')
@@ -57,7 +60,9 @@ def build(work,input_root,out):
         ev=evidence[evidence.molecule_id.astype(str)==mid]
         bykey={str(r.metric_key):r for r in ev.itertuples()}
         order=row['ordered_keys'];leader=bykey.get(order[0]);challengers=[]
-        site_leader=candidate_features(row['smiles'][0],qviews,references)
+        deadline=time.monotonic()+60
+        kwargs=dict(shuffle_seed=20261124 if variant=="shuffle" else None,deadline=deadline)
+        site_leader=candidate_features(row['smiles'][0],qviews,references,**kwargs) if variant!="base" else []
         candidates=dict(zip(order[:10],row['smiles'][:10]))
         for smi in ev.smiles.head(100):
             candidates.setdefault(identity(smi),smi)
@@ -70,7 +75,7 @@ def build(work,input_root,out):
             for name in BASE_FEATURES:
                 a=finite(getattr(candidate,name,None));b=finite(getattr(leader,name,None))
                 base.append(a-b if a is not None and b is not None else None)
-            site=candidate_features(smi,qviews,references)
+            site=candidate_features(smi,qviews,references,**kwargs) if variant!="base" else []
             delta=[a-b if a is not None and b is not None else None for a,b in zip(site,site_leader)]
             challengers.append(dict(key=key,features=base+delta))
         library=pd.to_numeric(ev.get('library_max',pd.Series(dtype=float)),errors='coerce').max()
@@ -79,7 +84,7 @@ def build(work,input_root,out):
     out.mkdir(parents=True,exist_ok=True)
     (out/'cache.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in records))
     manifest=dict(rdkit='2026.03.3',personal_control=.505,target_score=.524,
-                  feature_names=BASE_FEATURES+['delta_'+n for n in FEATURE_NAMES],
+                  feature_names=BASE_FEATURES+(['delta_'+n for n in FEATURE_NAMES] if variant!='base' else []),
                   representative=False,reference_exclusions_verified=False,
                   training_exclusions_verified=False,final_writer_verified=True,
                   p5_executed=True,disabled_parity_verified=False,
@@ -90,5 +95,5 @@ def build(work,input_root,out):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True)
-    p.add_argument('--inputs',type=Path,default=Path('/kaggle/input'));p.add_argument('--out',type=Path,required=True)
-    a=p.parse_args();print(json.dumps(build(a.work,a.inputs,a.out),indent=2))
+    p.add_argument('--inputs',type=Path,default=Path('/kaggle/input'));p.add_argument('--out',type=Path,required=True);p.add_argument('--variant',default='site')
+    a=p.parse_args();print(json.dumps(build(a.work,a.inputs,a.out,a.variant),indent=2))
