@@ -1,6 +1,6 @@
 # Experiment and submission ledger
 
-Last verified 2026-11-21, IST. The original authors' public scores are recorded separately from the scores on this account.
+Last verified 2026-11-24, IST. The original authors' public scores are recorded separately from the scores on this account.
 
 | Experiment | Source and version | Our Kaggle record | Result |
 |---|---|---|---|
@@ -108,3 +108,25 @@ PUBLIC VISIBILITY BLOCKER: Kaggle requires a saved version before making a new n
 Refreshed the signed-in native [competition Submissions page](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/submissions). E004 V1/script372162146 **Succeeded with public score 0.495**. E003 V1/script372155937 also **Succeeded with public score 0.495**. E002 V1/script372067903 remains **Succeeded with public score 0.495**. Both experiments therefore have a displayed public-score delta of 0.000 against the control. Equal displayed scores do not establish byte-identical predictions or zero hidden interventions.
 
 This is confirmation of successful hidden competition scoring, separate from E004's previously successful 1997.3-second, 12-molecule saved smoke diagnostic. Native listing shows E004 entered approximately six hours earlier; exact inference duration and hidden audit counts were not exposed in this check. No additional scoring submissions, reruns, final selections or unrelated jobs were changed. Both monitored entries are terminal, so the result checker is now being disabled as requested.
+
+
+## Account submission reconciliation · 24 November 2026 IST
+
+The signed-in Kaggle Submissions page with the All filter listed 12 successful scoring entries. The table follows the displayed newest-first order. Both leading versions earned 0.505 on this account. Three earlier entries are repeated here to give one complete snapshot. E001 and the E005 panel preflight were not scoring entries.
+
+| Submitted notebook | Version | Personal public MRR@25 |
+|---|---|---:|
+| weanywaysball | [V2 · 373057798](https://www.kaggle.com/code/shubhidixit06/weanywaysball?scriptVersionId=373057798) | 0.505 |
+| good boy | [V3 · 373056331](https://www.kaggle.com/code/shubhidixit06/good-boy?scriptVersionId=373056331) | 0.505 |
+| Public Inference Pipeline — v4 Final | [V1 · 373019229](https://www.kaggle.com/code/shubhidixit06/mumma-ji?scriptVersionId=373019229) | 0.477 |
+| notaims | [V1 · 372942191](https://www.kaggle.com/code/shubhidixit06/notaims?scriptVersionId=372942191) | 0.487 |
+| casmi26 exp329 sovereign 0501 apex fusion | [V1 · 372726970](https://www.kaggle.com/code/shubhidixit06/casmi26-exp329-sovereign-0501-apex-fusion?scriptVersionId=372726970) | 0.500 |
+| iitbCSonly | [V1 · 372726638](https://www.kaggle.com/code/shubhidixit06/iitbcsonlyy?scriptVersionId=372726638) | 0.501 |
+| CASMI26 · APRIOR Weight 0.65 + UNIQ | [V1 · 372620846](https://www.kaggle.com/code/shubhidixit06/casmi26-my3?scriptVersionId=372620846) | 0.499 |
+| casmi26-my2 | [V1 · 372613054](https://www.kaggle.com/code/shubhidixit06/casmi26-my2?scriptVersionId=372613054) | 0.477 |
+| casmi-e064- my | [V1 · 372610325](https://www.kaggle.com/code/shubhidixit06/casmi-e064-my?scriptVersionId=372610325) | 0.500 |
+| E004 Neutral Mass Promotion Audit | [V1 · 372162146](https://www.kaggle.com/code/shubhidixit06/casmi-e004-neutral-mass-promotion-audit?scriptVersionId=372162146) | 0.495 |
+| E003 Entropy Agreement Rank2 | [V1 · 372155937](https://www.kaggle.com/code/shubhidixit06/casmi-e003-entropy-agreement-rank2?scriptVersionId=372155937) | 0.495 |
+| E002 Anchored Spectral Baseline | [V1 · 372067903](https://www.kaggle.com/code/shubhidixit06/casmi-e002-anchored-spectral-baseline?scriptVersionId=372067903) | 0.495 |
+
+[Account submissions](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/submissions)
