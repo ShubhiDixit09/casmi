@@ -42,3 +42,7 @@ Rebuild the self-contained Kaggle source with `python experiments/e007/build_ent
 Direct Chrome was requested. Use its browser skill and fresh tab inventory after reconnecting. Close only owned stalled duplicates. CodeMirror replacement worked using locator.press('Control+a'), locator.press('Backspace'), then fill; ControlOrMeta and uppercase CUA chords were unreliable. Read actual source back through Control+a / Control+c and clipboard for verification. Avoid giant single-line payloads; the entry uses 800-character adjacent string literals.
 
 TinyFish Default profile prof_e7b7124ce25144da only recorded google.com at the last profile check. Kaggle sign-in remains unconfirmed. Do not promise unattended authenticated actions work until verified. No background scheduling should be restored without a new user request.
+
+## Latest confirmed launch — 24 November 2026
+
+E007 **Version 2 / script373423352** was accepted via Save & Run All and is **QUEUED** for GPU T4 x2. Confirmed private in the viewer. Exact run: https://www.kaggle.com/code/shubhidixit06/casmi-e007-leader-preserving-tail-fusion?scriptVersionId=373423352 . This supersedes the earlier capacity-blocked status. Do not launch duplicates. There are no execution logs or completed outputs yet at this checkpoint. NTL jobs were not stopped. Scheduled checks remain disabled. Next inspect this exact run's status/logs, address any error, then validate e007_inference_status.json and tail invariants before authorized competition submission. No E007 official submission or score is claimed.
