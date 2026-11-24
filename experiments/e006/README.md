@@ -26,3 +26,11 @@ Implementation recovered. The previous draft runtime reset and its temporary res
 The old 120-molecule cache had MRR 0.9163 and substantial training-exposure uncertainty. It was from an older pipeline and cannot prove improvement over the 0.505 control. The earlier eight-molecule routing attempt reached the outer postprocessing but revealed incorrect input routing in four stages; it is not a completed independent evaluation.
 
 Run targeted checks: `python -m unittest discover -s experiments/e006 -p 'test_*.py'`.
+
+## Latest launch attempt — 24 November 2026, about 11:10 IST
+
+After the user freed a slot, Chrome was reconnected, the stalled duplicate editor closed, and the embedded source payload reformatted into shorter adjacent Python string literals to reduce editor rendering pressure. The code payload and checksum are unchanged. The corrected script remains in the saved Kaggle draft.
+
+A fresh Save & Run All request was rejected again with `Maximum batch GPU session count of 2 reached`. At the last observed check, `Spectra to Structures: 14-Layer Ranking` was cancelled, while `my9999` and `casmi26-0.486-public` occupied both batch GPU slots. These are observations from that check, not a continuously refreshed status. Neither run was stopped by this workflow. The E006 batch launch remains unconfirmed; there is no new E006 version ID, official submission, or score to report. The +2 through +7 hour checks have not been scheduled because the corrected saved study has not started. TinyFish lists only a Google sign-in on its Default profile; Kaggle authentication is still unconfirmed.
+
+Keep this branch updated with each material code change, launch receipt, failure, completed validation result, inference version, official submission, and score. Preserve failed experiments and distinguish measured results from hypotheses.
