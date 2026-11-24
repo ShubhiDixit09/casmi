@@ -1,0 +1,44 @@
+# Resume CASMI E007 — 24 November 2026
+
+## Start here
+
+Repository: ShubhiDixit09/casmi. Branch: e006-leader-challenger. Draft PR: https://github.com/ShubhiDixit09/casmi/pull/1 . Work is on this branch, not all on main.
+
+Private launch-ready notebook: https://www.kaggle.com/code/shubhidixit06/casmi-e007-leader-preserving-tail-fusion/edit . Version 1 is a Quick Save of complete source only. It has NOT completed inference. The 13 inherited inputs and dual-T4 configuration are retained. No E007 competition submission or official score exists.
+
+## User constraints
+
+- All notebooks created now and later must be PRIVATE. E006 validation, completed evidence audit, and E007 were switched to private.
+- Do not cancel either NTL job to make room. User chose keep both and wait.
+- NO scheduled checks or reminders. Temporary E006 automation was disabled.
+- Continue updating GitHub with code, receipts, run IDs, errors, submissions, and actual official scores.
+- Implementation, Kaggle execution, and eventual submission are already authorized.
+
+## Evidence already saved
+
+E006 V2/script373350641 completed successfully in 3025.2 seconds. Saved run: https://www.kaggle.com/code/shubhidixit06/casmi-e006-validation-capture?scriptVersionId=373350641 . Its outputs contain final candidate caches, intermediate CSVs, labels, spectral evidence, and receipts. Do not rely on draft-runtime working files.
+
+Tracked receipts: experiments/e006/results/v2_study_status.json and v2_completed_diagnosis.json. E006 had baseline external-panel MRR 0.5053649749 across 32 molecules. Base/site/shuffled challengers all abstained. Four locked queries were already correct at rank 1; site differences covered only 23/1475 challenger pairs. This did not establish a new model gain.
+
+E007 uses final-leader-preserving reciprocal-rank tail fusion, equal weights, k=3, referencing same-run submission_e006_control.csv. It retains every final candidate identity and first guess. On the already-inspected panel: 0.5440104167 versus 0.5053649749, nine wins, no losses. Grouped outer CV: 0.5430059524. This is exploratory evidence, NOT an official Kaggle score or an untouched holdout. Full receipt: experiments/e007/results/cached_tail_cv.json.
+
+## Source recovery
+
+Tracked E007 files: tail_fusion.py, apply_tail.py, run_inference.py, validate_cached.py, test_tail_fusion.py, build_entry.py, README.md. The archived control, source manifest, replay.py and capture.py are in experiments/e006. Four E007 invariants passed. Earlier E006 tests passed (10).
+
+Rebuild the self-contained Kaggle source with `python experiments/e007/build_entry.py`. Expected entry: 513225 characters, SHA256 9dd9fa8d05be6408ff02e377a2e24fa01541d84b918e44441090ed9a807d28ba. Full editor contents were copied back and length/endpoints checked. Baseline credits are preserved in the archive. No fitting labels are read by the inference entry.
+
+## Resume steps once capacity is available
+
+1. Inspect active Kaggle events. Last check showed NTL E159 Development Capture V5 running and NTL GPT Capture Fusion Audit V1 queued; this is a historical observation, refresh it. Leave both untouched.
+2. Open the private E007 editor. Save Version -> Save & Run All (Commit), NOT Quick Save. Verify an actual new version appears as running/queued and record its scriptVersionId. Prior launch attempts were rejected by the two-batch-GPU-session cap and did not create successful inference runs.
+3. Inspect startup logs: payload checksum, actual competition input directory, official RDKit 2026.03.3, full archived writer. The entry forces full visible rehearsal instead of fast-commit dummy output.
+4. On completion inspect e007_inference_status.json, e007_tail_receipt.json, e007_capture/capture_receipt.json, and submission.csv. Verify exact sample ID coverage, zero first-guess changes, zero candidate-set changes, width and identity checks, and no stage error. Record source/run hashes.
+5. Submit the successful E007 inference version to Enveda CASMI26. Kaggle will execute the hidden scoring run. Record submission ID, status, and actual score in GitHub. No leaderboard gain is guaranteed.
+6. NEVER submit E006's external-study submission.csv: its molecule IDs are synthetic.
+
+## Browser recovery notes
+
+Direct Chrome was requested. Use its browser skill and fresh tab inventory after reconnecting. Close only owned stalled duplicates. CodeMirror replacement worked using locator.press('Control+a'), locator.press('Backspace'), then fill; ControlOrMeta and uppercase CUA chords were unreliable. Read actual source back through Control+a / Control+c and clipboard for verification. Avoid giant single-line payloads; the entry uses 800-character adjacent string literals.
+
+TinyFish Default profile prof_e7b7124ce25144da only recorded google.com at the last profile check. Kaggle sign-in remains unconfirmed. Do not promise unattended authenticated actions work until verified. No background scheduling should be restored without a new user request.
