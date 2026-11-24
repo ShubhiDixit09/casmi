@@ -34,6 +34,21 @@ def adapt_frozen(encoded, competition):
     return base64.b64encode(raw).decode(), hashlib.sha256(raw).hexdigest(),changes
 
 
+def adapt_outer(index,source,competition):
+    replacements={
+        15:('test = pd.read_parquet(files[0])',f'test = pd.read_parquet({str(competition / "test.parquet")!r})'),
+        16:('te = pd.read_parquet(test_paths[0])',f'te = pd.read_parquet({str(competition / "test.parquet")!r})'),
+        20:('pd.read_parquet(locate("test.parquet"),',f'pd.read_parquet({str(competition / "test.parquet")!r},'),
+        21:('                if given is not None:',
+            f'                if given is None and name == "test.parquet":\n                    given = {str(competition / "test.parquet")!r}\n                if given is not None:')}
+    if index in replacements:
+        old,new=replacements[index]
+        if source.count(old)!=1:
+            raise ValueError(f'Outer routing anchor changed in cell {index}')
+        return source.replace(old,new)
+    return source
+
+
 def run(notebook_path, competition, output):
     competition=competition.resolve();output=output.resolve()
     for filename in ['train.parquet','test.parquet','sample_submission.csv']:
@@ -47,7 +62,7 @@ def run(notebook_path, competition, output):
     scope={'__name__':'__main__'}
     changes=[]
     for index,cell in enumerate(notebook['cells']):
-        source=''.join(cell['source'])
+        source=adapt_outer(index,''.join(cell['source']),competition)
         if index==2:
             anchor="_ids = pd.read_parquet(COMP / 'test.parquet'"
             if source.count(anchor)!=1:
@@ -70,7 +85,9 @@ def run(notebook_path, competition, output):
     receipt.update(source_version=373056331,adaptations=changes,
                    final_writer_executed=True,training_exclusions_verified=False,
                    reference_exclusions_verified=False)
-    (output/'e006_replay_receipt.json').write_text(json.dumps(receipt,indent=2))
+    temporary=output/'e006_replay_receipt.json.tmp'
+    temporary.write_text(json.dumps(receipt,indent=2))
+    temporary.replace(output/'e006_replay_receipt.json')
     return receipt
 
 
