@@ -92,6 +92,9 @@ def summarize(rows, model, threshold, bootstrap=False):
 
 def run(cache, manifest, out):
     rows = [json.loads(line) for line in cache.read_text().splitlines() if line.strip()]
+    if not rows:
+        out.mkdir(parents=True, exist_ok=True)
+        return dict(decision='HOLD', reason='No eligible validation molecules')
     validate(rows, manifest['feature_names'])
     parts = {s: [r for r in rows if r['split'] == s] for s in ('fit', 'dev', 'locked')}
     dev = parts['dev'] or rows
@@ -106,7 +109,12 @@ def run(cache, manifest, out):
     out.mkdir(parents=True, exist_ok=True)
     required = ['reference_exclusions_verified', 'training_exclusions_verified', 'final_writer_verified',
                 'p5_executed', 'disabled_parity_verified', 'representative']
-    if manifest.get('rdkit') != '2026.03.3' or not all(manifest.get(k) is True for k in required):
+    audited = manifest.get('rdkit') == '2026.03.3' and all(manifest.get(k) is True for k in required)
+    result['provenance_complete'] = audited
+    result['unverified'] = [k for k in required if manifest.get(k) is not True]
+    if manifest.get('rdkit') != '2026.03.3':
+        result['unverified'].append('official_rdkit_version')
+    if not audited and not manifest.get('allow_exploratory_fit', False):
         result['reason'] = 'Provenance incomplete; opportunity report only'
         return result
     if not all(parts.values()):
@@ -137,7 +145,8 @@ def run(cache, manifest, out):
     locked = summarize(parts['locked'], model, threshold, bootstrap=True)
     result.update(development=development, locked=locked)
     if locked['delta'] >= .008 and locked['ci95'][0] > 0 and locked['scaffold_ci95'][0] > 0 and locked['gain_scaffolds'] >= 2:
-        result['decision'] = 'VALIDATION_PASSED_PENDING_FULL_RUNTIME_REHEARSAL'
+        result['decision'] = ('VALIDATION_PASSED_PENDING_FULL_RUNTIME_REHEARSAL' if audited
+                              else 'EXPLORATORY_GAIN_PROVENANCE_REVIEW_REQUIRED')
     return result
 
 
