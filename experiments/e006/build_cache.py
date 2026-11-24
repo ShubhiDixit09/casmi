@@ -28,26 +28,41 @@ def finite(value):
         return None
 
 
-def build(work,input_root,out,variant="site"):
+def build(work,input_root,out,variant="site",query_dir=None,inference=False):
     if variant not in ("site","base","shuffle"):
         raise ValueError("Unknown feature ablation")
     final=[json.loads(line) for line in (work/'e006_capture/final_candidates.jsonl').read_text().splitlines()]
-    labels=pd.read_parquet(work/'e006_comp/labels.parquet').set_index('molecule_id')
-    queries=pd.read_parquet(work/'e006_comp/test.parquet')
-    evidence=pd.read_parquet(work/'frozen_candidate_evidence.parquet')
+    query_dir=query_dir or work/'e006_comp'
+    labels=None if inference else pd.read_parquet(query_dir/'labels.parquet').set_index('molecule_id')
+    queries=pd.read_parquet(query_dir/'test.parquet')
+    evidence_path=work/'neural_candidate_features.parquet'
+    if not evidence_path.exists():
+        evidence_path=work/'frozen_candidate_evidence.parquet'
+    evidence=pd.read_parquet(evidence_path)
     parents=json.loads((work/'p5tail_e1.json').read_text())['molecules_data']
     structs=pd.read_parquet(next(input_root.rglob('train_structs.parquet'))).set_index('sid')
     needed={int(sid) for mid in parents.values() for sid in mid.get('p5',[])[:3]}
     raw_keys=set(structs.loc[structs.index.intersection(needed),'inchikey14'])
     train=next(p for p in input_root.rglob('train.parquet') if 'competitions' in str(p))
     refs=pq.read_table(train,filters=[('inchikey14','in',list(raw_keys))]).to_pandas() if raw_keys else pd.DataFrame()
+    quarantine=set()
+    if not inference:
+        external=pd.read_parquet(work/'e006_external_queries.parquet')
+        quarantine=set(external.loc[external.in_train_structure.astype(bool),'scorer_key'])
     records=[]
     for row in final:
-        mid=row['molecule_id'];label=labels.loc[mid];truth=identity(label.smiles)
-        molecule=Chem.MolFromSmiles(label.smiles)
-        scaffold=MurckoScaffold.MurckoScaffoldSmiles(mol=molecule,includeChirality=False) or 'acyclic_'+truth
-        fold=int.from_bytes(hashlib.sha256(('e006:'+scaffold).encode()).digest()[:4],'little')%10
-        split='fit' if fold<6 else 'dev' if fold<8 else 'locked'
+        mid=row['molecule_id']
+        truth=scaffold=None
+        split='inference'
+        if not inference:
+            label=labels.loc[mid]
+            if label.scorer_key in quarantine:
+                continue
+            truth=identity(label.smiles)
+            molecule=Chem.MolFromSmiles(label.smiles)
+            scaffold=MurckoScaffold.MurckoScaffoldSmiles(mol=molecule,includeChirality=False) or 'acyclic_'+truth
+            fold=int.from_bytes(hashlib.sha256(('e006:'+scaffold).encode()).digest()[:4],'little')%10
+            split='fit' if fold<6 else 'dev' if fold<8 else 'locked'
         qviews=views(queries[queries.molecule_id==mid])
         references=[]
         for sid in parents.get(mid,{}).get('p5',[])[:3]:
@@ -77,7 +92,7 @@ def build(work,input_root,out,variant="site"):
                 base.append(a-b if a is not None and b is not None else None)
             site=candidate_features(smi,qviews,references,**kwargs) if variant!="base" else []
             delta=[a-b if a is not None and b is not None else None for a,b in zip(site,site_leader)]
-            challengers.append(dict(key=key,features=base+delta))
+            challengers.append(dict(key=key,smiles=smi,features=base+delta))
         library=pd.to_numeric(ev.get('library_max',pd.Series(dtype=float)),errors='coerce').max()
         records.append(dict(molecule_id=mid,connectivity=truth,truth_key=truth,scaffold=scaffold,
                             split=split,ordered_keys=order,protected=bool(library>=.9),challengers=challengers))
@@ -88,6 +103,8 @@ def build(work,input_root,out,variant="site"):
                   representative=False,reference_exclusions_verified=False,
                   training_exclusions_verified=False,final_writer_verified=True,
                   p5_executed=True,disabled_parity_verified=False,
+                  evidence_path=str(evidence_path),
+                  missing_feature_columns=[n for n in BASE_FEATURES if n not in evidence.columns],
                   note='External pilot only. Identity audit and full-control parity still required.')
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
     return dict(molecules=len(records),split_counts=pd.Series([r['split'] for r in records]).value_counts().to_dict())
@@ -95,5 +112,5 @@ def build(work,input_root,out,variant="site"):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True)
-    p.add_argument('--inputs',type=Path,default=Path('/kaggle/input'));p.add_argument('--out',type=Path,required=True);p.add_argument('--variant',default='site')
-    a=p.parse_args();print(json.dumps(build(a.work,a.inputs,a.out,a.variant),indent=2))
+    p.add_argument('--inputs',type=Path,default=Path('/kaggle/input'));p.add_argument('--out',type=Path,required=True);p.add_argument('--variant',default='site');p.add_argument('--query-dir',type=Path);p.add_argument('--inference',action='store_true')
+    a=p.parse_args();print(json.dumps(build(a.work,a.inputs,a.out,a.variant,a.query_dir,a.inference),indent=2))
