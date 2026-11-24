@@ -45,3 +45,5 @@ Startup logs confirm the compressed payload checksum passed, external audit exec
 Expected outputs: e006_saved_study_status.json; e006_pilot_report.json; e006_capture; e006_caches/{base,site,shuffle}/evaluation. Never submit the synthetic external-query submission.csv. Continue with measured variant comparison, then a separate actual-test inference run if warranted, then official submission and score logging.
 
 Follow-up checks successfully scheduled for 24 November 2026 at 13:18, 14:18, 15:18, 16:18, 17:18, and 18:18 IST (+2 through +7 hours from the saved launch). The task checks results and continues authorized implementation/submission when available access permits. This confirms scheduling, not authenticated TinyFish Kaggle access or a guaranteed submission. The Default profile's Kaggle sign-in remains unconfirmed.
+
+Scheduling correction: the user subsequently requested **no scheduled checks**. The temporary E006 automation has been disabled. No automatic continuation is scheduled; the saved Kaggle run itself was left untouched.
