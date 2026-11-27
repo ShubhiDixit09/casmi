@@ -1,0 +1,333 @@
+{
+  "checked": "2026-11-27 IST",
+  "team": "BAWANDAR",
+  "rank": 224,
+  "teams": 6097,
+  "leader": 0.562,
+  "best": 0.509,
+  "catalog_review": {
+    "listed": 1020,
+    "listed_at_0509": 63,
+    "scope": "Listing metadata. Selected scored versions inspected in depth. Latest refreshed first-page links included below."
+  },
+  "first_page": [
+    [
+      "0.509+ CASMI26 Gold Baseline Analog Ranker",
+      "0.509",
+      "https://www.kaggle.com/code/ozertuu/0-509-casmi26-gold-baseline-analog-ranker/comments"
+    ],
+    [
+      "Enveda CASMI26 Starter Notebook",
+      "0.509",
+      "https://www.kaggle.com/code/pablodiegoo/enveda-casmi26-starter-notebook/comments"
+    ],
+    [
+      "CASMI26 0.468 | Balanced Acquisition Evidence",
+      "0.509",
+      "https://www.kaggle.com/code/dennis6886/casmi26-0-468-balanced-acquisition-evidence/comments"
+    ],
+    [
+      "🧬Spectra to Structures Deep EDA & Molecular Clues",
+      "0.509",
+      "https://www.kaggle.com/code/evgendvorkin/spectra-to-structures-deep-eda-molecular-clues/comments"
+    ],
+    [
+      "👑 0.509+ CASMI26 Dual-Neural & Physical Isomer",
+      "0.509",
+      "https://www.kaggle.com/code/ozertuu/0-509-casmi26-dual-neural-physical-isomer/comments"
+    ],
+    [
+      "CASMI26 | Virtual NPs Reach Rank 2 + Gated Rank 1",
+      "0.509",
+      "https://www.kaggle.com/code/mathleteutd/casmi26-virtual-nps-reach-rank-2-gated-rank-1/comments"
+    ],
+    [
+      "CASMI26 | Virtual NPs + Rank-1 Margin 1.0, Gated",
+      "0.509",
+      "https://www.kaggle.com/code/mathleteutd/casmi26-virtual-nps-rank-1-margin-1-0-gated/comments"
+    ],
+    [
+      "CASMI26 | Beyond the Database: Virtual NP Tier",
+      "0.509",
+      "https://www.kaggle.com/code/mizeroluckygall/casmi26-beyond-the-database-virtual-np-tier/comments"
+    ],
+    [
+      "CASMI26 0.509 | What Moved the Board: 71 Arms",
+      "0.509",
+      "https://www.kaggle.com/code/alexchilton/casmi26-0-509-what-moved-the-board-71-arms/comments"
+    ],
+    [
+      "Casmi26",
+      "0.509",
+      "https://www.kaggle.com/code/sachchidanandadaki/casmi26/comments"
+    ],
+    [
+      "Enveda CASMI | Virtual NP + E180X 1.1 | LB 0.509",
+      "0.509",
+      "https://www.kaggle.com/code/goodpjw2008/enveda-casmi-virtual-np-e180x-1-1-lb-0-509/comments"
+    ],
+    [
+      "CASMI 2026 | Beginner to SOTA | LB 0.509",
+      "0.509",
+      "https://www.kaggle.com/code/rishabhbafnaiiitd/casmi-2026-beginner-to-sota-lb-0-509/comments"
+    ],
+    [
+      "CASMI26 | Virtual NPs, Stronger Route Prior + Gate",
+      "0.509",
+      "https://www.kaggle.com/code/mathleteutd/casmi26-virtual-nps-stronger-route-prior-gate/comments"
+    ],
+    [
+      "CASMI26 | Dual-Neural VNPs, Scorer x2 + Gate",
+      "0.509",
+      "https://www.kaggle.com/code/mathleteutd/casmi26-dual-neural-vnps-scorer-x2-gate/comments"
+    ],
+    [
+      "casmi 0509 vt plus npf c1 125",
+      "0.509",
+      "https://www.kaggle.com/code/kozykappa/casmi-0509-vt-plus-npf-c1-125/comments"
+    ],
+    [
+      "CASMI26 LB 0.509 | 47.7M Virtual Natural Products",
+      "0.509",
+      "https://www.kaggle.com/code/ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products/comments"
+    ],
+    [
+      "casmi26-v130",
+      "0.509",
+      "https://www.kaggle.com/code/jiyuhao1213/casmi26-v130/comments"
+    ],
+    [
+      "CASMI26 VT509 Repro",
+      "0.509",
+      "https://www.kaggle.com/code/xinghe0124/casmi26-vt509-repro/comments"
+    ],
+    [
+      "CASMI26 509 plus Ours",
+      "0.509",
+      "https://www.kaggle.com/code/xinghe0124/casmi26-509-plus-ours/comments"
+    ],
+    [
+      "casmi26 exp332 sovereign 0512 vt apex",
+      "0.509",
+      "https://www.kaggle.com/code/adityaraj0612/casmi26-exp332-sovereign-0512-vt-apex/comments"
+    ]
+  ],
+  "team_scores": [
+    {
+      "name": "CASMI26 Sub F VT GLACIER - Version 2",
+      "score": "0.508",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/casmi26-sub-f-vt-glacier?scriptVersionId=374527901"
+    },
+    {
+      "name": "CASMI26 Sub E FRNet2x - Version 1",
+      "score": "0.507",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/casmi26-sub-e-frnet2x?scriptVersionId=374105686"
+    },
+    {
+      "name": "CASMI26 Sub D Extlib2 Clean - Version 2",
+      "score": "0.487",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/casmi26-sub-d-extlib2-clean?scriptVersionId=374021986"
+    },
+    {
+      "name": "CASMI26 Sub C2 VT FRNet CPU - Version 2",
+      "score": "0.507",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/casmi26-sub-c2-vt-frnet-cpu?scriptVersionId=374012697"
+    },
+    {
+      "name": "CASMI26 | Beyond the Database: Virtual NP Tier - Version 1",
+      "score": "0.509",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/casmi26-beyond-the-database-virtual-np-tier?scriptVersionId=373591724"
+    },
+    {
+      "name": "hhhhhh - Version 1",
+      "score": "0.509",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/hhhhhh?scriptVersionId=373577979"
+    },
+    {
+      "name": "CASMI26 | LB 0.509 | 47.7M Virtual Natural Product - Version 1",
+      "score": "0.509",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/casmi26-lb-0-509-47-7m-virtual-natural-product?scriptVersionId=373565175"
+    },
+    {
+      "name": "CASMI E007 Leader Preserving Tail Fusion - Version 2",
+      "score": "0.494",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/casmi-e007-leader-preserving-tail-fusion?scriptVersionId=373423352"
+    },
+    {
+      "name": "CASMI26 | LB 0.509 | 47.7M Virtual Natural 6911fb - Version 3",
+      "score": null,
+      "status": "timeout",
+      "url": "https://www.kaggle.com/code/krishnaanchal/casmi26-lb-0-509-47-7m-virtual-natural-6911fb?scriptVersionId=373484989"
+    },
+    {
+      "name": "Enveda CASMI26 Starter Notebook - Version 2",
+      "score": "0.509",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/enveda-casmi26-starter-notebook?scriptVersionId=373464620"
+    },
+    {
+      "name": "CASMI26 V62 pablo506 - Version 1",
+      "score": "0.506",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/casmi26-v62-pablo506?scriptVersionId=373353104"
+    },
+    {
+      "name": "CASMI26 | LB 0.509 | 47.7M Virtual Natural Product - Version 1",
+      "score": "0.509",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/casmi26-lb-0-509-47-7m-virtual-natural-product?scriptVersionId=373356014"
+    },
+    {
+      "name": "mammu - Version 3",
+      "score": "0.407",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/mammu?scriptVersionId=373358536"
+    },
+    {
+      "name": "v5b Enveda CASMI | Stack + APRIOR + UNIQ | cf304e - Version 3",
+      "score": "0.496",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/v5b-enveda-casmi-stack-aprior-uniq-cf304e?scriptVersionId=373187610"
+    },
+    {
+      "name": "v5 Enveda CASMI | Stack + APRIOR + UNIQ | cf304e - Version 1",
+      "score": "0.496",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/v5-enveda-casmi-stack-aprior-uniq-cf304e?scriptVersionId=373186127"
+    },
+    {
+      "name": "weanywaysball - Version 2",
+      "score": "0.505",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/weanywaysball?scriptVersionId=373057798"
+    },
+    {
+      "name": "good boy - Version 3",
+      "score": "0.505",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/good-boy?scriptVersionId=373056331"
+    },
+    {
+      "name": "Public Inference Pipeline — v4 Final - Version 1",
+      "score": "0.477",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/mumma-ji?scriptVersionId=373019229"
+    },
+    {
+      "name": "V4 Enveda CASMI | Stack + APRIOR + UNIQ | 2 - Version 6",
+      "score": "0.492",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/v4-enveda-casmi-stack-aprior-uniq-2?scriptVersionId=372960968"
+    },
+    {
+      "name": "notaims - Version 1",
+      "score": "0.487",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/notaims?scriptVersionId=372942191"
+    },
+    {
+      "name": "V4 Enveda CASMI | Stack + APRIOR + UNIQ | 1 - Version 4",
+      "score": "0.493",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/v4-enveda-casmi-stack-aprior-uniq-1?scriptVersionId=372931732"
+    },
+    {
+      "name": "Fork V3 Enveda CASMI | Stack + APRIOR + UNIQ | cf3 - Version 1",
+      "score": "0.492",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/fork-v3-enveda-casmi-stack-aprior-uniq-cf3?scriptVersionId=372767615"
+    },
+    {
+      "name": "casmi26 exp329 sovereign 0501 apex fusion - Version 1",
+      "score": "0.500",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/casmi26-exp329-sovereign-0501-apex-fusion?scriptVersionId=372726970"
+    },
+    {
+      "name": "iitbCSonly - Version 1",
+      "score": "0.501",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/iitbcsonlyy?scriptVersionId=372726638"
+    },
+    {
+      "name": "Enveda CASMI | Stack + APRIOR + UNIQ | LB 0 cf304e - Version 5",
+      "score": "0.499",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/enveda-casmi-stack-aprior-uniq-lb-0-cf304e?scriptVersionId=372648167"
+    },
+    {
+      "name": "CASMI26 | APRIOR Weight 0.65 + UNIQ - Version 1",
+      "score": "0.499",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/casmi26-my3?scriptVersionId=372620846"
+    },
+    {
+      "name": "casmi26-my2 - Version 1",
+      "score": "0.477",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/casmi26-my2?scriptVersionId=372613054"
+    },
+    {
+      "name": "casmi-e064- my - Version 1",
+      "score": "0.500",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/casmi-e064-my?scriptVersionId=372610325"
+    },
+    {
+      "name": "Enveda CASMI | Stack + APRIOR + UNIQ | LB 0 cf304e - Version 1",
+      "score": "0.499",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/enveda-casmi-stack-aprior-uniq-lb-0-cf304e?scriptVersionId=372349787"
+    },
+    {
+      "name": "6.2 try1 - Version 4",
+      "score": "0.146",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/6-2-try1?scriptVersionId=372344061"
+    },
+    {
+      "name": "CASMI E004 Neutral Mass Promotion Audit - E004 smoke inference and promotion audit",
+      "score": "0.495",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/casmi-e004-neutral-mass-promotion-audit?scriptVersionId=372162146"
+    },
+    {
+      "name": "CASMI E003 Entropy Agreement Rank2 - E003 experimental entropy agreement",
+      "score": "0.495",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/casmi-e003-entropy-agreement-rank2?scriptVersionId=372155937"
+    },
+    {
+      "name": "CASMI E002 Anchored Spectral Baseline - E002 unchanged Flexonafft V20",
+      "score": "0.495",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/shubhidixit06/casmi-e002-anchored-spectral-baseline?scriptVersionId=372067903"
+    },
+    {
+      "name": "CASMI 26: The Data Behind Spectra to Structures - Version 1",
+      "score": "0.465",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/casmi-26-the-data-behind-spectra-to-structures?scriptVersionId=361811057"
+    },
+    {
+      "name": "Track B3 - Version 3",
+      "score": "0.430",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/track-b3?scriptVersionId=361561690"
+    },
+    {
+      "name": "CASMI26 V1 (Native-Hardneg FPNet + E006 ICE + Frag - Version 1",
+      "score": "0.435",
+      "status": "see score",
+      "url": "https://www.kaggle.com/code/krishnaanchal/casmi26-v1-native-hardneg-fpnet-e006-ice-frag?scriptVersionId=360534450"
+    }
+  ]
+}
