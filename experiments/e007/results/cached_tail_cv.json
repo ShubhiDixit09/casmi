@@ -1,0 +1,727 @@
+{
+  "n": 32,
+  "baseline": 0.5053649749373433,
+  "fixed_weights": {
+    "0": {
+      "mrr": 0.5053649749373433,
+      "delta": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "0.25": {
+      "mrr": 0.5185267857142857,
+      "delta": 0.013161810776942357,
+      "wins": 4,
+      "losses": 0
+    },
+    "0.5": {
+      "mrr": 0.5440104166666666,
+      "delta": 0.03864544172932331,
+      "wins": 9,
+      "losses": 0
+    },
+    "0.75": {
+      "mrr": 0.5445684523809524,
+      "delta": 0.039203477443609025,
+      "wins": 9,
+      "losses": 0
+    },
+    "1.0": {
+      "mrr": 0.5453125,
+      "delta": 0.03994752506265665,
+      "wins": 9,
+      "losses": 0
+    }
+  },
+  "nested_oof": {
+    "mrr": 0.5430059523809524,
+    "delta": 0.03764097744360903,
+    "wins": 9,
+    "losses": 0,
+    "gained_scaffolds": 8,
+    "ci95": [
+      0.0115548014621808,
+      0.0673626012145749
+    ],
+    "folds": [
+      {
+        "fold": 0,
+        "train_n": 25,
+        "test_n": 7,
+        "weight": 1,
+        "delta": 0.09523809523809525
+      },
+      {
+        "fold": 1,
+        "train_n": 25,
+        "test_n": 7,
+        "weight": 1,
+        "delta": 0.02380952380952381
+      },
+      {
+        "fold": 2,
+        "train_n": 26,
+        "test_n": 6,
+        "weight": 0.75,
+        "delta": 0.020593149540517965
+      },
+      {
+        "fold": 3,
+        "train_n": 26,
+        "test_n": 6,
+        "weight": 0.5,
+        "delta": 0.03730158730158731
+      },
+      {
+        "fold": 4,
+        "train_n": 26,
+        "test_n": 6,
+        "weight": 1,
+        "delta": 0.003968253968253968
+      }
+    ]
+  },
+  "queries": [
+    {
+      "molecule_id": "e006_UXJNZRSUVQOULI",
+      "scaffold": "O=C(c1ccccc1)c1ccccc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_CBPKIOGAUWKEFT",
+      "scaffold": "acyclic_CBPKIOGAUWKEFT",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_OXFUXNFMHFCELM",
+      "scaffold": "acyclic_OXFUXNFMHFCELM",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.25,
+        0.2,
+        0.2
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_RVBLXUAPXWEIPM",
+      "scaffold": "O=C(OCc1ccccc1)c1ccccc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_QQVHEQUEHCEAKS",
+      "scaffold": "c1ccccc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_ACVHLWLOORYJEE",
+      "scaffold": "O=C(OC1CCCCC1)c1ccccc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_RXNYJUSEXLAVNQ",
+      "scaffold": "O=C(c1ccccc1)c1ccccc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_OYNOCRWQLLIRON",
+      "scaffold": "O=C(NC1CCNCC1)c1cccc(C(=O)NC2CCNCC2)c1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_NWPIOULNZLJZHU",
+      "scaffold": "C1CCNCC1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_UFLXKQBCEYNCDU",
+      "scaffold": "C1CCNCC1",
+      "early_unmapped": 1,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_UKJARPDLRWBRAX",
+      "scaffold": "C(CCCNC1CCNCC1)CCNC1CCNCC1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_FTVFPPFZRRKJIH",
+      "scaffold": "C1CCNCC1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0.16666666666666666,
+        0.3333333333333333,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_HDDLVZWGOPWKFW",
+      "scaffold": "acyclic_HDDLVZWGOPWKFW",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_APVVRLGIFCYZHJ",
+      "scaffold": "acyclic_APVVRLGIFCYZHJ",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_LUVCTYHBTXSAMX",
+      "scaffold": "acyclic_LUVCTYHBTXSAMX",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_KERVRGPXRCNIAU",
+      "scaffold": "O=C1C=CCCCCCC2CCCC(CC(=O)N3CCCCC3C(=O)OC(C=CC3CCCCC3)CCC1)O2",
+      "early_unmapped": 1,
+      "head_agreement": true,
+      "scores": [
+        0.3333333333333333,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_GSESDIFGJCCBHN",
+      "scaffold": "O=C(CN1CCCC1)c1ccccc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_RTNVDKBRTXEWQE",
+      "scaffold": "c1ccc(-n2nc3ccccc3n2)cc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0.05263157894736842,
+        0.08333333333333333,
+        0.125,
+        0.14285714285714285,
+        0.16666666666666666
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_UZUNCLSDTUBVCN",
+      "scaffold": "c1ccc(Cc2cccc(-n3nc4ccccc4n3)c2)cc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_HUVYTMDMDZRHBN",
+      "scaffold": "c1ccc(-n2nc3ccccc3n2)cc1",
+      "early_unmapped": 1,
+      "head_agreement": true,
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_CUDGZQLYLSTDTK",
+      "scaffold": "c1ccncc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_HZPAESJKKJRHHK",
+      "scaffold": "O=C1OC(C2CCCO2)C2CCC3C4CCC5CC(OC6OCCCC6OC6CCCCO6)CCC5C4=CCC132",
+      "early_unmapped": 1,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_OROUPGAZCMLNGW",
+      "scaffold": "O=C(C=Cc1ccccc1)NCCCCNC(=O)C=Cc1ccccc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_VAPBHTINAVEUMG",
+      "scaffold": "C=C1CCCN1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_APTGQAOJVZBXPO",
+      "scaffold": "O=C1CC(c2ccccc2)NCCCN(C(=O)C=Cc2ccccc2)CCCCN1",
+      "early_unmapped": 1,
+      "head_agreement": true,
+      "scores": [
+        0.14285714285714285,
+        0.2,
+        0.2,
+        0.25,
+        0.25
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_AIHILSJAGNUJAL",
+      "scaffold": "O=C(C=Cc1ccccc1)NCCCCN(CCCNC(=O)C=Cc1ccccc1)C(=O)C=Cc1ccccc1",
+      "early_unmapped": 1,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_ACRUYKOTENTFML",
+      "scaffold": "O=C(OCC1=CCC23OCCNCC12CCc1occc13)c1cc[nH]c1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_MHXYWXHKLBMJKL",
+      "scaffold": "c1cc2cc(c1)Oc1ccc3c(c1)C(Cc1ccc(cc1)Oc1cccc4c1C(C2)[NH2+]CC4)NCC3",
+      "early_unmapped": 0,
+      "head_agreement": false,
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_BSWAWVOHMZNXOS",
+      "scaffold": "C1=NCCc2c1[nH]c1ccccc21",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_HFZDMKMXPGRKCK",
+      "scaffold": "c1ccncc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_PBGKNXWGYQPUJK",
+      "scaffold": "c1ccccc1",
+      "early_unmapped": 1,
+      "head_agreement": true,
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "molecule_id": "e006_QODYUYUFBSECEG",
+      "scaffold": "c1ccc(N=Nc2ccccc2)cc1",
+      "early_unmapped": 0,
+      "head_agreement": true,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "caveat": "Exploratory: this panel was already inspected. OOF is useful diagnostics, not a fresh test or leaderboard prediction."
+}

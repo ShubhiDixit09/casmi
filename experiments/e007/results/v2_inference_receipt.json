@@ -1,0 +1,20 @@
+{
+  "scriptVersionId": 373423352,
+  "status": "successful",
+  "runtime_seconds": 11995.7,
+  "molecules": 400,
+  "rdkit": "2026.03.3",
+  "duplicate_rows": 0,
+  "candidates_per_row": 25,
+  "tail": {
+    "weight": 0.5,
+    "k": 3,
+    "changed": 400,
+    "top1_changed": 0,
+    "candidate_sets_changed": 0
+  },
+  "baseline_sha256": "0f601153ca890ca9a965f87e9ef1c42f72624130c1b23bf52d24204d4803494c",
+  "submission_sha256": "3fbaa8e8d0e44c945e2506ea5d2a6e106d0c10f6acb85f4cb38cce7a490cf9bb",
+  "source": "Kaggle V2 rendered logs, E007_TAIL_APPLIED and E007_INFERENCE_COMPLETE",
+  "official_score": null
+}

@@ -1,0 +1,204 @@
+{
+  "status": "complete",
+  "started_utc": "2026-11-24T05:48:45Z",
+  "source_version": 373056331,
+  "purpose": "external validation only; NOT a competition submission",
+  "report": {
+    "excluded_training_overlap": [],
+    "n": 32,
+    "baseline_mrr": 0.5053649749373433,
+    "top1": 13,
+    "top25": 25,
+    "p5_coverage": 11,
+    "max_unrestricted_promotion_gain": 0.27588502506265666,
+    "source_version": 373056331,
+    "full_writer_receipt": {
+      "molecules": 32,
+      "rdkit": "2026.03.3",
+      "duplicate_rows": 0,
+      "submission_sha256": "9abd8d326f1ac1d4733907d8e8f66ec116cd3c277b5f7498a5a43b39b0ea61b4",
+      "source_version": 373056331,
+      "adaptations": [
+        {
+          "cell": 26,
+          "before": "2fb4d2f329805d7cae230abe318c9a1901c4198692a7ef67134f82fccf7c5ec0",
+          "after": "93af97bdb0f0667c223637d9cc96a35f174fc4d5d31b1f43be3a05af806df509"
+        },
+        {
+          "cell": 28,
+          "before": "c9107394ec784dfa3affd7cd9f62aa9fcbfeb8e3d5304a793b35f8b73d455f09",
+          "after": "07cb7348b0132db67ed116795ce8f47ff18e23c1dde8a47432f8b5108b4e1bc0"
+        }
+      ],
+      "final_writer_executed": true,
+      "training_exclusions_verified": false,
+      "reference_exclusions_verified": false
+    },
+    "caveat": "External validation panel; distribution and checkpoint exposure remain unverified."
+  },
+  "variants": {
+    "base": {
+      "decision": "HOLD",
+      "development_ceiling": 0.45614035087719296,
+      "rank_errors": {
+        "rank1": 2,
+        "rank2_5": 2,
+        "rank6_25": 1,
+        "absent": 0
+      },
+      "target_gap": 0.019000000000000017,
+      "provenance_complete": false,
+      "unverified": [
+        "reference_exclusions_verified",
+        "training_exclusions_verified",
+        "disabled_parity_verified",
+        "representative"
+      ],
+      "development": {
+        "n": 5,
+        "baseline": 0.543859649122807,
+        "treatment": 0.543859649122807,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "gain_scaffolds": 0,
+        "top1_before": 0.4,
+        "top1_after": 0.4,
+        "top3": 0.8,
+        "top25": 1,
+        "affected": []
+      },
+      "locked": {
+        "n": 4,
+        "baseline": 1,
+        "treatment": 1,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "gain_scaffolds": 0,
+        "top1_before": 1,
+        "top1_after": 1,
+        "top3": 1,
+        "top25": 1,
+        "affected": [],
+        "ci95": [
+          0,
+          0
+        ],
+        "scaffold_ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "site": {
+      "decision": "HOLD",
+      "development_ceiling": 0.45614035087719296,
+      "rank_errors": {
+        "rank1": 2,
+        "rank2_5": 2,
+        "rank6_25": 1,
+        "absent": 0
+      },
+      "target_gap": 0.019000000000000017,
+      "provenance_complete": false,
+      "unverified": [
+        "reference_exclusions_verified",
+        "training_exclusions_verified",
+        "disabled_parity_verified",
+        "representative"
+      ],
+      "development": {
+        "n": 5,
+        "baseline": 0.543859649122807,
+        "treatment": 0.543859649122807,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "gain_scaffolds": 0,
+        "top1_before": 0.4,
+        "top1_after": 0.4,
+        "top3": 0.8,
+        "top25": 1,
+        "affected": []
+      },
+      "locked": {
+        "n": 4,
+        "baseline": 1,
+        "treatment": 1,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "gain_scaffolds": 0,
+        "top1_before": 1,
+        "top1_after": 1,
+        "top3": 1,
+        "top25": 1,
+        "affected": [],
+        "ci95": [
+          0,
+          0
+        ],
+        "scaffold_ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "shuffle": {
+      "decision": "HOLD",
+      "development_ceiling": 0.45614035087719296,
+      "rank_errors": {
+        "rank1": 2,
+        "rank2_5": 2,
+        "rank6_25": 1,
+        "absent": 0
+      },
+      "target_gap": 0.019000000000000017,
+      "provenance_complete": false,
+      "unverified": [
+        "reference_exclusions_verified",
+        "training_exclusions_verified",
+        "disabled_parity_verified",
+        "representative"
+      ],
+      "development": {
+        "n": 5,
+        "baseline": 0.543859649122807,
+        "treatment": 0.543859649122807,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "gain_scaffolds": 0,
+        "top1_before": 0.4,
+        "top1_after": 0.4,
+        "top3": 0.8,
+        "top25": 1,
+        "affected": []
+      },
+      "locked": {
+        "n": 4,
+        "baseline": 1,
+        "treatment": 1,
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "gain_scaffolds": 0,
+        "top1_before": 1,
+        "top1_after": 1,
+        "top3": 1,
+        "top25": 1,
+        "affected": [],
+        "ci95": [
+          0,
+          0
+        ],
+        "scaffold_ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "finished_utc": "2026-11-24T06:39:03Z"
+}
