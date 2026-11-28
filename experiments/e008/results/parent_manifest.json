@@ -1,0 +1,135 @@
+{
+  "observed_at_utc": "2026-11-28",
+  "account": "shubhidixit06",
+  "team": "BAWANDAR",
+  "parent_account": "krishnaanchal",
+  "parent_script_version": 374873330,
+  "parent_url": "https://www.kaggle.com/code/krishnaanchal/lb-0-51-casmi2-kmax-1?scriptVersionId=374873330",
+  "parent_displayed_public_score": 0.51,
+  "parent_saved_runtime_seconds": 485.8,
+  "parent_saved_accelerator": "GPU T4 x2",
+  "source_capture": "Rendered code-cell DOM export, excludes markdown, metadata and output; raw .ipynb download hash not available",
+  "source_sha256": "4f1e236992937eaca7bb2acf5f20c17bc1c69802c04afd0c99397aa1c31c77e0",
+  "ordered_code_cell_hashes": [
+    "46243fcc394d3ad1cbd14818c15b8fd36ccc32e87f8affabc13fb3f3ea1fdbfa",
+    "ef33e5d6032034620cf21f5e4d70781897c5cef360f9af06e2b972ade4f1be71",
+    "fdb8dc7c3d7122935e6b4e617add487420d7396d59816c26e907b9821e639493",
+    "ba245c0619ca956e81856dee1292f7dbb8bee1527635e5a157e7e65578303f1f",
+    "814807dcb3d71f97429f7d272a0cc8658f12b37b7c4b6e192de046261c7934a6",
+    "b3bf51b48d67cf046146c163c67a1a0c7bf4433f2af16ce0bd4b00713c586d11",
+    "0323f9663d876f8d3b4fb355f4e4a30f26d6e890479422e3a49314e0006d6d09",
+    "db86020784ff906801f7d466092f1732c9526255e79b4f4102f40ba7dbf09f1e",
+    "bf1a5c4eb5837a55be1a04544a63669caa6ae2bbe49753648e93d0e85ce1cbc1",
+    "20e414dc4739ecca2c779ca0911b45bdb71f1339d6da4e8f343fdba892032bec",
+    "ad49c2840a20afa535528824190142a71d2d6329f467bd6eb48bd92a47f307f0",
+    "dc3ad11066a07dafbefe86d0416fc1b96dff36c821996f68875be6745293a8a0",
+    "1d12fe1bfc88272e78e2cfe48fd790edf893cf4fa30d9b6d7c323236abcff9bc",
+    "a4d0d224e4c353f8a1de6ddd6b8756d0ca8468f91dff7c3d85a588db675fd872",
+    "4df534788d14b25ac0d98bd4b61c5ea753c28e986d02c61cc9badc82214dd259",
+    "858927ae71dc42fe642097ac0a1709ad9340e4fcb19c1d557932fb8532ebee78",
+    "8b27439af6ea9cae4b664e3aa9098befc011361eea92433b15e7a7a1bfbe96e6",
+    "f7d17ec46ce36e3394ef2416ed1164e2eb36b05c7fd3865979096f71911fe005",
+    "aff91dc94d9ce105e4b77b1cd2373d581313e4ee0971553f0e72e32a719f6d92",
+    "235053c0b6cd73fdc9408f79665105bf73b520e1c2cb960d5d2b05f47eb27dca",
+    "18773a91c7225316c44b3647f265ec7bf2ff5b42d33a42eb55ff5f8344fe6c29",
+    "b0e6567fa97c698aaeffe25b02b3d5797830f11a7c1dbf7ac48c3df35b3b2f37",
+    "052b505cb28580cc4b39392932dfae4dd5e5d59db66d766b066f15cbe2d67dea",
+    "91aebecde80be132bb2df8c1962b8d0028821cf7278c369d6dcb74e461581edf"
+  ],
+  "code_cells": 24,
+  "original0509": {
+    "script_version": 373356014,
+    "matching_cells": 23,
+    "changed_code_cell_indices": [
+      23
+    ],
+    "diff": "VT_RULE kmax 10 -> 1 plus explanatory credit comment; all other exported code cells exact"
+  },
+  "active_flags": {
+    "VARIANT": "CUSTOM",
+    "COMMIT_MODE": "fast",
+    "PHYSICAL": true,
+    "PROVENANCE": false,
+    "FRAG_ON_V2": true,
+    "VT_RULE": {
+      "mode": "score",
+      "c": 1.0,
+      "c1": 1.5,
+      "pmin": 1,
+      "kmax": 1,
+      "strat": "notrestpos",
+      "fill": [
+        3,
+        8
+      ],
+      "cmp1": true
+    },
+    "VT_CFG": {
+      "BUDGET_S": 6000,
+      "NEURAL": [
+        [
+          "casmi26-scorer-v2-model/**/final_model.pt",
+          0.125
+        ],
+        [
+          "casmi-scorer-x1full/**/final_model.pt",
+          0.375
+        ]
+      ],
+      "W_TF": 0,
+      "W_NP": 0,
+      "W_LP": 0.25,
+      "LP": "vt_lp_e1.npy"
+    }
+  },
+  "saved_preview_base_pipeline_executed": false,
+  "saved_preview_vt_records": 12,
+  "verified_real_full_path_ids": [],
+  "attachment_versions": null,
+  "attachment_provenance_status": "Parent input page lists 17 sources, exact source revisions and training exposure not fully audited",
+  "restricted_data_copied_to_git": false,
+  "submission_qualified": false,
+  "unmeasured": [
+    "labeled development headroom",
+    "locked MRR and controls",
+    "full-path donor overlap",
+    "official scorer parity",
+    "training exposure and independent acquisition exclusions",
+    "full hidden runtime",
+    "active dependency provenance"
+  ],
+  "snapshot_hashes": {
+    "submission.csv": "66a978ba018dede3bd16611daf613f7e7357d7fe24afa6412f5b5b0c5f459b03",
+    "submission_before_vt.csv": "e00a3a7c7f98b7f7de75cad47d454b26571f50ebe2dc9e03f34ad88c8d34d8f0",
+    "vt_lists.json": "4edf6ec0ac953294fec67d934df0e75daeaa3f7ea1ba6eb11a8577fd0e46c266",
+    "submission_pre_apex_extlib.csv": "e00a3a7c7f98b7f7de75cad47d454b26571f50ebe2dc9e03f34ad88c8d34d8f0"
+  },
+  "diagnostic_versions": [
+    375152450,
+    375156754
+  ],
+  "audit_mounts": [
+    {
+      "owner": "krishnaanchal",
+      "slug": "lb-0-51-casmi2-kmax-1",
+      "script_version": 374873330
+    },
+    {
+      "owner": "krishnaanchal",
+      "slug": "enveda-casmi26-starter-notebook",
+      "script_version": 373464620
+    },
+    {
+      "owner": "ozertuu",
+      "slug": "0-509-casmi26-gold-baseline-analog-ranker",
+      "script_version": 373647432,
+      "mount_files_usable": false
+    },
+    {
+      "owner": "metric",
+      "slug": "rdkit-2026-3-3-wheel",
+      "dataset_version_id": 19518628
+    }
+  ],
+  "cpu_inventory_outcome": "12 real VT computations on placeholder parent lists, 144 capped outside-list candidates; no measured correct recoveries"
+}

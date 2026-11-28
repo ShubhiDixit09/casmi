@@ -1,0 +1,39 @@
+{
+  "observed_at_utc": "2026-11-28",
+  "team": {
+    "name": "BAWANDAR",
+    "best": 0.51,
+    "rank": 218,
+    "teams": 6169,
+    "entries": 39
+  },
+  "leader": {
+    "name": "pjmathematician",
+    "score": 0.562
+  },
+  "rank24_score": 0.521,
+  "public_fraction": 0.31,
+  "highest_public_notebook_catalog_display": 0.511,
+  "public_notebooks": [
+    {
+      "owner": "koushikrudra",
+      "slug": "lb-0-511-casmi-v80",
+      "score": 0.511
+    },
+    {
+      "owner": "jiyuhao1213",
+      "slug": "casmi26-v168-kmax1-npf",
+      "score": 0.511
+    }
+  ],
+  "pending_team_versions_observed": [
+    375141572,
+    375103434,
+    375103620
+  ],
+  "final_selections_changed": false,
+  "e008_submitted": false,
+  "initial_team_rank": 208,
+  "final_refresh": true,
+  "pending_team_versions_still_running": true
+}

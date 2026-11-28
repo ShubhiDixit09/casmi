@@ -1,0 +1,180 @@
+{
+  "control_version": 374873330,
+  "rdkit": "2026.03.3",
+  "accelerator": "CPU",
+  "inventories": {
+    "control0510": {
+      "script_version": 374873330,
+      "mount": "/kaggle/input/notebooks/krishnaanchal/lb-0-51-casmi2-kmax-1",
+      "mount_binding": "Exact kernelVersion recorded by Kaggle editor",
+      "csv_rows": 400,
+      "vt_records": 12,
+      "dummy_before_vt_rows": 400,
+      "real_full_path_ids": [],
+      "missing_required_stages": [
+        "submission_pre_uniq.csv",
+        "frozen_candidate_evidence.parquet"
+      ],
+      "input_sha256": {
+        "submission.csv": "66a978ba018dede3bd16611daf613f7e7357d7fe24afa6412f5b5b0c5f459b03",
+        "submission_before_vt.csv": "e00a3a7c7f98b7f7de75cad47d454b26571f50ebe2dc9e03f34ad88c8d34d8f0",
+        "vt_lists.json": "4edf6ec0ac953294fec67d934df0e75daeaa3f7ea1ba6eb11a8577fd0e46c266",
+        "submission_pre_apex_extlib.csv": "e00a3a7c7f98b7f7de75cad47d454b26571f50ebe2dc9e03f34ad88c8d34d8f0"
+      },
+      "preview_only": true,
+      "preview_with_new_candidates": 12,
+      "preview_new_candidates_capped": 144,
+      "preview_merge_matches": 12,
+      "preview_merge_compared": 12,
+      "mrr": null,
+      "recoverable_correct": null,
+      "optimistic_delta_rank2": null,
+      "exclusions": "Placeholder base rows and missing full-path stage evidence excluded from labeled opportunity and donor evaluation"
+    },
+    "original0509": {
+      "script_version": 373356014,
+      "mount": "/kaggle/input/notebooks/krishnaanchal/casmi26-lb-0-509-47-7m-virtual-natural-product",
+      "mount_binding": "Exact kernelVersion recorded by Kaggle editor",
+      "csv_rows": 400,
+      "vt_records": 12,
+      "dummy_before_vt_rows": 400,
+      "real_full_path_ids": [],
+      "missing_required_stages": [
+        "submission_pre_uniq.csv",
+        "frozen_candidate_evidence.parquet"
+      ],
+      "input_sha256": {
+        "submission.csv": "2645e1464b7e274c7bb6453df00beb729e5f9348cc31abf3ef7eb2d8aa0a7604",
+        "submission_before_vt.csv": "e00a3a7c7f98b7f7de75cad47d454b26571f50ebe2dc9e03f34ad88c8d34d8f0",
+        "vt_lists.json": "3cc2a154b1a4dc1bf33a97ffc1e239e197a8318058591bc3946a431556e3c071",
+        "submission_pre_apex_extlib.csv": "e00a3a7c7f98b7f7de75cad47d454b26571f50ebe2dc9e03f34ad88c8d34d8f0"
+      },
+      "preview_only": true,
+      "preview_with_new_candidates": 12,
+      "preview_new_candidates_capped": 144,
+      "preview_merge_matches": 12,
+      "preview_merge_compared": 12,
+      "mrr": null,
+      "recoverable_correct": null,
+      "optimistic_delta_rank2": null,
+      "exclusions": "Placeholder base rows and missing full-path stage evidence excluded from labeled opportunity and donor evaluation"
+    },
+    "starter": {
+      "script_version": 373464620,
+      "mount": "/kaggle/input/notebooks/krishnaanchal/enveda-casmi26-starter-notebook",
+      "mount_binding": "Exact kernelVersion recorded by Kaggle editor",
+      "csv_rows": 400,
+      "vt_records": 12,
+      "dummy_before_vt_rows": 0,
+      "real_full_path_ids": [],
+      "missing_required_stages": [
+        "submission_pre_uniq.csv"
+      ],
+      "input_sha256": {
+        "submission.csv": "20a26033670febe94f9917ee97b4275fb2b2188bb1c7028ee4dae301e7ae2e40",
+        "submission_before_vt.csv": "6cdcd09a67cfcd1876423c8780091338770b8b8cc921e2f3b0d8682b755cf9ca",
+        "vt_lists.json": "5cc8bc7badbb12d7b96678740983ce1ba324d1be61faf9ece73fcd0aca8daf9b",
+        "submission_pre_apex_extlib.csv": "b750da6dd520e9052b50816c0e7c328528c2e6f8b6d7f807140112509b601049",
+        "frozen_candidate_evidence.parquet": "bbf8388d7850954f5ee33f862b9527586a0fc81dc701caddc202373f047a4aa3"
+      },
+      "preview_only": true,
+      "preview_with_new_candidates": 12,
+      "preview_new_candidates_capped": 144,
+      "preview_merge_matches": 0,
+      "preview_merge_compared": 0,
+      "mrr": null,
+      "recoverable_correct": null,
+      "optimistic_delta_rank2": null,
+      "exclusions": "Placeholder base rows and missing full-path stage evidence excluded from labeled opportunity and donor evaluation"
+    },
+    "analog": {
+      "script_version": 374400329,
+      "mount": "/kaggle/input/notebooks/ozertuu/0-509-casmi26-gold-baseline-analog-ranker",
+      "mount_binding": "Observed Kaggle editor sourceId374400329; Add Input URL resolved latest V11, not requested V9",
+      "csv_rows": 0,
+      "vt_records": 0,
+      "dummy_before_vt_rows": 0,
+      "real_full_path_ids": [],
+      "missing_required_stages": [
+        "submission.csv",
+        "submission_before_vt.csv",
+        "vt_lists.json",
+        "submission_pre_apex_extlib.csv",
+        "submission_pre_uniq.csv",
+        "frozen_candidate_evidence.parquet"
+      ],
+      "input_sha256": {},
+      "preview_only": true,
+      "preview_with_new_candidates": 0,
+      "preview_new_candidates_capped": 0,
+      "preview_merge_matches": 0,
+      "preview_merge_compared": 0,
+      "mrr": null,
+      "recoverable_correct": null,
+      "optimistic_delta_rank2": null,
+      "exclusions": "Placeholder base rows and missing full-path stage evidence excluded from labeled opportunity and donor evaluation",
+      "requested_script_version": 373647432
+    }
+  },
+  "donor_overlap": [
+    {
+      "a": "control0510",
+      "b": "original0509",
+      "real_common": 0,
+      "top1_agreement": null,
+      "jaccard5": null,
+      "jaccard25": null,
+      "new_correct": null
+    },
+    {
+      "a": "control0510",
+      "b": "starter",
+      "real_common": 0,
+      "top1_agreement": null,
+      "jaccard5": null,
+      "jaccard25": null,
+      "new_correct": null
+    },
+    {
+      "a": "control0510",
+      "b": "analog",
+      "real_common": 0,
+      "top1_agreement": null,
+      "jaccard5": null,
+      "jaccard25": null,
+      "new_correct": null
+    },
+    {
+      "a": "original0509",
+      "b": "starter",
+      "real_common": 0,
+      "top1_agreement": null,
+      "jaccard5": null,
+      "jaccard25": null,
+      "new_correct": null
+    },
+    {
+      "a": "original0509",
+      "b": "analog",
+      "real_common": 0,
+      "top1_agreement": null,
+      "jaccard5": null,
+      "jaccard25": null,
+      "new_correct": null
+    },
+    {
+      "a": "starter",
+      "b": "analog",
+      "real_common": 0,
+      "top1_agreement": null,
+      "jaccard5": null,
+      "jaccard25": null,
+      "new_correct": null
+    }
+  ],
+  "development_headroom": null,
+  "headroom_status": "Requires labeled full-parent replay; preview placeholders cannot measure it",
+  "outcome": "INVENTORY_ONLY_NOT_QUALIFIED",
+  "elapsed_seconds": 82.40806316299998,
+  "superseded_by": 375156754
+}
