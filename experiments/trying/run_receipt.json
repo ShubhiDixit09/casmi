@@ -1,0 +1,23 @@
+{
+  "notebook": "https://www.kaggle.com/code/shubhidixit06/trying",
+  "scriptVersionId": 378156407,
+  "version": 1,
+  "status": "Running",
+  "parent": 377794093,
+  "comparator": 377878773,
+  "submission_authorized": true,
+  "submission_sent": false,
+  "audit": {
+    "rdkit": "2026.03.3",
+    "active_rows": 12,
+    "placeholder_rows": 388,
+    "free_slots": 0,
+    "duplicates": 0,
+    "invalid": 0,
+    "new_v215": 0,
+    "different_order_rows": 11,
+    "rank1_2_3_agreement_rows": 12
+  },
+  "decision": "User requested run and submission after no opportunity found on preview. No measured gain claimed.",
+  "audit_wheel_repair": "Select wheel using running Python ABI. First audit draft selected cp310 under cp313 and failed; corrected audit completed."
+}
