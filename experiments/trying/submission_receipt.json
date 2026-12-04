@@ -1,0 +1,30 @@
+{
+  "notebook": "https://www.kaggle.com/code/shubhidixit06/trying-1",
+  "scriptVersionId": 378165860,
+  "version": 1,
+  "creation": "Standalone notebook from New Notebook, with original source acknowledgments retained",
+  "status": "Notebook Running",
+  "submitted": true,
+  "submission_count": 1,
+  "acceptance_evidence": "Competition Submissions page lists trying-1 - V214 with official identity rank guard, Notebook Running, Shubhi Dixit",
+  "accelerator": "GPU T4 x2",
+  "environment": "Latest Container Image (standalone default), different from original fork pin",
+  "inputs": "competition plus 16 datasets plus scorer train v80 notebook output",
+  "change": "Official metric identity deduplication and reserve backfill constrained to preserve every parent identity's first rank",
+  "preview_result": "12 active rows have 25 unique valid identities, no free slots. V215 adds zero identities. All rank1-3 prefixes agree.",
+  "improvement_verified": false,
+  "original_fork": {
+    "scriptVersionId": 378156407,
+    "status": "Cancellation requested after standalone submission",
+    "submitted": false
+  },
+  "other_pending_submissions": {
+    "Shubhi": 378024227,
+    "Krishna": 378121782
+  },
+  "latest_verified_team_best": {
+    "score": 0.521,
+    "scriptVersionId": 377697766
+  },
+  "final_selections_changed": false
+}
