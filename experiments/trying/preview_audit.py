@@ -3,7 +3,8 @@ import os, sys, subprocess, json
 from pathlib import Path
 audit_root = Path('/kaggle/working/v214_audit')
 audit_root.mkdir(exist_ok=True)
-wheel_hits = sorted(Path('/kaggle/input').rglob('rdkit-2026.3.3-*.whl'))
+wheel_tag = f'cp{sys.version_info.major}{sys.version_info.minor}'
+wheel_hits = sorted(Path('/kaggle/input').rglob(f'rdkit-2026.3.3-{wheel_tag}-*.whl'))
 assert wheel_hits, 'Official RDKit wheel unavailable'
 metric_site = audit_root / 'metric_site'
 subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-deps', '--target', str(metric_site), str(wheel_hits[0])], check=True)
