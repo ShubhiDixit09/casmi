@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "scriptVersionId": 378182116,
+  "status": "Notebook Running",
+  "previousScriptVersionId": 378165860,
+  "previousRunFailure": "IndentationError in embedded ICEBERG/GLACIER fusion source caused by duplicated final rank guard pasted into the middle of the cell. Viewer execution stopped before final guard.",
+  "repair": "Remove embedded duplicate guard; restore fusion indentation; retain the separate guard; compile all embedded cells before inference.",
+  "verification": "Repaired fusion, guard and guard subprocess compiled locally. Exact repaired code read back from editor. One direct submission verified in Kaggle Submissions.",
+  "url": "https://www.kaggle.com/code/shubhidixit06/trying-1?scriptVersionId=378182116"
+}
