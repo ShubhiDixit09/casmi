@@ -1,0 +1,15 @@
+{
+  "id": "krishnaanchal/casmi26-unified-cv-evaluator",
+  "title": "CASMI26 Unified CV Evaluator",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "competition_sources": [],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel"
+  ],
+  "kernel_sources": []
+}

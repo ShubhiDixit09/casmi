@@ -1,0 +1,24 @@
+{
+  "id": "bytetraveller/casmi-2026-where-the-mrr-actually-comes-from",
+  "id_no": 147735032,
+  "title": "CASMI 2026 \u00b7 Where the MRR actually comes from",
+  "code_file": "casmi-2026-where-the-mrr-actually-comes-from.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "chemistry",
+    "exploratory data analysis"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "machine_shape": "None"
+}

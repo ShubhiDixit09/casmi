@@ -1,0 +1,6 @@
+M62_S2_LIVE|DROPPED_FROM_NO_NP|direct_lib_sim,in_main,in_vt,in_analog,multi_source_count,base_rank
+M62_S2_LIVE|cohort=ALL_UNSEEN|arm=no_baserank_proxy|n=338|base_mrr25=0.417064|mrr25=0.642047|blind_n=285|blind_mrr25=0.151300|delta_spec=0.542084|rescues=181|damages=24|boot95_lo=0.187915|boot95_hi=0.261939|ranks2_5_delta=0.000000
+M62_S2_LIVE|cohort=NP_VT15|arm=no_baserank_proxy|n=238|base_mrr25=0.366314|mrr25=0.625787|blind_n=203|blind_mrr25=0.151617|delta_spec=0.542421|rescues=141|damages=14|boot95_lo=0.214574|boot95_hi=0.305315|ranks2_5_delta=0.000000
+M62_S2_LIVE|cohort=NON_NP_100|arm=no_baserank_proxy|n=100|base_mrr25=0.537847|mrr25=0.680747|blind_n=82|blind_mrr25=0.150514|delta_spec=0.541250|rescues=40|damages=10|boot95_lo=0.077867|boot95_hi=0.213225|ranks2_5_delta=0.000000
+M62_S2_LIVE|EXPORT_HOLD|live_feature_producer_unverified
+SUBN1_PREFLIGHT_PASS secs=8.11

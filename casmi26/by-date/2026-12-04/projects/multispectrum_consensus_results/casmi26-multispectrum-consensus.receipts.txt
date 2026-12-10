@@ -1,0 +1,2 @@
+CONSENSUS|all|n=512|base=0.783837|model=0.785458|lo=-0.018554|hi=0.021004|recall_base=0.97070|recall_model=0.98633
+CONSENSUS|multi|n=439|base=0.788640|model=0.790531|lo=-0.022369|hi=0.026048|recall_base=0.97267|recall_model=0.99089

@@ -1,0 +1,18 @@
+{
+  "id": "krishnaanchal/casmi26-m76-recall-eviction-probe-cpu",
+  "title": "casmi26-m76-recall-eviction-probe-cpu",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel",
+    "ahmedberatozer/casmi26-v2-pool"
+  ],
+  "kernel_sources": [
+    "krishnaanchal/casmi26-m76-live-k0-150-v3"
+  ],
+  "competition_sources": []
+}

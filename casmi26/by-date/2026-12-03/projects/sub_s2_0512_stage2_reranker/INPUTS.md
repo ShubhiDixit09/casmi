@@ -1,0 +1,9 @@
+# S2 live wiring status
+
+The draft captures existing neural scores in s2_neural_raw.parquet and existing, partial H1N1 cosine maps in s2_h1n1_cosines.json without rerunning the models. The inference consumer requires s2_live_candidate_scores.parquet, matching the full Fork 3 raw feature contract. Live H1N1 currently scores only eligible covered groups and returns cosine maps; these maps do not contain matched-peak counts. The exact FIORA raw feature and parent-consensus paths and final raw-table assembly remain pending. A CPU fixture exercises shared candidate alignment, transform parity and ten-model inference from verified Fork 3 raw rows. It does not validate live score production. The GPU smoke fails loudly if the final raw table is unavailable. Hidden reruns retain the N1 CSV on exceptions or after the 8.5 h limit.
+
+EXEC 66 adds a schema-checked raw-channel join with explicit cosine/match coverage consistency, and uses the raw direct_lib_sim field for the 0.90 gate. The production path still needs complete upstream channel outputs. The CPU assembly fixture uses recorded Fork 3 channels and does not certify live generation.
+
+EXEC 67 stages raw ICEBERG/GLACIER sidecars from existing prediction caches and persists negative-only FIORA raw scores to phase-specific sidecars. The sidecars retain cosine, match ratio, match count, and coverage. The Fork 3 parent consensus implementation is ported as a local module. Its call site, live candidate/feasibility inputs, and assembly into s2_live_candidate_scores.parquet still need wiring. The CPU diagnostic recomputes live scores using Fork 3's producer code and cannot certify the deployed S2 call path.
+
+EXEC 69 connects the N1 0.90 regime map and the embedded _sub_s2_stage2.py live runner. Stage 2 uses the pinned transform for mass feasibility and keeps the N1 CSV if a hidden rerun cannot assemble the inputs. CPU v2 is the first run of this wiring; the submission notebook is gated on that result.

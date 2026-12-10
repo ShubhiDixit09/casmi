@@ -1,0 +1,10 @@
+M76_POOL_CHANGE|channel=fiora|candidate_groups=1805|sparse_changed=0|sparse_queries=0|entropy_changed=1456|entropy_queries=66
+M76_POOL_CHANGE|channel=glacier|candidate_groups=3438|sparse_changed=363|sparse_queries=15|entropy_changed=0|entropy_queries=0
+M76_POOL_CHANGE|channel=iceberg|candidate_groups=3406|sparse_changed=406|sparse_queries=18|entropy_changed=0|entropy_queries=0
+M76_NOICEGL_FUNNEL|lt80_no_icegl=4|has_same_formula_challenger=NA|unanimous_4of4_gt0_upper=0|unanimous_4of4_ge015_upper=0
+M76_REPLAY_STATUS|exact=unavailable|reason=mounted_outputs_lack_complete_candidate_identity_formula_and_pinned_gl_fuse
+ANALOG_OUTPUTS|["__output__.json", "analog_manifest.json", "analog_oof_predictions.parquet", "analog_ranker_clean.txt"]
+ANALOG_QUANTILES|cohort=N8_real|n=48706|min=-5.814714|p10=-4.357953|p50=-2.811283|p90=-0.607117|p95=0.027629|p99=1.456077|max=3.667833|ge_-3.0=26781|ge_-2.0=14839|ge_-1.5=10316|ge_-1.0=7040|ge_-0.5=4346|ge_0.0=2516
+ANALOG_QUANTILES|cohort=N8_blind|n=12410|min=-5.860902|p10=-4.072247|p50=-2.513464|p90=-0.611132|p95=-0.103918|p99=1.106715|max=3.097256|ge_-3.0=7890|ge_-2.0=4539|ge_-1.5=3041|ge_-1.0=1932|ge_-0.5=1084|ge_0.0=551
+ANALOG_QUANTILES|cohort=N12_real|n=60177|min=-6.484975|p10=-4.650487|p50=-3.142672|p90=-0.816474|p95=-0.114249|p99=1.410090|max=3.679049|ge_-3.0=27881|ge_-2.0=14847|ge_-1.5=10396|ge_-1.0=7041|ge_-0.5=4500|ge_0.0=2702
+ANALOG_QUANTILES|cohort=N12_blind|n=16124|min=-5.866458|p10=-4.271400|p50=-2.862384|p90=-0.828685|p95=-0.256783|p99=0.982916|max=3.192165|ge_-3.0=8603|ge_-2.0=4691|ge_-1.5=3114|ge_-1.0=1893|ge_-0.5=1089|ge_0.0=605

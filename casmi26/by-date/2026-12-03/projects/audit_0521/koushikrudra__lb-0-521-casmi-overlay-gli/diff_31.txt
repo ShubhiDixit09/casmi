@@ -1,0 +1,22 @@
+--- 
++++ 
+@@ -21,0 +22,2 @@
++ANALOG_LOOP_CAP_S = 2700        # ours: wall cap on the per-molecule loop (commit: 284 s for 400 molecules)
++ANALOG_END_HOURS = 7.25         # ours: no molecule starts after this session time
+@@ -44 +46 @@
+-                           capture_output=True, text=True, timeout=3600)
++                           capture_output=True, text=True, timeout=900)
+@@ -103,0 +106 @@
++    _an_deadline = min(time.time() + ANALOG_LOOP_CAP_S, NB_T0 + ANALOG_END_HOURS * 3600)   # ours
+@@ -104,0 +108,4 @@
++        if time.time() > _an_deadline:   # ours: partial dump is still written below
++            audit['deadline'] += 1
++            new.append(smis)
++            continue
+@@ -124 +131,2 @@
+-                dumped[mid] = dict(direct=float(dm), cands={k: float(p) for k, p in zip(top.ik14, top.pred)})
++                dumped[mid] = dict(direct=float(dm), cands={k: float(p) for k, p in zip(top.ik14, top.pred)},
++                                   smiles={k: s for k, s in zip(top.ik14.head(5), top.smiles.head(5))})   # ours (N34-A): for the AN2 cell
+@@ -179 +187 @@
+-        print(f'[analog] dumped candidates for {len(dumped)} molecules in {time.time() - t0:.0f}s')
++        print(f'[analog] dumped candidates for {len(dumped)} molecules in {time.time() - t0:.0f}s', dict(audit))

@@ -1,0 +1,3 @@
+NP234_AUDIT|identities=234|spectra=1097|median_spec=4.0|mh_pos=198|m_neg=116|na_pos=57|nh4_pos=34|other_adduct=58|in_val_split_v2=234|outside_val_split_v2=0
+NP234_POLARITY|positive_only=96|negative_only=14|mixed=124|other_only=0
+CELL35_PARITY|matched_rows=145/150|exact_mrr=0.668901958|saved_mrr=0.668808718|diff=+0.000093240|row_diff=5|ids=['m76_130', 'm76_131', 'm76_134', 'm76_138', 'm76_149']

@@ -1,0 +1,5 @@
+--- 
++++ 
+@@ -4 +4 @@
+-ICEGL_GL_POLICY = 'H1N1'   # 'H1N1' | 'N1' | 'AS355' (= exp355 GL input)
++ICEGL_GL_POLICY = 'AS355'   # 'H1N1' | 'N1' | 'AS355' (= exp355 GL input)

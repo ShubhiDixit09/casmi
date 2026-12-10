@@ -1,0 +1,15 @@
+--- 
++++ 
+@@ -144 +144,11 @@
+-print(apply_overlay('formula_consensus', Path('/kaggle/working/submission.csv'), Path(COMP), Path('/kaggle/input')))
++import time as _ov_time, traceback as _ov_tb
++try:  # ours: session guard + fail closed in the rerun (apply_overlay writes through tmp + replace)
++    if _ov_time.time() - NB_T0 > 8.6 * 3600:
++        print('[overlay] skipped: session guard, submission.csv kept', flush=True)
++    else:
++        print(apply_overlay('formula_consensus', Path('/kaggle/working/submission.csv'), Path(COMP), Path('/kaggle/input')))
++except Exception:
++    _ov_tb.print_exc()
++    if not IS_RERUN:
++        raise
++    print('[overlay] failed in the scoring rerun, submission.csv kept', flush=True)

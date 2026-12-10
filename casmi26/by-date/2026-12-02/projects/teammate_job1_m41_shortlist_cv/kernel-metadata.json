@@ -1,0 +1,25 @@
+{
+  "id": "krishnaanchal/casmi26-teammate-job1-m41-shortlist-cv",
+  "title": "casmi26-teammate-job1-m41-shortlist-cv",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "machine_shape": "NvidiaTeslaT4",
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "ishankarnick/casmi26-vt0",
+    "ishankarnick/casmi26-vtlp"
+  ],
+  "kernel_sources": [
+    "popwenman/casmi26-scorer-train-v80",
+    "krishnaanchal/casmi26-simnp-scorer-450k-v3"
+  ]
+}

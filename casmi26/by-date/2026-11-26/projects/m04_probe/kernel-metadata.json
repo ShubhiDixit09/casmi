@@ -1,0 +1,23 @@
+{
+  "id": "krishnaanchal/casmi26-m04-probe",
+  "title": "CASMI26 M04 Probe",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel",
+    "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+    "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "taeyangg4/casmi26-extlib-gnps-full",
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+    "nakhun/casmi26-extlib2",
+    "qwertykeypadapple/casmi26-lotus-candidates"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "krishnaanchal/casmi26-m76-q2-clean-ablation-gpu",
+  "title": "casmi26-m76-q2-clean-ablation-gpu",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu",
+    "chemistry"
+  ],
+  "dataset_sources": [
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "metric/rdkit-2026-3-3-wheel",
+    "krishnaanchal/casmi26-fiora-runtime-mount",
+    "jnliang/casmi26-scorer-v7-crossphys",
+    "jnliang/casmi26-scorer-v7-xinst",
+    "jnliang/casmi26-scorer-v9-fwdfrag",
+    "jnliang/casmi26-scorer-v10-fwdfrag",
+    "jnliang/casmi26-scorer-v11-isomercross"
+  ],
+  "kernel_sources": [
+    "krishnaanchal/casmi26-m76-live-k0-150-v3",
+    "krishnaanchal/casmi26-fiora-timstof-ft"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}

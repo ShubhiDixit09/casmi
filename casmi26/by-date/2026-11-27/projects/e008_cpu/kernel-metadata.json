@@ -1,0 +1,1 @@
+{"id": "krishnaanchal/casmi26-e008-reserve-audit", "title": "CASMI26 E008 Reserve Audit", "code_file": "notebook.ipynb", "language": "python", "kernel_type": "notebook", "is_private": true, "enable_gpu": false, "enable_internet": false, "kernel_sources": ["krishnaanchal/casmi26-lb-0-509-47-7m-virtual-natural-product"], "dataset_sources": ["metric/rdkit-2026-3-3-wheel"]}

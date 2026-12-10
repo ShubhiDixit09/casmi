@@ -1,0 +1,24 @@
+TEST400_SPREAD|channel=engine|inst=ALL|n=400|spectra=1213|multi=345|gt10ppm=0|gt20ppm=0|gt35ppm=0|gt05Da=0|exact2_gt10ppm=0|exact2_gt20ppm=0|exact2_gt35ppm=0|exact2_gt05Da=0|unmapped_molecules=0|unmapped_spectra=0
+TEST400_SPREAD|channel=engine|inst=timsTOF|n=400|spectra=1213|multi=345|gt10ppm=0|gt20ppm=0|gt35ppm=0|gt05Da=0|exact2_gt10ppm=0|exact2_gt20ppm=0|exact2_gt35ppm=0|exact2_gt05Da=0|unmapped_molecules=0|unmapped_spectra=0
+TEST400_SPREAD|channel=engine|inst=QTOF|n=0|spectra=0|multi=0|gt10ppm=0|gt20ppm=0|gt35ppm=0|gt05Da=0|exact2_gt10ppm=0|exact2_gt20ppm=0|exact2_gt35ppm=0|exact2_gt05Da=0|unmapped_molecules=0|unmapped_spectra=0
+TEST400_SPREAD|channel=engine|inst=Orbitrap|n=0|spectra=0|multi=0|gt10ppm=0|gt20ppm=0|gt35ppm=0|gt05Da=0|exact2_gt10ppm=0|exact2_gt20ppm=0|exact2_gt35ppm=0|exact2_gt05Da=0|unmapped_molecules=0|unmapped_spectra=0
+TEST400_SPREAD|channel=engine|inst=Other|n=0|spectra=0|multi=0|gt10ppm=0|gt20ppm=0|gt35ppm=0|gt05Da=0|exact2_gt10ppm=0|exact2_gt20ppm=0|exact2_gt35ppm=0|exact2_gt05Da=0|unmapped_molecules=0|unmapped_spectra=0
+TEST400_SPREAD|channel=pubchem|inst=ALL|n=400|spectra=1213|multi=345|gt10ppm=0|gt20ppm=0|gt35ppm=0|gt05Da=0|exact2_gt10ppm=0|exact2_gt20ppm=0|exact2_gt35ppm=0|exact2_gt05Da=0|unmapped_molecules=0|unmapped_spectra=0
+TEST400_SPREAD|channel=pubchem|inst=timsTOF|n=400|spectra=1213|multi=345|gt10ppm=0|gt20ppm=0|gt35ppm=0|gt05Da=0|exact2_gt10ppm=0|exact2_gt20ppm=0|exact2_gt35ppm=0|exact2_gt05Da=0|unmapped_molecules=0|unmapped_spectra=0
+TEST400_SPREAD|channel=pubchem|inst=QTOF|n=0|spectra=0|multi=0|gt10ppm=0|gt20ppm=0|gt35ppm=0|gt05Da=0|exact2_gt10ppm=0|exact2_gt20ppm=0|exact2_gt35ppm=0|exact2_gt05Da=0|unmapped_molecules=0|unmapped_spectra=0
+TEST400_SPREAD|channel=pubchem|inst=Orbitrap|n=0|spectra=0|multi=0|gt10ppm=0|gt20ppm=0|gt35ppm=0|gt05Da=0|exact2_gt10ppm=0|exact2_gt20ppm=0|exact2_gt35ppm=0|exact2_gt05Da=0|unmapped_molecules=0|unmapped_spectra=0
+TEST400_SPREAD|channel=pubchem|inst=Other|n=0|spectra=0|multi=0|gt10ppm=0|gt20ppm=0|gt35ppm=0|gt05Da=0|exact2_gt10ppm=0|exact2_gt20ppm=0|exact2_gt35ppm=0|exact2_gt05Da=0|unmapped_molecules=0|unmapped_spectra=0
+TEST_ADDUCT|adduct=[M+Na]+|molecules=16|spectra=22|engine_offset=22.989220701|pubchem_offset=22.989220701
+TEST_ADDUCT|adduct=[M+NH4]+|molecules=3|spectra=4|engine_offset=18.033825553|pubchem_offset=18.033825553
+TEST_ADDUCT|adduct=[M+FA-H]-|molecules=0|spectra=0|engine_offset=nan|pubchem_offset=nan
+TEST_ADDUCT|adduct=[M+CH2O2-H]-|molecules=17|spectra=31|engine_offset=44.998202851|pubchem_offset=44.998202851
+TEST_ADDUCT|adduct=[M+HCOO]-|molecules=0|spectra=0|engine_offset=nan|pubchem_offset=44.998202851
+TEST_UNMAPPED|{}
+NP_PANEL_JOIN|benchmark=250|matched=234|instruments={'timsTOF': 1097}
+NP250_DRIFT|cohort=benchmark_all_spectra|channel=engine|n=234|expected=250|spectra=1097|spec_gt10ppm=2|spec_gt20ppm=1|spec_gt35ppm=0|median_gt10ppm=0|median_gt15ppm=0|median_gt20ppm=0|median_gt30ppm=0|has_clean_spec_lt10ppm_when_median_fails=0|recoverable_at_35ppm=0
+NP250_DRIFT|cohort=benchmark_all_spectra|channel=pubchem|n=234|expected=250|spectra=1097|spec_gt10ppm=2|spec_gt20ppm=1|spec_gt35ppm=0|median_gt10ppm=0|median_gt15ppm=0|median_gt20ppm=0|median_gt30ppm=0|has_clean_spec_lt10ppm_when_median_fails=0|recoverable_at_35ppm=0
+TRAIN_INST_DRIFT|cohort=QTOF|channel=engine|n=999|expected=1000|spectra=11632|spec_gt10ppm=2238|spec_gt20ppm=836|spec_gt35ppm=386|median_gt10ppm=80|median_gt15ppm=50|median_gt20ppm=43|median_gt30ppm=34|has_clean_spec_lt10ppm_when_median_fails=33|recoverable_at_35ppm=47
+TRAIN_INST_DRIFT|cohort=QTOF|channel=pubchem|n=1000|expected=1000|spectra=11641|spec_gt10ppm=2226|spec_gt20ppm=824|spec_gt35ppm=374|median_gt10ppm=80|median_gt15ppm=50|median_gt20ppm=43|median_gt30ppm=34|has_clean_spec_lt10ppm_when_median_fails=33|recoverable_at_35ppm=47
+TRAIN_INST_DRIFT|cohort=timsTOF|channel=engine|n=1000|expected=1000|spectra=6373|spec_gt10ppm=0|spec_gt20ppm=0|spec_gt35ppm=0|median_gt10ppm=0|median_gt15ppm=0|median_gt20ppm=0|median_gt30ppm=0|has_clean_spec_lt10ppm_when_median_fails=0|recoverable_at_35ppm=0
+TRAIN_INST_DRIFT|cohort=timsTOF|channel=pubchem|n=1000|expected=1000|spectra=6373|spec_gt10ppm=0|spec_gt20ppm=0|spec_gt35ppm=0|median_gt10ppm=0|median_gt15ppm=0|median_gt20ppm=0|median_gt30ppm=0|has_clean_spec_lt10ppm_when_median_fails=0|recoverable_at_35ppm=0
+DRIFT_DONE|secs=24.22

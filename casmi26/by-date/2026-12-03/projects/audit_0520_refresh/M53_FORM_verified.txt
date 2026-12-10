@@ -1,0 +1,6 @@
+M53_FORM|cohort=ALL_UNSEEN|arm=formula|n=338|base_mrr25=0.417097|mrr25=0.520935|rescues=147|damages=5|boot95_lo=0.085297|boot95_hi=0.122727|blind_n=286|blind_base=0.093663|blind_mrr25=0.152351
+M53_FORM|cohort=ALL_UNSEEN|arm=nlc|n=338|base_mrr25=0.417097|mrr25=0.420363|rescues=22|damages=6|boot95_lo=0.000964|boot95_hi=0.005990|blind_n=286|blind_base=0.093663|blind_mrr25=0.092961
+M53_FORM|cohort=ALL_UNSEEN|arm=nlc_then_formula|n=338|base_mrr25=0.417097|mrr25=0.529025|rescues=147|damages=5|boot95_lo=0.089975|boot95_hi=0.134405|blind_n=286|blind_base=0.093663|blind_mrr25=0.153052
+M53_FORM|cohort=NP_VT15|arm=formula|n=238|base_mrr25=0.366362|mrr25=0.506042|rescues=125|damages=0|boot95_lo=0.115098|boot95_hi=0.162896|blind_n=204|blind_base=0.077314|blind_mrr25=0.148858
+M53_FORM|cohort=NP_VT15|arm=nlc|n=238|base_mrr25=0.366362|mrr25=0.370206|rescues=18|damages=5|boot95_lo=0.000839|boot95_hi=0.007420|blind_n=204|blind_base=0.077314|blind_mrr25=0.077319
+M53_FORM|cohort=NP_VT15|arm=nlc_then_formula|n=238|base_mrr25=0.366362|mrr25=0.515976|rescues=125|damages=0|boot95_lo=0.123523|boot95_hi=0.178007|blind_n=204|blind_base=0.077314|blind_mrr25=0.149786

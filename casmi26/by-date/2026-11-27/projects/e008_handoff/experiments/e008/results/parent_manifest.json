@@ -1,0 +1,115 @@
+{
+  "parent_url": "https://www.kaggle.com/code/krishnaanchal/casmi26-lb-0-509-47-7m-virtual-natural-product?scriptVersionId=373356014",
+  "scriptVersionId": 373356014,
+  "version_label": 1,
+  "source_sha256": "73b91a2f81f2628f74d3c10a4f7e4ea29c07f9f0de3591e05f087009ed73df7e",
+  "base_source_sha256": "5f2557c2ddd8a134f272ae06f52bc32b9751dfbc4510ebf708950e9cd9814f0e",
+  "code_cell_sha256": [
+    "46243fcc394d3ad1cbd14818c15b8fd36ccc32e87f8affabc13fb3f3ea1fdbfa",
+    "5f407becd26523267665876fd8eca7f590921305f30e84c9ecc312b89765a857",
+    "a39902b5293e44366a19d37d142ad6f9bf01e7350a5d97ec5d850cc78a4f8ff0",
+    "ba245c0619ca956e81856dee1292f7dbb8bee1527635e5a157e7e65578303f1f",
+    "4f2e1794c8025bba19c85eeda8e79597014b936e2f7e301b7fb58c9522fb7c14",
+    "43ebebd1ac4f9d788d490ea21b92dfeda70f31402d48ac84a40dffb4f5262372",
+    "0323f9663d876f8d3b4fb355f4e4a30f26d6e890479422e3a49314e0006d6d09",
+    "db86020784ff906801f7d466092f1732c9526255e79b4f4102f40ba7dbf09f1e",
+    "bf1a5c4eb5837a55be1a04544a63669caa6ae2bbe49753648e93d0e85ce1cbc1",
+    "bf3e40abb1b41a5532c06cce4b3f6c374e3b2cd2b95745136c200a7e8d2c0112",
+    "ad49c2840a20afa535528824190142a71d2d6329f467bd6eb48bd92a47f307f0",
+    "ae77c4d456d2d04008eeb5db97fc4a868c35e797b0327a4a77dbec2d4131f378",
+    "1d12fe1bfc88272e78e2cfe48fd790edf893cf4fa30d9b6d7c323236abcff9bc",
+    "4ee19d4a3304a8798c599cf3f4704cc5bd99e1af8e2c835c591e67529ecc304e",
+    "4df534788d14b25ac0d98bd4b61c5ea753c28e986d02c61cc9badc82214dd259",
+    "858927ae71dc42fe642097ac0a1709ad9340e4fcb19c1d557932fb8532ebee78",
+    "8b27439af6ea9cae4b664e3aa9098befc011361eea92433b15e7a7a1bfbe96e6",
+    "f7d17ec46ce36e3394ef2416ed1164e2eb36b05c7fd3865979096f71911fe005",
+    "aff91dc94d9ce105e4b77b1cd2373d581313e4ee0971553f0e72e32a719f6d92",
+    "235053c0b6cd73fdc9408f79665105bf73b520e1c2cb960d5d2b05f47eb27dca",
+    "18773a91c7225316c44b3647f265ec7bf2ff5b42d33a42eb55ff5f8344fe6c29",
+    "b0e6567fa97c698aaeffe25b02b3d5797830f11a7c1dbf7ac48c3df35b3b2f37",
+    "052b505cb28580cc4b39392932dfae4dd5e5d59db66d766b066f15cbe2d67dea",
+    "1746d97ed1f5768926a813f3b41acd022648486822c26879bb31e37fac2d51ae"
+  ],
+  "code_cells_match_base": true,
+  "attachment_slugs": {
+    "dataset_sources": [
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "sanpier/casmi-spectrum-model-v1",
+      "taeyangg4/casmi26-extlib-gnps-full",
+      "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "taeyangg4/casmi26-fr3to25-clean",
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "bgunshui/casmi26-scorer-v2-model",
+      "ishankarnick/casmi-scorer-x1full",
+      "ishankarnick/casmi26-vt0",
+      "ishankarnick/casmi26-vtlp",
+      "sanpier/catalogue-experiment-saner",
+      "metric/rdkit-2026-3-3-wheel"
+    ],
+    "kernel_sources": [
+      "popwenman/casmi26-scorer-train-v80"
+    ],
+    "competition_sources": [
+      "enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "model_sources": []
+  },
+  "attachment_versions": [
+    {
+      "sourceType": "competition",
+      "sourceId": 143318
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21146315
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21057797
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21147023
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21021253
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21320784
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21343139
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21543924
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21177404
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 19518628
+    },
+    {
+      "sourceType": "kernelVersion",
+      "sourceId": 364605128
+    }
+  ],
+  "attachment_versions_note": "IDs embedded in pulled notebook. Per-version IDs for the remaining restored metadata slugs were not exposed by CLI.",
+  "parent_version_resolution": "Latest version label 1, exact internal ID 373356014 verified from Kaggle output listing pagination token.",
+  "output_sha256": {
+    "vt_lists.json": "3cc2a154b1a4dc1bf33a97ffc1e239e197a8318058591bc3946a431556e3c071",
+    "submission.csv": "2645e1464b7e274c7bb6453df00beb729e5f9348cc31abf3ef7eb2d8aa0a7604",
+    "submission_before_vt.csv": "e00a3a7c7f98b7f7de75cad47d454b26571f50ebe2dc9e03f34ad88c8d34d8f0"
+  },
+  "inventory_sha256": "f2989d42efdc382d22eb7903887535e9d81d92491b9b00f97e23570d31f74542",
+  "handoff_zip_sha256": "cdc648f8fe211136c4b776341b19d2f916d46f929ebd81b1e010a783b538c28e"
+}

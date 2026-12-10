@@ -1,0 +1,184 @@
+from pathlib import Path
+import hashlib
+_SIM_SHA='64fa77d0229327f4d15920bb36dc4223a47869edb96ec324eb4422f4dcebab01'
+_SIM_RERUN=bool(globals().get('IS_RERUN')) or os.environ.get('KAGGLE_IS_COMPETITION_RERUN','').lower() in ('1','true','yes')
+_SIM_PT=None
+_SIM_BUNDLE=None
+try:
+    _sim_sources=[p for p in Path('/kaggle/input').rglob('final_model.pt')
+                  if p.parent.name=='simnp_scorer_bundle' and 'casmi26-simnp-scorer-450k' in p.parts]
+    if len(_sim_sources)!=1:
+        raise RuntimeError(f'Expected one SimNP scorer: {_sim_sources}')
+    _SIM_PT=_sim_sources[0]
+    with _SIM_PT.open('rb') as _stream:
+        assert hashlib.file_digest(_stream,'sha256').hexdigest()==_SIM_SHA, 'SimNP scorer SHA256 mismatch'
+    _SIM_BUNDLE=_SIM_PT.parent
+    for _name in ('features.py','model.py','config.json','config_used.json'):
+        assert (_SIM_BUNDLE/_name).is_file(), _name
+except Exception as _exc:
+    _SIM_PT=None
+    _SIM_BUNDLE=None
+    if not _SIM_RERUN:
+        raise
+    print(f'[simnp-scorer] warning: v80 fallback after failed artifact verification: {_exc}',flush=True)
+BUNDLE = materialise_sources()
+
+# ---- Dual-Neural Ensemble (0.480+ Base): pair public v1 anchor with primary v80 spectrum model ----
+def _seed_folders(input_root=Path('/kaggle/input')):
+    """Discover retrained 80-epoch scorer checkpoints under /kaggle/input, prioritizing casmi26-scorer-train-v80."""
+    from pathlib import Path as _P
+    _root = _P(input_root)
+    if not _root.exists():
+        return []
+    _hits = []
+    for _p in _root.rglob('final_model.pt'):
+        if 'sample_submission' in _p.parts:
+            continue
+        _par = _p.parent
+        if 'casmi-spectrum-model-v1' in str(_p) or 'kit_staged' in str(_p):
+            continue
+        if (_par / 'config_used.json').is_file() or 'casmi_spectrum_model_ours' in str(_p) or 'scorer-v2-model' in str(_p) or 'casmi26-scorer-train-v80' in str(_p):
+            _hits.append(_p)
+    _hits.sort(key=lambda p: (0 if 'casmi26-scorer-train-v80' in str(p) else 1, str(p)))
+    return [p.parent for p in _hits]
+
+
+def _swap_to_ours(base_bundle):
+    """Find the primary retrained 80-epoch scorer bundle (alexchilton/casmi26-scorer-train-v80) under /kaggle/input."""
+    import shutil as _s
+    from pathlib import Path as _P
+    _folders = _seed_folders(_P('/kaggle/input'))
+    if not _folders:
+        print('OURS: secondary model not found under /kaggle/input, keeping the public bundle')
+        return base_bundle
+    _src = _folders[0]
+    _dst = _P('/kaggle/working/ours_bundle'); _dst.mkdir(parents=True, exist_ok=True)
+    _s.copy2(_P(base_bundle) / 'model.py', _dst / 'model.py')
+    _s.copy2(_P(base_bundle) / 'features.py', _dst / 'features.py')
+    _cfg = _src / 'config_used.json'
+    if _cfg.is_file():
+        _s.copy2(_cfg, _dst / 'config_used.json')
+    _s.copy2(_P(base_bundle) / 'config.json', _dst / 'config.json')
+    _s.copy2(_src / 'final_model.pt', _dst / 'final_model.pt')
+    print('OURS BUNDLE READY:', sorted(p.name for p in _dst.iterdir()), 'from', _src)
+    return str(_dst)
+
+
+PUB_BUNDLE = BUNDLE
+OURS_BUNDLE = _swap_to_ours(PUB_BUNDLE)
+BUNDLE = OURS_BUNDLE
+PIPELINE_DONE = run_public_pipeline()
+if not PIPELINE_DONE and not IS_RERUN and COMMIT_MODE == 'fast':
+    shutil.copyfile(COMP / 'sample_submission.csv', ROOT / 'submission.csv')
+    raise SystemExit('fast commit: sample file written, the scoring rerun runs every stage')
+
+if not PIPELINE_DONE:
+    raise RuntimeError('A real baseline run is required; no placeholder-only submission')
+
+BUNDLE = PUB_BUNDLE
+PUB_OK = score_final_lists()
+NEURAL_OK = PUB_OK
+if PUB_OK:
+    shutil.copyfile(ROOT / 'neural_candidate_features.parquet', ROOT / 'neural_public.parquet')
+else:
+    raise RuntimeError('The 0.468 V2 neural checkpoint is required; refusing silent 0.465 fallback')
+
+def _z_norm(s):
+    g = s.groupby(level=0)
+    return (s - g.transform('mean')) / g.transform(lambda x: x.std(ddof=0)).clip(lower=1e-6)
+
+BUNDLE = OURS_BUNDLE
+OURS_OK = score_final_lists() if OURS_BUNDLE != PUB_BUNDLE else False
+if not OURS_OK:
+    raise RuntimeError('L1 requires the v80 member')
+if OURS_OK:
+    shutil.copyfile(ROOT / 'neural_candidate_features.parquet', ROOT / 'neural_ours.parquet')
+    import pandas as _pd
+    import numpy as _np
+    _a = _pd.read_parquet(ROOT / 'neural_public.parquet').set_index(['molecule_id','smiles'])
+    _b = _pd.read_parquet(ROOT / 'neural_ours.parquet').set_index(['molecule_id','smiles']).reindex(_a.index)
+
+    def _score_sim(evidence, output, expected_index, label):
+        if _SIM_BUNDLE is None:
+            return None
+        try:
+            # Identical scorer entry point, device and float32 path as v80.
+            _driver=CODE/'neural_scores.py'
+            _text=_driver.read_text(encoding='utf8')
+            _end="    print('NEURAL FEATURES',result.shape,checkpoint,flush=True)"
+            assert _text.count(_end)==1
+            _text=_text.replace(_end,_end+"\n    del model\n    import gc\n    gc.collect()\n    if device.startswith('cuda'): torch.cuda.empty_cache()")
+            _text=_text.replace("model.load_state_dict(ck['state_dict'])","model.load_state_dict(ck['state_dict'],strict=True)")
+            _child=CODE/'simnp_neural_scores.py'
+            compile(_text,str(_child),'exec')
+            _child.write_text(_text,encoding='utf8')
+            _args=[sys.executable,_child,_SIM_BUNDLE,'final_model.pt',evidence,
+                   ROOT/'effective_query_spectra.parquet',output,'cuda']
+            _timeout=min(180,max(1,8.6*3600-(time.time()-NB_T0)))
+            _res=subprocess.run(list(map(str,_args)),cwd=ROOT,capture_output=True,text=True,timeout=_timeout)
+            if _res.returncode:
+                raise RuntimeError((_res.stdout+_res.stderr)[-1800:])
+            _result=_pd.read_parquet(output).set_index(['molecule_id','smiles']).reindex(expected_index)
+            assert not _result.neural_ok.isna().any() and _result.neural_ok.any(), 'SimNP coverage or alignment invalid'
+            assert _np.isfinite(_result[['neural_score','neural_cos','neural_fp','neural_std']].to_numpy()).all(), 'SimNP invalid neural scores'
+            print(f'[simnp-scorer] {label} SHA256=PASS n_scored={int(_result.neural_ok.sum())}',flush=True)
+            return _result
+        except Exception as _err:
+            if not _SIM_RERUN:
+                raise
+            print(f'[simnp-scorer] warning: {label} v80 fallback: {_err}',flush=True)
+            return None
+
+    _sim=_score_sim(ROOT/'frozen_candidate_evidence.parquet',ROOT/'neural_simnp.parquet',_a.index,'main')
+    if _sim is None:
+        _sim=_b
+    _a['neural_score'] = (.50*_z_norm(_a['neural_score'].astype(float).fillna(0))
+                          +.15*_z_norm(_b['neural_score'].astype(float).fillna(0))
+                          +.35*_z_norm(_sim['neural_score'].astype(float).fillna(0)))
+    _a['neural_cos'] = .50*_a['neural_cos'] + .15*_b['neural_cos'].fillna(0) + .35*_sim['neural_cos'].fillna(0)
+    _a['neural_fp'] = .50*_a['neural_fp'] + .15*_b['neural_fp'].fillna(0) + .35*_sim['neural_fp'].fillna(0)
+    _a['neural_std'] = .50*_a['neural_std'] + .15*_b['neural_std'].fillna(0) + .35*_sim['neural_std'].fillna(0)
+    _a['neural_ok'] = _a['neural_ok'].astype(bool) & _b['neural_ok'].fillna(False).astype(bool) & _sim['neural_ok'].astype(bool)
+    _a.reset_index().to_parquet(ROOT / 'neural_candidate_features.parquet', index=False)
+    print('ENSEMBLE primary neural = .50*z(public) + .15*z(v80) + .35*z(SimNP)', flush=True)
+
+BUNDLE = OURS_BUNDLE
+OUTSIDERS_OK = score_outside_candidates(needed=True)
+if OUTSIDERS_OK and OURS_OK and (ROOT / 'outsider_neural_features.parquet').is_file():
+    shutil.copyfile(ROOT / 'outsider_neural_features.parquet', ROOT / 'outsider_ours.parquet')
+    try:
+        run_stage([sys.executable, CODE / 'neural_scores.py', PUB_BUNDLE, 'final_model.pt',
+                   ROOT / 'outsider_evidence.parquet', ROOT / 'effective_query_spectra.parquet',
+                   ROOT / 'outsider_public.parquet', 'cuda'],
+                  ROOT / 'outsiders_neural_pub.log', 'Neural scorer · outside candidates (public)', quiet=True)
+        import pandas as _pd
+        _oa = _pd.read_parquet(ROOT / 'outsider_public.parquet').set_index(['molecule_id', 'smiles'])
+        _ob = _pd.read_parquet(ROOT / 'outsider_ours.parquet').set_index(['molecule_id', 'smiles']).reindex(_oa.index)
+        _osim = _score_sim(ROOT/'outsider_evidence.parquet',ROOT/'outsider_simnp.parquet',_oa.index,'outsider')
+        if _osim is None:
+            _osim=_ob
+        _oa['neural_score'] = (.50*_z_norm(_oa['neural_score'].astype(float).fillna(0))
+                               +.15*_z_norm(_ob['neural_score'].astype(float).fillna(0))
+                               +.35*_z_norm(_osim['neural_score'].astype(float).fillna(0)))
+        _oa['neural_cos'] = .50*_oa['neural_cos'] + .15*_ob['neural_cos'].fillna(0) + .35*_osim['neural_cos'].fillna(0)
+        _oa['neural_fp'] = .50*_oa['neural_fp'] + .15*_ob['neural_fp'].fillna(0) + .35*_osim['neural_fp'].fillna(0)
+        _oa['neural_std'] = .50*_oa['neural_std'] + .15*_ob['neural_std'].fillna(0) + .35*_osim['neural_std'].fillna(0)
+        _oa['neural_ok'] = _oa['neural_ok'].astype(bool) & _ob['neural_ok'].fillna(False).astype(bool) & _osim['neural_ok'].astype(bool)
+        _oa.reset_index().to_parquet(ROOT / 'outsider_neural_features.parquet', index=False)
+        print('ENSEMBLE outsider neural = .50*z(public) + .15*z(v80) + .35*z(SimNP)', flush=True)
+    except Exception as _e:
+        if not _SIM_RERUN:
+            raise RuntimeError('L1 outsider ensemble failed') from _e
+        print(f'[simnp-scorer] warning: outsider blend retained v80: {_e}',flush=True)
+
+# ── Stage 3: Consensus & Candidate Selection ──────────────────────────────────
+CONSENSUS_OK, REPORT, MOVES = build_consensus()
+if not CONSENSUS_OK:
+    raise RuntimeError('Unable to reproduce the V2 control')
+SUBMITTED = choose_and_submit()
+if SUBMITTED != VARIANT:
+    raise RuntimeError(f'Expected {VARIANT}, got {SUBMITTED}')
+shutil.copy2(VARIANTS_DIR / 'submission_V2.csv', ROOT / 'submission_control_V2.csv')
+show_neural_summary()
+show_variant_board()
+print('Exact V2 control:', hashlib.sha256((ROOT / 'submission_control_V2.csv').read_bytes()).hexdigest()[:16])
