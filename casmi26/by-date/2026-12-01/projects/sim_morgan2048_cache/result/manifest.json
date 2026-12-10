@@ -1,0 +1,18 @@
+{
+  "n_rows": 250000,
+  "n_valid": 250000,
+  "parity_mismatches": 0,
+  "parity_n": 100,
+  "bitorder": "big",
+  "fingerprint_function": "features.structure",
+  "features_sha256": "a97ad9b3ab3711517864d56e497e1672cb29bb05683c72b52db9f9b0a17b1455",
+  "rdkit": "2026.03.3",
+  "sim_meta_sha256": "d1f9dbb46c95e8eb085718b1b84c487497261754da9057c1199bfce0b87421c1",
+  "shape": [
+    250000,
+    256
+  ],
+  "packed_sha256": "5231cc0a1c5d0f9f246a325ccbfed2bcf90cbe3354a79de51af44f8a19189c11",
+  "valid_sha256": "32fea5ad2bddd5b3f18ed4fea9446658954b3b68d8e70eeaaaac190e356461e4",
+  "workers": 4
+}

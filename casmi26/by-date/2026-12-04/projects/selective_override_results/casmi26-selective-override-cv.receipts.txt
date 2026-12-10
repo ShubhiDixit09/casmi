@@ -1,0 +1,4 @@
+OVERRIDE|reference_in_other_libraries|n=66|base=0.971074|challenger=0.971074|blind=0.971074|recall25=1.000000
+OVERRIDE|structure_in_pool_no_reference|n=66|base=0.982323|challenger=0.982323|blind=0.982323|recall25=1.000000
+OVERRIDE|structure_removed_from_pool|n=66|base=0.391414|challenger=0.391414|blind=0.391414|recall25=0.424242
+OVERRIDE|SUMMARY|n_molecules=66|n_scaffolds=51|delta=0.000000|lo=0.000000|hi=0.000000|panel_pass=False

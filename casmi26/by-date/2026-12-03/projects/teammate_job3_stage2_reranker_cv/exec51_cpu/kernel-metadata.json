@@ -1,0 +1,16 @@
+{
+  "id": "krishnaanchal/casmi26-job3b-exec51-cpu-smoke",
+  "title": "casmi26-job3b-exec51-cpu-smoke",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel"
+  ],
+  "kernel_sources": [
+    "krishnaanchal/casmi26-job3a-exec50-cpu-e2e"
+  ]
+}

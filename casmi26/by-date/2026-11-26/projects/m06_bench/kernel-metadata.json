@@ -1,0 +1,17 @@
+{
+  "id": "krishnaanchal/casmi26-m06-bench",
+  "title": "CASMI26 M06 Bench",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel",
+    "ahmedberatozer/casmi26-v2-pool",
+    "ahmedberatozer/casmi26-v4b-models"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

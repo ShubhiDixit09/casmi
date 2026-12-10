@@ -1,0 +1,24 @@
+dataset|relation_to_K2|visibility
+samartalwar/casmi-2026-spectral-library-massbankharmonized|inherited|not checked in EXEC 86
+sanpier/casmi-spectrum-model-v1|inherited|not checked in EXEC 86
+taeyangg4/casmi26-extlib-gnps-full|inherited|not checked in EXEC 86
+dmitriigluzdov/casmi26-fold-safe-fpnet|inherited|not checked in EXEC 86
+taeyangg4/casmi26-fr3to25-clean|inherited|not checked in EXEC 86
+dmitriigluzdov/casmi26-natural-product-knowledge-table|inherited|not checked in EXEC 86
+dmitriigluzdov/casmi26-natural-product-panel-benchmark|inherited|not checked in EXEC 86
+dmitriigluzdov/casmi26-pubchem-popularity-prior|inherited|not checked in EXEC 86
+dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets|inherited|not checked in EXEC 86
+jnliang/casmi26-scorer-v10-fwdfrag|new|PUBLIC
+jnliang/casmi26-scorer-v11-isomercross|new|PUBLIC
+bgunshui/casmi26-scorer-v2-model|inherited|not checked in EXEC 86
+jnliang/casmi26-scorer-v7-crossphys|new|PUBLIC
+jnliang/casmi26-scorer-v7-xinst|new|PUBLIC
+ishankarnick/casmi-scorer-x1full|inherited|not checked in EXEC 86
+ishankarnick/casmi26-vt0|inherited|not checked in EXEC 86
+ishankarnick/casmi26-vtlp|inherited|not checked in EXEC 86
+ishankarnick/casmi26-vtpid|inherited|not checked in EXEC 86
+ahmedberatozer/casmi26-glacier|new|PUBLIC
+ahmedberatozer/casmi26-iceberg|new|PUBLIC
+jnliang/casmi26-scorer-v9-fwdfrag|new|PUBLIC
+sanpier/catalogue-experiment-saner|inherited|PUBLIC
+metric/rdkit-2026-3-3-wheel|inherited|not checked in EXEC 86

@@ -1,0 +1,17 @@
+{
+  "sha256": {
+    "final_model.pt": "4e77c66a952909638d0d514eccde2a4819623c2557257d4d80d4c7d6b307005a",
+    "best_combined.pt": "7cbe1067ad4cb763d355f860154551e9f5dc0d569b0da0c083a29aa240cde28d",
+    "best_npvt15.pt": "ddf0eef3a08825197c6ad14794e4e7c0fe17a15d82a7fd6c1f698701edc9d6d4",
+    "config.json": "b0d55320eda5363f1be5c734ae19931db80802c2549b740272250e207f6e9cea",
+    "config_used.json": "b0d55320eda5363f1be5c734ae19931db80802c2549b740272250e207f6e9cea",
+    "model.py": "2547418857386d1c2513fd1ab6c70961e6a96e73d9d495bbfe3052197e69dc39",
+    "features.py": "a97ad9b3ab3711517864d56e497e1672cb29bb05683c72b52db9f9b0a17b1455",
+    "cotrain_model.pt": "0b6ed0f86af055373eff9dc443143dd6342d8c69d7da90a777806af50ab88403"
+  },
+  "strict_state_dict": true,
+  "steps": 70000,
+  "holdout_overlap": 0,
+  "cache_sha256": "5231cc0a1c5d0f9f246a325ccbfed2bcf90cbe3354a79de51af44f8a19189c11",
+  "wall_s": 11578.71001299
+}

@@ -1,0 +1,25 @@
+{
+  "id": "krishnaanchal/casmi-frnet-scale-v2",
+  "title": "CASMI FRNet Scale v2",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel",
+    "taeyangg4/casmi26-fr3to25-clean",
+    "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+    "qwertykeypadapple/casmi26-lotus-candidates",
+    "ishankarnick/casmi26-vt0",
+    "ishankarnick/casmi26-vtlp"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": [
+    "krishnaanchal/casmi-frnet-np-v1"
+  ],
+  "machine_shape": "NvidiaTeslaT4"
+}

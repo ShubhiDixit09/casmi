@@ -1,0 +1,2 @@
+Q2_NATIVE_SANITY|channel=iceberg|n=4916|mean_abs_delta=0.024298
+Q2_NATIVE_SANITY|channel=glacier|n=4948|mean_abs_delta=0.026696

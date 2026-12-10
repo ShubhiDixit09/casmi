@@ -1,0 +1,17 @@
+{
+  "id": "krishnaanchal/casmi26-m41-analog-vt-cpu-cv",
+  "title": "casmi26-m41-analog-vt-cpu-cv",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel",
+    "ishankarnick/casmi26-vt0"
+  ]
+}

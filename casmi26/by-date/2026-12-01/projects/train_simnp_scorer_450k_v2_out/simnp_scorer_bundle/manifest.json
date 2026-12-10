@@ -1,0 +1,15 @@
+{
+  "sha256": {
+    "final_model.pt": "00473a21214871b7a8d51ff225573b607b3e406005c1855e112968822fbf9a8e",
+    "best_model.pt": "00473a21214871b7a8d51ff225573b607b3e406005c1855e112968822fbf9a8e",
+    "config.json": "218b4b53ab9e43a90a42a8cc18c746f0503af8544db36fc0022619ed11db420d",
+    "config_used.json": "218b4b53ab9e43a90a42a8cc18c746f0503af8544db36fc0022619ed11db420d",
+    "model.py": "2547418857386d1c2513fd1ab6c70961e6a96e73d9d495bbfe3052197e69dc39",
+    "features.py": "a97ad9b3ab3711517864d56e497e1672cb29bb05683c72b52db9f9b0a17b1455"
+  },
+  "strict_state_dict": true,
+  "steps": 55000,
+  "holdout_overlap": 0,
+  "cache_sha256": "5231cc0a1c5d0f9f246a325ccbfed2bcf90cbe3354a79de51af44f8a19189c11",
+  "wall_s": 8217.529402032
+}

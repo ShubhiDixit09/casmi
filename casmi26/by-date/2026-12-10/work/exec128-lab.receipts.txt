@@ -1,0 +1,11 @@
+Q2_NATIVE_SANITY|channel=iceberg|n=7474|mean_abs_delta=0.036507
+Q2_NATIVE_SANITY|channel=glacier|n=7793|mean_abs_delta=0.042767
+UNLOCK_PARITY|panel=NP234|all=0.898266370|np=0.898266370|max_diff=0.000000030
+NP234_STRATA|ge80=45|70to80=34|50to70=67|lt50=88|missing=0
+UNLOCK_GROUPS|rows=357|unique=309|shared=48
+NP234_Q4_PARITY|mrr=0.922387927|expected=.922387927
+NP234_GAP_TAXONOMY|n=234|q4_rank1=207|q4_rank2_25_same_formula=27|q4_rank2_25_diff_formula=0|q4_outside_top25=0|recall25=1.000000000
+NP234_MRR_GAP|rank2_25_same_formula_mrr_gap=0.077612073|rank2_25_diff_formula_mrr_gap=0.000000000|outside_top25_mrr_gap=0.000000000
+NP234_VT_CEILING|vt_nonempty=233|median_vt_len=50|miss_in_vt_top50=0|miss_in_prevt_sub=0|truly_absent_from_both=0|rank2_25_in_vt_rank2_50=0|lt70_miss_in_vt=0
+NP234_VT_STRATUM|lt70|n=155|vt_nonempty=154|miss_in_vt_top50=0|miss_in_prevt_sub=0|truly_absent_from_both=0|rank2_25_in_vt_rank2_50=0
+NP234_VT_STRATUM|ge70|n=79|vt_nonempty=79|miss_in_vt_top50=0|miss_in_prevt_sub=0|truly_absent_from_both=0|rank2_25_in_vt_rank2_50=0

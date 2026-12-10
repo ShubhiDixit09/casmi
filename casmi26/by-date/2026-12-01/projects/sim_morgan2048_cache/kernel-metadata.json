@@ -1,0 +1,18 @@
+{
+  "id": "krishnaanchal/casmi26-sim-morgan2048-cache",
+  "title": "CASMI26 Sim Morgan2048 Cache",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel"
+  ],
+  "kernel_sources": [
+    "krishnaanchal/casmi26-sim-coconut-corpus",
+    "popwenman/casmi26-scorer-train-v80"
+  ]
+}

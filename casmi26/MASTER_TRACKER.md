@@ -1,0 +1,1395 @@
+## Master CV vs. LB Ledger
+
+| Sub | Sub ID | Exact Diff | Unified OOF CV (338 / NP_VT15 / Iso174) | Paired 95% CI | Blind Delta | Public LB | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| L3 v1 | Unverified | K0 + negative-mode FIORA + Scorer v3 | Exact-arm CV missing | Unmeasured | Unmeasured | 0.511 | RETIRED, user-reported UI score |
+| Multi-spectrum reserve | — | Preserve first 20 available single-spectrum candidates, then fill with consensus proposals | Separate fresh 512, 0.778251 → 0.780319 | [+0.000272, +0.004237] vs single spectrum | +0.000632 on 509, CI [−0.000071, +0.001429] | — | Retrieval validated against fold0 proxy. Production promotion held. |
+| Selective override | — | Learned top-five promotion on scaffold-held-out panel | Separate 66-key panel, reference 0.971074 / in-pool 0.982323 / removed 0.391414 | Delta [0, 0] on all three | No real lift | — | HOLD |
+| Multi-spectrum consensus | — | Combine up to eight adduct and energy views using fold0 | Separate 512 held-out identities, 0.783837 → 0.785458 | [−0.018554, +0.021004] | Unmeasured in discovery | — | HOLD, recall 497/512 → 505/512 |
+| I0 v1 | 59037770 | 0.509 anchor with VT kmax=1 and v80 VT weight 0.15 | Exact-arm CV missing | Unmeasured | Unmeasured | 0.511 | COMPLETE |
+| I1 v1 | 59046485 | I0 plus pre-standardized 60/40 SimNP blend with S1 and S2-best in PubChem and VT | Exact-arm CV missing | Unmeasured | Unmeasured | 0.483 | COMPLETE |
+| J v1 | Unverified | I0 plus negative-only FIORA VT blend 0.20 and Rank-1-locked tail blend 0.40 | Exact-arm CV missing | Unmeasured | Unmeasured | 0.512 | Team UI score, ID unverified |
+| K0 v1 | Unverified | 376016416 parent-spectrum VT with vtpid and restored sample-order smoke check | Exact-arm CV missing | Unmeasured | Unmeasured | 0.512 | Team UI score, ID unverified |
+| Unmapped | 59033977 | Source version unverified | Exact-arm CV missing | Unmeasured | Unmeasured | 0.510 | COMPLETE |
+| Unmapped | 59161237 | Source version unverified | Exact-arm CV missing | Unmeasured | Unmeasured | 0.512 | COMPLETE |
+| Unmapped | 59162109 | Source version unverified | Exact-arm CV missing | Unmeasured | Unmeasured | 0.512 | COMPLETE |
+| Unmapped | 59173494 | Source version unverified | Exact-arm CV missing | Unmeasured | Unmeasured | 0.512 | COMPLETE |
+| Unmapped | 59173598 | Source version unverified | Exact-arm CV missing | Unmeasured | Unmeasured | 0.512 | COMPLETE |
+| Unmapped | 59174556 | Source version unverified | Exact-arm CV missing | Unmeasured | Unmeasured | 0.512 | COMPLETE |
+| exp355 0511 icegl only | Unverified | 0.511 anchor with ICEBERG and GLACIER overlay | Exact-arm CV missing | Unmeasured | Unmeasured | 0.514 | Team UI score, ID unverified |
+| Unmapped | 59191256 | Source version unverified | Exact-arm CV missing | Unmeasured | Unmeasured | 0.514 | COMPLETE |
+| K1 candidate mapping | 59193592 | K1 arm used VT-only three-way SimNP. Exact source-to-ID receipt unverified | Exact-arm CV missing | Unmeasured | Unmeasured | — | COMPLETE with hidden-rerun error, no score |
+| Parent Spectrum Reranking v1 | Unverified | Shubhi notebook, exact scoring diff unverified | Exact-arm CV missing | Unmeasured | Unmeasured | 0.497 | Team UI score, ID unverified |
+| Unmapped | 59206647 | Source version unverified | Exact-arm CV missing | Unmeasured | Unmeasured | 0.497 | COMPLETE |
+| L1 v8 | 59207221 | Team mapping to K0 plus SimNP scorer v1 in main, outsider, and VT. Exact v8 local source unavailable | Exact-arm CV missing | Unmeasured | Unmeasured | 0.510 | COMPLETE, team version mapping |
+| L2 v1 | 59213597 | K0 plus Scorer v2 in main, outsider, and VT, plus negative-only FIORA | Exact-arm CV missing | Unmeasured | Unmeasured | 0.511 | COMPLETE, team version mapping |
+| Team fork | 59248854 | shubhidixit06/katti-hi-hu @ 377095707. Exact diff unverified. | Exact-arm CV missing | Unmeasured | Unmeasured | 0.512 | COMPLETE |
+| K2 submission | 59249029 | krishnaanchal/casmi26-sub-k2-0512-fioraneg @ 377061053. | Exact-arm CV missing | Unmeasured | Unmeasured | 0.513 | COMPLETE |
+| Team fork | 59249035 | shubhidixit06/not-not-not-m v2 @ 377098030. K0 frozen core, locked NLC before VT, LOTUS-informed formula consensus and H1N1; adds ahmedberatozer ICEBERG/GLACIER. FLAG. | Exact-arm CV missing | Unmeasured | Unmeasured | 0.516 | COMPLETE · QUARANTINED_FLAG_DO_NOT_SELECT |
+| M1 v5 | Unverified | K0 plus negative-only FIORA and confidence-gated positive same-formula H1N1, total weight 0.25 below 0.80 and 0.20 with Rank 1 locked at or above 0.80 | Exact-arm CV missing | Unmeasured | Unmeasured | — | Smoke complete, UI submission mapping unverified |
+| M1 submission | 59256542 | krishnaanchal/casmi26-sub-m1-0512-fiora-h1n1 @ 377176452. Match to local v5 unverified. | Exact-arm CV missing | Unmeasured | Unmeasured | 0.513 | COMPLETE |
+| cuteee motu my bb v1 | 59311547 | Same 0.520 stack and mounts; H1N1 to AS355 only. Inherited unverified analog ranker and LOTUS overlay. | Exact-arm CV missing | Unmeasured | Unmeasured | 0.521 | COMPLETE · FLAG_DO_NOT_SELECT |
+| Sub S2 v2 | 59310173 | casmi26-sub-s2-0512-stage2-reranker v2. N1 plus guard-free ten-model replacement for evaluated rows below 0.90. | Exact-arm CV missing | Unmeasured | Unmeasured | 0.331 | RETIRED_POSTMORTEM |
+| Shubhi fork | 59290111 | shubhidixit06/not-not-not-motu v4 @ 377488845. V66AG analog dump/replay with embedded unverified ranker, LOTUS-informed formula overlay, H1N1, no standalone NLC. K0 mount list. FLAG. | Exact-arm CV missing | Unmeasured | Unmeasured | 0.520 | COMPLETE · QUARANTINED_FLAG_DO_NOT_SELECT |
+| Formula clean no-LOTUS v4 | — | 0.75 mass fit + 0.50 top-10 formula consensus, alone and after NLC | Exact-arm CV missing | Unmeasured | Unmeasured | — | Kaggle v4 ERROR. Mounts verified 1 / 5 / 0, preflight 8.75 s. Baseline replay hit 1800 s guard. |
+| CC0 Analog 15f | — | Competition-only analog retrieval features, grouped OOF LightGBM, agreement and K=1/3/5 insertion against Fold0 + VT | 338 / 238 planned | Unmeasured | Unmeasured | — | Kaggle v2 ERROR. Preflight 9.10 s. Baseline replay hit 3000 s guard before analog fit. |
+| FACS vs SDR | — | Rank-1-locked tail comparison on exact Fold0 + SimNP v3 scored lists | CV PENDING, per-candidate 338/238 export missing | Unmeasured | Unmeasured | — | Staged locally, launch held |
+| Unified full-stack CV | — | Fixed 338 / 238 / Iso174 ladder, incremental and root paired comparisons | CV PENDING | Unmeasured | Unmeasured | — | CPU notebook staged, 35-row fixture PASS. Fork 3 exported 336/338; full fixed-cohort CV still needs coverage accounting, stage traces and Iso174 manifest. EXEC 59 blocked: stock Fold0 training intersects the locked 750-key manifest. |
+| EXEC 60 H1N1 best | — | Fork 3 dual-polarity w=1.00 unlocked, eligible-only | 0.553437 (321) / 0.520627 (231) | [0.105123, 0.162048] / [0.117641, 0.188356] | Blind MRR 0.235543 / 0.197544; paired n unreported by legacy sweep | — | Eligible-only evidence. Fixed 338 / 238 CV pending. |
+| EXEC 60 nlc | — | Fork 3 fixed candidate proxy | 0.417064 → 0.420294 (338), R/D 17/3 / 0.366314 → 0.370697 (238), R/D 14/3 | [0.001170, 0.005638] / [0.001652, 0.007628] | 0.358853 (285) / 0.332380 (203) | — | COMPLETE |
+| EXEC 60 mass_formula_only | — | Fork 3 fixed candidate proxy | 0.417064 → 0.419328 (338), R/D 14/0 / 0.366314 → 0.367031 (238), R/D 9/0 | [0.000341, 0.006157] / [0.000151, 0.001619] | 0.357535 (285) / 0.327550 (203) | — | COMPLETE |
+| EXEC 60 nlc_then_mass_formula_only | — | Fork 3 fixed candidate proxy | 0.417064 → 0.422553 (338), R/D 30/3 / 0.366314 → 0.371414 (238), R/D 23/3 | [0.002431, 0.009761] / [0.002144, 0.008386] | 0.361737 (285) / 0.333044 (203) | — | COMPLETE |
+| EXEC 60 lgb | — | Fork 3 fixed candidate proxy | 0.417064 → 0.680775 (338), R/D 183/26 / 0.366314 → 0.688083 (238), R/D 141/12 | [0.220281, 0.305143] / [0.270630, 0.370729] | 0.542638 (285) / 0.546990 (203) | — | COMPLETE |
+| EXEC 60 cat | — | Fork 3 fixed candidate proxy | 0.417064 → 0.673088 (338), R/D 178/27 / 0.366314 → 0.674955 (238), R/D 140/14 | [0.218285, 0.296087] / [0.260509, 0.359492] | 0.583512 (285) / 0.599051 (203) | — | COMPLETE |
+| EXEC 60 ens | — | Fork 3 fixed candidate proxy | 0.417064 → 0.688172 (338), R/D 186/21 / 0.366314 → 0.694899 (238), R/D 146/9 | [0.233238, 0.310496] / [0.283783, 0.376186] | 0.573744 (285) / 0.585332 (203) | — | COMPLETE |
+| EXEC 60 SDR | — | Fork 3 fixed candidate proxy | 0.417064 → 0.417847 (338), R/D 27/1 / 0.366314 → 0.367250 (238), R/D 22/0 | [0.000407, 0.001223] / [0.000458, 0.001482] | 0.354553 (285) / 0.326730 (203) | — | COMPLETE |
+| EXEC 60 FACS | — | Missing independent library similarity and protected forward pairs | CV PENDING | — | — | — | Exact FACS withheld |
+| EXEC 60 Analog 15f v3 | — | Fork 3 baseline, 750-key-excluded analog index requested | CV PENDING | — | — | — | RUNNING |
+| EXEC 61 full_36f | — | Fork 3 grouped OOF proxy, ALL / NP / NON-NP | 0.688172 (338), R/D 186/21 / 0.694899 (238), R/D 146/9 / 0.672162 (100), R/D 40/12 | [0.230447, 0.310099] / [0.281850, 0.377572] / [0.066942, 0.205021] | 0.573744 (285) / 0.585332 (203) / 0.545058 (82) | — | COMPLETE, live parity unverified |
+| EXEC 61 no_np_likeness | — | Fork 3 grouped OOF proxy, ALL / NP / NON-NP | 0.688350 (338), R/D 186/18 / 0.691667 (238), R/D 146/7 / 0.680457 (100), R/D 40/11 | [0.234829, 0.309956] / [0.281040, 0.371094] / [0.084046, 0.207131] | 0.575847 (285) / 0.586708 (203) / 0.548959 (82) | — | COMPLETE, live parity unverified |
+| EXEC 61 proxy_reduced | — | Fork 3 grouped OOF proxy, ALL / NP / NON-NP | 0.636469 (338), R/D 180/24 / 0.616306 (238), R/D 139/14 / 0.684456 (100), R/D 41/10 | [0.186078, 0.256889] / [0.204418, 0.291502] / [0.082847, 0.213729] | 0.529936 (285) / 0.528966 (203) / 0.532336 (82) | — | COMPLETE, live parity unverified |
+| EXEC 61 proxy_reduced_cat_heavy | — | Fork 3 grouped OOF proxy, ALL / NP / NON-NP | 0.630394 (338), R/D 178/29 / 0.613262 (238), R/D 138/17 / 0.671170 (100), R/D 40/12 | [0.177198, 0.250993] / [0.202208, 0.291173] / [0.073902, 0.194277] | 0.532233 (285) / 0.531614 (203) / 0.533767 (82) | — | COMPLETE, live parity unverified |
+| EXEC 62 no-rank proxy | — | Fork 3 reduced proxy without base_rank or inv_base_rank | 0.642047 / 0.625787 / 0.680747 | [0.187915, 0.261939] / [0.214574, 0.305315] / [0.077867, 0.213225] | 0.542084 / 0.542421 / 0.541250 | — | COMPLETE; live parity and H1N1 head-to-head pending |
+| EXEC 62 Sub N1 | — | Clean NLC/formula, pinned H1N1, negative FIORA and Rank-1-locked SDR | CV PENDING | — | — | — | CPU preflight v2 PASS in 8.11 s; live smoke pending |
+| EXEC 63 Stage-2 | — | Shared no-rank feature transform; 15,008 rows max diff 0 | 0.642047 / 0.625787 / 0.680747, ALL / NP / NON-NP | vs unlocked H1N1 [0.067166, 0.130209] / [0.076854, 0.150062] / [0.003566, 0.115531] | See EXEC 62 paired controls | — | 12 exported files SHA verified. Live raw score generation still needs smoke. |
+| EXEC 63 Sub N1 | 59303729 | Clean NLC/formula, pinned H1N1, negative FIORA, locked SDR | CV PENDING | — | — | 0.487 | RETIRED_POSTMORTEM. Formula bypasses its confidence shield; H1N1 increases weight and unlocks more rows. Exact production CV missing. |
+| EXEC 64 M1_chained | — | Fixed Fork 3 replay; CI vs Base | 0.432676 (338), R/D 31/8 / 0.378180 (238), R/D 18/3 / 0.562378 (100), R/D 13/5 | [0.006933, 0.025945] / [0.004959, 0.020443] / [0.000928, 0.056531] | 0.371150 (285) / 0.340959 (203) / 0.445889 (82) | — | COMPLETE, production stage replay unverified |
+| EXEC 64 N1_chained | — | Fixed Fork 3 replay; CI vs M1_chained | 0.541380 (338), R/D 137/21 / 0.504784 (238), R/D 106/14 / 0.628480 (100), R/D 31/7 | [0.085315, 0.133515] / [0.094336, 0.157509] / [0.030921, 0.103511] | 0.470508 (285) / 0.456309 (203) / 0.505659 (82) | — | COMPLETE, production stage replay unverified |
+| EXEC 64 S2_chained | — | Fixed Fork 3 replay; CI vs N1_chained | 0.602819 (338), R/D 153/23 / 0.583529 (238), R/D 118/14 / 0.648729 (100), R/D 35/9 | [0.037152, 0.088254] / [0.051276, 0.107354] / [-0.025133, 0.065266] | 0.506645 (285) / 0.503839 (203) / 0.513592 (82) | — | COMPLETE, production stage replay unverified |
+| EXEC 65 Analog v4 | — | Fixed Library.adduct, added guarded rank-2 insertion | CV PENDING | — | — | — | RUNNING, 1/1/1 mounts verified |
+| EXEC 65 S2 fixture | — | Three Fork 3 queries, raw alignment and all ten models | Smoke only | — | — | — | CPU fixture PASS, live producer incomplete |
+| EXEC 66 S2 assembly fixture | — | Raw-channel joins and ten-model inference on 3 Fork 3 queries | Fixture only | — | — | — | PASS, max diff 0, 0.88 s. Live producers still incomplete. |
+| EXEC 67 S2 live wiring | — | ICEBERG/GLACIER prediction-cache and negative FIORA captures; Fork 3 parent consensus port | Production E2E pending | — | — | — | HOLD. CPU diagnostic ERROR after bundle preflight. Live parent and candidate-table assembly pending. |
+| EXEC 66 Job 4 | — | AS355 vs H1N1 on fixed Fork 3 candidate pools | CV PENDING | — | — | — | CPU preflight v5 PASS 13.31 s. Private v1 Quick Saved, zero GPU executed. |
+
+### How we make promotion decisions
+
+**Exact submission-arm CV is missing for the historical rows above.** These rows currently establish public scores, source mappings and smoke health. Component benchmarks are informative, but the candidate pools, stage weights and merge logic can differ from the submitted notebook.
+
+For each new arm, record the notebook version, fixed reference pipeline and candidate pool, cohort denominators, paired ΔMRR@25 and 1,000-resample 95% CI, matched-mass shuffled-spectrum control with coverage, and rescue/damage counts. A positive lower CI bound and a real-spectrum advantage on the paired control subset clear the offline ranking gate, subject to provenance, negative/seen-row damage and runtime checks. A smoke pass confirms execution. Public LB is recorded separately. If exact CV is unavailable mark the arm **CV PENDING**, even if it already scored publicly.
+
+### Verified offline evidence and what it supports
+
+| Experiment / evidence scope | Real MRR@25 and Δ | Paired 95% CI for lift | Blind evidence | Decision |
+|---|---|---|---|---|
+| M53 NLC-only, Fold0 + VT proxy, 338 / 238 | 0.417097 → 0.420363 (+0.003266) / 0.366362 → 0.370206 (+0.003844) | [0.000964, 0.005990] / [0.000839, 0.007420] | Blind Δ −0.000702 (286) / +0.000005 (204) | Small positive effect on this benchmark. Exact production-pipeline ablation pending. |
+| M53 Formula with documentation, same proxy, 338 / 238 | 0.417097 → 0.520935 (+0.103838) / 0.366362 → 0.506042 (+0.139680) | [0.085297, 0.122727] / [0.115098, 0.162896] | Blind Δ +0.058688 (286) / +0.071544 (204) | Documentation prior also lifts shuffled results. Isolate clean formula before attributing gain. |
+| M53 NLC + Formula with documentation, same proxy, 338 / 238 | 0.417097 → 0.529025 (+0.111928) / 0.366362 → 0.515976 (+0.149614) | [0.089975, 0.134405] / [0.123523, 0.178007] | Blind Δ +0.059389 (286) / +0.072472 (204) | Strong proxy result. Exact full-stack CV and no-LOTUS comparison pending. |
+| Clean no-LOTUS formula, EXEC 57 | No result. EXEC 57 preflight 8.75 s. Baseline replay stopped at 1800 s guard before all 338. | Unmeasured | Zero canonical overlap for donor spectra. Blind metrics unmeasured. | CV PENDING. Time the baseline replay or reuse a verified cached candidate trace. |
+| M41 analog agreement, mass proxy, 543 / NP 246 | 0.001185 → 0.001191 (+0.000006) / 0.000370 → 0.000370 | [0, 0.000016] / [0, 0] | Blind MRR 0.001185 / 0.000370 | Failed promotion gate. M54 v2 hit its 3000 s baseline replay guard before analog fitting. |
+| M30 Scorer v1 vs v80, component shortlist, 338 / 238 | 0.397981 → 0.491555 / 0.436328 → 0.576722 | Unmeasured | Real−blind +0.329357 / +0.316762 | Component evidence only. L1 v8 scored 0.510 vs K0 0.512. |
+| M34 Scorer v2 vs v80, component shortlist, 338 / 238 | 0.397981 → 0.576857 / 0.436328 → 0.660705 | Unmeasured | Real−blind +0.408915 / +0.389434 | Component evidence only. L2 v1 scored 0.511 vs K0 0.512. |
+| M36 Scorer v3 vs v2, component shortlist, 338 / 238 | Δ +0.029567 / +0.050089 | [0.001779, 0.059346] / [0.013608, 0.086073] | Scorer comparison only; exact integrated arm unmeasured | Keep v3 as the strongest validated scorer candidate. Full blend and stage weights still need paired CV. |
+| M21 FIORA negative panel, 52 | 0.941346 → 0.948718 locked-tail; 0.939103 unlocked | Unmeasured | Fine-tuned solo real−blind +0.318888 | Supports testing locked tail. This is not exact J/K2/M1 CV. |
+| Job 2 GLACIER-CF + ICE vs stock + ICE, Iso174 | 0.663226 → 0.669619 (+0.006393) | [−0.004486, +0.017566] | CF+ICE blind MRR 0.510754 | Lower bound crosses zero. Keep stock GLACIER. |
+| TPU v3+v4+v5 vs v3, component shortlist, 338 / 238 | 0.606178 → 0.615205 / 0.710794 → 0.715914 | Lower bounds not positive on required gate | Ensemble blind MRR 0.167609 / 0.293097 | Keep v3. |
+| Job 3A/3B unified pipeline | CPU smoke 3 queries, 35 rows; full 338 candidate export not verified | Smoke only | Blind code path exercised on smoke | CV PENDING. This is the missing prerequisite for full-arm promotion claims. |
+| Sub P1 v1 | — | K0 + clean negative FIORA + pinned dual-polarity H1N1, 0.50/0.50, Rank 1 locked at ≥0.80 or missing | 0.532054 / 0.494131 / 0.622311 (Fork 3 proxy) | — | — | 0.490 | RETIRED_POSTMORTEM · reported LB |
+| Analog 15f v5 | — | Bounded 15-feature CC0 fit with fixed 338/238/100 evaluation | Pending | — | — | — | ERROR at EXEC 76; feature guard fired before evaluation/artifacts |
+| M75 chained CPU replay | — | P1 / Analog / guarded residual S2 | Pending | — | — | — | Skipped pending v5 completion, prediction Parquet and zero-overlap receipt |
+| Sub P2 v1 | — | P1 plus physics-gated residual Stage 2 with incoming-rank prior and alpha 0.50 | M73 proxy 0.544921 / 0.507803 / 0.633260; production CV unmeasured | [0.006484, 0.020047] / [0.005350, 0.022525] / [0.001863, 0.023495] (proxy) | 0.465992 / 0.445236 / 0.517376 (proxy) | — | HELD_PENDING_P1_LB · CPU 3-branch PASS |
+| M73 tail_all | — | Rank-1-locked clean NLC/formula on P1 Fork 3 replay | 0.533325 / 0.495739 / 0.622781 (338/238/100) | [-0.000715, 0.003302] / [-0.001009, 0.004774] / [0.000000, 0.001077] | 0.461708 / 0.447011 / 0.498094 | — | RETIRED · CI includes zero |
+| M73 tail_shield80 | — | Rank-1-locked clean NLC/formula on P1 Fork 3 replay | 0.533048 / 0.495345 / 0.622781 (338/238/100) | [-0.000294, 0.002515] / [-0.000425, 0.003411] / [0.000000, 0.001077] | 0.460842 / 0.445795 / 0.498094 | — | RETIRED · CI includes zero |
+| M73 0.25 | — | Physics-gated residual Stage 2 on P1 Fork 3 replay | 0.539634 / 0.502961 / 0.626915 (338/238/100) | [0.003162, 0.012250] / [0.002207, 0.015624] / [0.000835, 0.009725] | 0.461667 / 0.443040 / 0.507780 | — | CPU COMPLETE · offline replay |
+| M73 0.50 | — | Physics-gated residual Stage 2 on P1 Fork 3 replay | 0.544921 / 0.507803 / 0.633260 (338/238/100) | [0.006484, 0.020047] / [0.005350, 0.022525] / [0.001863, 0.023495] | 0.465992 / 0.445236 / 0.517376 | — | CPU COMPLETE · offline replay |
+| M73 0.75 | — | Physics-gated residual Stage 2 on P1 Fork 3 replay | 0.553759 / 0.519235 / 0.635927 (338/238/100) | [0.012086, 0.032422] / [0.012398, 0.039348] / [0.001656, 0.029274] | 0.467376 / 0.446031 / 0.520218 | — | CPU COMPLETE · offline replay |
+| M73 1.00 | — | Physics-gated residual Stage 2 on P1 Fork 3 replay | 0.561750 / 0.528074 / 0.641899 (338/238/100) | [0.018692, 0.041882] / [0.019451, 0.050653] / [0.003255, 0.038115] | 0.474051 / 0.454761 / 0.521805 | — | CPU COMPLETE · offline replay |
+
+For M53, blind Δ is reranked minus baseline on the matched blind subset. For model rows labeled real−blind the difference is between the model on real and shuffled spectra. Compare these controls only within their stated scope. [Verbatim M53 output](audit_0520_refresh/M53_FORM_verified.txt) · [Public source audit](audit_0520_refresh/AUDIT.md)
+
+# CASMI26 Master Tracker
+
+## Active Anchor & Leaderboard
+
+- **Best verified in the recorded submission snapshot: 0.516 (59249035).** Exact source-to-CV comparison is pending.
+
+- **Historical 0.512 anchor** · Sub J (+0.001 over Sub I0) and Sub K0 per team mapping; CLI confirms multiple 0.512 rows with blank descriptions. Sub I0 `59037770` scored 0.511. Sub I1 `59046485` scored 0.483.
+- Planning snapshot supplied for EXEC 16a · public split ~31%, Top 10 >0.527, #1 0.562. Team merger deadline Dec 7, 2026. Final deadline Dec 14, 2026.
+
+## Active Tracks
+
+| Track | State |
+| --- | --- |
+| 1A · FPNet-SimNP | [Stage 2](https://www.kaggle.com/code/krishnaanchal/casmi-fpnet-simnp-s2) COMPLETE, 44,000 steps. Best at 15k, 0.580161 MRR. Sub H `59008787` scored 0.479. |
+| 1B · COCONUT 2.0 EXTRA | CPU v3 complete, 44,401 rows. Sub G `59008763` scored 0.509. |
+| 1C · FIORA-timsTOF [M-H]- | [Full FT v1](https://www.kaggle.com/code/krishnaanchal/casmi26-fiora-timstof-ft) COMPLETE. 20,240 steps, best val 1.05901589. NP negative solo MRR 0.466458 → 0.568742; panel negative blend MRR unchanged. |
+| 2 · E008 Reserve Rescue | Step 1 complete. Four local tests passed without RDKit. Preview has 12 VT lists × 50 candidates and 144 capped outside-25 reserves, with zero missing source rows. |
+| 0.510 Public Audit | Koushik Rudra v1, script version `374679179`. One code change: `VT_RULE['kmax']` 10 → 1. All attachment slugs unchanged, including v80. NIST attachment-diff check PASS. Title claims 0.51+, exact score absent from the API response. |
+
+## Retired Arms Ledger
+
+- Sub C2 **0.507**, Sub D **0.487**, Sub E **0.507**, Sub F **0.508**, E007 **0.494**.
+- FPNet-v2, Chow-Liu, FEAS, POSTNET, CLASS3_2STEP, main-list GLACIER duels, NPF, E180X 1.1.
+
+## Verified Artifacts & SHA256s
+
+- `base_0509/notebook.ipynb` · `5f2557c2ddd8a134f272ae06f52bc32b9751dfbc4510ebf708950e9cd9814f0e`.
+- Krishna parent source · `73b91a2f81f2628f74d3c10a4f7e4ea29c07f9f0de3591e05f087009ed73df7e`. All 24 code cells and attachment slug lists match `base_0509`.
+- [COCONUT EXTRA v3](https://www.kaggle.com/code/krishnaanchal/casmi26-coco-extra-tier) · 44,401 rows.
+- [Simulated COCONUT corpus v1](https://www.kaggle.com/code/krishnaanchal/casmi26-sim-coconut-corpus) · 250,000 rows, zero validation and train overlap.
+- GLACIER checkpoint · `9192e4c2eeafe83317d5a2c2641e1fc4d68934488757a4faafeb66f2ab397a12`.
+- FIORA OS v1 state dict · `83221e187991f116a8aed1bf272dd656cf31721a177dcbb0239f414c8df31a0e`.
+- E008 parent manifest · `e008_handoff/experiments/e008/results/parent_manifest.json`. Contains all 24 code-cell hashes, exposed attachment version IDs, and all three parent-output hashes.
+- E008 inventory SHA256 · `f2989d42efdc382d22eb7903887535e9d81d92491b9b00f97e23570d31f74542`. Handoff ZIP SHA256 · `cdc648f8fe211136c4b776341b19d2f916d46f929ebd81b1e010a783b538c28e`.
+- [FPNet-SimNP holdout v1](https://www.kaggle.com/code/krishnaanchal/casmi-fpnet-simnp-holdout) outputs in `train_fpnet_simnp/`.
+  - Best SHA256 · `62cfb29dce4f1c10c10d743f52e99a8d84ec40aa29d6219709bb71673962ac43`.
+  - Final SHA256 · `1bac617ef8498f5879be8289bccd4ccaa15b7b435dc3974136f93ad76431b0ee`. Both files verified locally and all 117 tensor storage checksums match. Sub H selects final.
+
+### SimNP validation at step 46,827
+
+Best and final have identical model tensors. Entries are MRR@25 / Recall@25.
+
+| Cohort | n | Fold0 | SimNP | Ensemble | Blind | Spectrum delta |
+| --- | ---: | --- | --- | --- | --- | ---: |
+| [M+H]+ | 267 | 0.569304 / 0.943820 | 0.589975 / 0.955056 | 0.586529 / 0.951311 | 0.160091 / 0.588015 | 0.429885 |
+| [M-H]- | 71 | 0.444849 / 0.929577 | 0.492832 / 0.943662 | 0.496199 / 0.929577 | 0.177817 / 0.746479 | 0.315015 |
+| Combined | 338 | 0.543161 / 0.940828 | 0.569569 / 0.952663 | 0.567554 / 0.946746 | 0.163814 / 0.621302 | 0.405755 |
+
+- NP examples VT15 Fold0 / SimNP / ensemble MRR · positive 0.629284 / 0.628968 / 0.638160, negative 0.584154 / 0.596478 / 0.616723, combined 0.618665 / 0.621324 / 0.633116.
+
+## Pending Offline Tests
+
+- [Koushik Rudra public v1](https://www.kaggle.com/code/koushikrudra/lb-0-51-casmi2-kmax-1?scriptVersionId=374679179) · isolate `VT_RULE['kmax']` 10 → 1 in a separate offline comparison. Sub G and Sub H keep `kmax=10`.
+
+## Chronological Run Log
+
+- 2026-11-26 · Sub F `58962893` scored 0.508.
+- 2026-11-27 · EXEC 16a local reconnaissance · master tracker initialized, public notebook source pulled, exact parent `373356014` verified, SimNP COMPLETE.
+- 2026-11-27 · E008 reserve-audit CPU v1 COMPLETE · parent 373356014, 12 preview lists, 600 VT entries, 144 capped reserves, 0 missing source rows, 4/4 tests passed.
+- 2026-11-27 · SimNP full v1 harvested · Combined solo MRR 0.556167 → 0.560281 → 0.566545 → 0.567332 → 0.569569 at 15,000/30,000/37,461/45,000/46,827 steps. Final fold0/SimNP/ensemble Combined MRR 0.543161/0.569569/0.567554. Ensemble peaked at 0.573279 at 15,000. Final blind delta 0.405755. VT15 Combined MRR 0.618665/0.621324/0.633116.
+- 2026-11-27 · EXEC 16b Sub G v1 COMPLETE · isolated COCONUT EXTRA, both arrays resolved, 400 rows in sample order, zero VT merge failures. READY FOR UI SUBMIT.
+- 2026-11-27 · EXEC 16b Sub H v1 COMPLETE · isolated SimNP final checkpoint, SHA256 verified in smoke, 400 rows in sample order, zero VT merge failures. Gate deltas combined +0.024393, negative +0.051350, blind +0.405755. READY FOR UI SUBMIT.
+- 2026-11-27 · EXEC 17 submission snapshot · `59008763` PENDING, `59007777` PENDING, `58962893` COMPLETE 0.508, `58908056` COMPLETE 0.507. Both pending rows lacked a description or kernel ID in the CLI listing.
+- 2026-11-27 · EXEC 17 Stage 2 v1 RUNNING · pinned Stage 1 final, seed 20261128, 44,000 continuation steps (90,827 cumulative), co-train boundary at 33,000, 5.2 h guard. Earlier title-derived run confirmed cancelled.
+- 2026-11-28 · EXEC 18 · Stage 2 COMPLETE · 44,000 steps (90,827 cumulative), 16,705.20 s. Combined S2 solo MRR 0.580161 → 0.571564 → 0.555205 at 15k/33k/44k. Final Fold0/S1/S2 MRR 0.543161/0.569607/0.555205, S1/S2 0.569453, Fold0/S2 w70 0.562108, three-way 0.560472, co-train/final 0.563363, blind 0.163710 (delta 0.391495). Final VT15 three-way 0.644017.
+- 2026-11-28 · Stage 2 best SHA256 `26697878391a50690446c84f9f1ec41dad80b8be12502a593c26faed2791ac46`, co-train `bbb5faabbee2c8d5c243568c67d0914474481c9194f9113dbc105eaf50e36cf9`, final `0c7ef417c461f7cb13c3609f5c02a6e1b2a218da3c49b995d02e6518a37a8d45`. [Stage 2](https://www.kaggle.com/code/krishnaanchal/casmi-fpnet-simnp-s2?scriptVersionId=374893485)
+
+### Stage 2 final holdout details
+
+- `M17|EVAL|step=44000|cumulative=90827|cohort=[M+H]+|n=267|fold0_solo=0.569304,0.943820|s1_solo=0.590023,0.955056|s2_solo=0.575586,0.947566|ens_s1_s2=0.589946,0.955056|ens_fold0_s2_w70=0.586190,0.947566|ens_3way=0.583465,0.947566|ens_cotrain_final=0.583297,0.951311|s2_blind=0.154436,0.558052|delta_spec=0.421150`
+- `M17|EVAL|step=44000|cumulative=90827|cohort=[M-H]-|n=71|fold0_solo=0.444849,0.929577|s1_solo=0.492832,0.943662|s2_solo=0.478560,0.943662|ens_s1_s2=0.492390,0.943662|ens_fold0_s2_w70=0.471546,0.929577|ens_3way=0.474006,0.929577|ens_cotrain_final=0.488400,0.943662|s2_blind=0.198586,0.760563|delta_spec=0.279973`
+- `M17|EVAL|step=44000|cumulative=90827|cohort=Combined|n=338|fold0_solo=0.543161,0.940828|s1_solo=0.569607,0.952663|s2_solo=0.555205,0.946746|ens_s1_s2=0.569453,0.952663|ens_fold0_s2_w70=0.562108,0.943787|ens_3way=0.560472,0.943787|ens_cotrain_final=0.563363,0.949704|s2_blind=0.163710,0.600592|delta_spec=0.391495`
+- `M17|VT15|step=44000|cohort=[M+H]+|n=182|truth_inserted=True|fold0_solo=0.629284|s1_solo=0.628968|s2_solo=0.618929|ens_s1_s2=0.636701|ens_fold0_s2_w70=0.642429|ens_3way=0.654000|ens_cotrain_final=0.629752`
+- `M17|VT15|step=44000|cohort=[M-H]-|n=56|truth_inserted=True|fold0_solo=0.584154|s1_solo=0.596478|s2_solo=0.623455|ens_s1_s2=0.609275|ens_fold0_s2_w70=0.621925|ens_3way=0.611572|ens_cotrain_final=0.616341`
+- `M17|VT15|step=44000|cohort=Combined|n=238|truth_inserted=True|fold0_solo=0.618665|s1_solo=0.621324|s2_solo=0.619994|ens_s1_s2=0.630248|ens_fold0_s2_w70=0.637605|ens_3way=0.644017|ens_cotrain_final=0.626596`
+
+All three Stage 2 downloads matched their reported SHA256s. Kaggle's submission URLs identify 59007777 as the isolated kmax=1 arm, 59008763 as Sub G, and 59008787 as Sub H.
+
+## EXEC 19 audits
+
+- Koushik Rudra `koushikrudra/lb-0-511-casmi-v80` · script `374875545`, title claims 0.511+. Same attachments as both anchors. Adds the v80 `OURS_BUNDLE/final_model.pt` at weight 0.15 and accepts absolute scorer paths. Retains kmax=1. PASS on attachment diff.
+- `jiyuhao1213/casmi26-v168-kmax1-npf` · script `374943389`. Retains kmax=1, adds NPF rank-locked family prior and VT adduct evidence on a broader lineage. FLAG for attached extlib2, legacy ExtLib and replacement v80 dataset whose provenance was not verified here. Source C is disabled by configuration.
+- Sub H `59008787` forensic audit · 400/400 identical top-1 strings vs Sub G, 12/12 on VT-processed previews. Mean top-25 Jaccard 0.999615/0.987179. Both commits skip Engine 1 and PubChem; zero ExtLib promotions and VT merge failures. No verified hidden-run crash. Candidate-retrieval and feature-calibration shifts remain plausible because the patch blends raw logits and element predictions without calibration; the smoke did not exercise those core paths.
+- Sub H CPU scale probe · 20 synthetic spectra, 128 real pool fingerprints. Raw logit mean/std A −15.88244/17.07158, B −17.59550/19.23327, fold0 −0.43700/0.60166, full1 −15.51396/16.42724, SimNP −0.17025/0.30735. PubChem bank dot-score spread 2033.7878 → 1563.6967 and Engine 1 spread 2774.5181 → 2131.7295, both about −23%. SimNP outputs all 10 element channels. The builder preserves coefficient sum but lacks per-model scale calibration; downstream Engine 1 features and fixed PubChem margins can drift. Hidden-run causality remains unproven.
+- Best Stage 2 step 15k · fold0/S1/S2 MRR positive 0.569304/0.590023/0.605603, negative 0.444849/0.492832/0.484481, combined 0.543161/0.569607/0.580161. SHA256 begins `26697878`.
+
+## EXEC 20
+
+- [Calibration v1](https://www.kaggle.com/code/krishnaanchal/casmi26-m20-simnp-cal) COMPLETE in 94.78 s. Saved `simnp_bitcal.npz` fitted on 1,000 train identities with zero holdout overlap. PubChem pool baseline MRR 0.688124 and spread 820.502376. Raw Sub H spread 635.756690. Per-spectrum projection at 0.40 restored spread to 806.859203 and achieved MRR 0.692407. Engine 1 baseline 0.897573, tied at projection 0.25. Fold0 baseline 0.541682, projection 0.40 reached 0.563110; per-bit 0.55 dropped to 0.532735 and reduced Recall@25. Per-bit calibration did not establish zero degradation. The gate used pool windows and 334/338 were nonempty.
+- [FIORA v5](https://www.kaggle.com/code/krishnaanchal/casmi26-fiora-timstof-preflight) PASS, 50 steps, 100 examples per polarity, 60.918822 molecules/s and projected 48.431 min per 177,022-molecule epoch. Official HCD token used on observed timsTOF spectra.
+- [Sub I0 v1](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-i0-base0511) READY FOR UI SUBMIT. Same 15 datasets and v80 attachment as the 0.509 anchor. Only scoring changes are kmax=1 and v80 VT scorer at 0.15. Smoke logged all three scorers, zero merge failures, and 400 rows in sample order.
+
+## EXEC 21
+
+- M20 gate verdict · PubChem METH_A_SPEC at alpha 0.40 passed the pool comparison (MRR 0.692407 vs 0.688124). METH_B_BIT retired. I1 follows EXEC 21's explicit pre-standardization of each source before blending, whereas M20 projected the raw blend. The commit verified VT parity; the fast commit skipped live PubChem inference.
+- [Sub I1 v1](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-i1-0511-simnp-pubvt) COMPLETE, READY FOR UI SUBMIT. Both SimNP checkpoint hashes passed, VT sd_ratio 1.000, three VT scorers active, kmax=1, zero VT merge failures, 400 rows in sample order. Engine 1 and element predictions stayed on their anchor path.
+- [FIORA timsTOF FT v1](https://www.kaggle.com/code/krishnaanchal/casmi26-fiora-timstof-ft) RUNNING after I1 completed. Single visible T4, 3.8 h training and 4.5 h session guards. Separately held out 2,000 internal validation spectra and excluded the M09 evaluation identities and val_split_v2 from training. The final gate reconstructs the M09 cohorts from their original seed, selection code and reported counts.
+
+## EXEC 22
+
+- 2026-11-28 · I0 `59037770` COMPLETE 0.511; I1 `59046485` PENDING. Blend comparison deferred.
+
+### EXEC 23
+
+- 2026-11-28 · I1 `59046485` still PENDING on CLI check.
+- [M23 negative rerank v2](https://www.kaggle.com/code/krishnaanchal/casmi26-m23-fiora-neg-eval) COMPLETE in 238.41 s. In-pool panel 52/52, lock-1 at 0.40 improved 0.942182 → 0.946474, 3 rescues, 0 damages, blind 0.941300. Removed panel 52/52 unchanged at 0.230769. The VT setup yielded 34 of 56 requested lists from a 64-row prior shortlist. At 0.35, lock-1 0.442801 and free 0.507140 vs baseline 0.409699, with free blind 0.342798, 14 rescues, 3 damages, and 1499.026 ms per query.
+- [Negative COCONUT corpus v1](https://www.kaggle.com/code/krishnaanchal/casmi26-sim-coconut-neg-corpus) RUNNING after M23 completed. Two separately masked T4 workers, FIORA best pin, [M-H]- only, up to 200k, 3.0 h simulation and 3.5 h session guards.
+
+### EXEC 24
+
+- Sub I1 `59046485` PENDING on the EXEC 24 CLI check. Sub J uses the clean [Sub I0 0.511 anchor](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-i0-base0511).
+- [Negative COCONUT corpus v1](https://www.kaggle.com/code/krishnaanchal/casmi26-sim-coconut-neg-corpus) COMPLETE. 200,000 spectra in 110.900 min, 72.618780 MB. Manifest verified unique source indices, zero training/validation overlap, and FIORA best SHA256 `f055f4876db8b595196a60b0608a4d0829c09249b360003e034200b53dd91ad8`.
+- [Sub J v1](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-j-fiora-neg) pushed from Sub I0 and remained QUEUED after monitoring. Smoke verification is pending.
+- Bi-polar FPNet-SimNP-v2 staged locally in `train_fpnet_simnp_v2_bipol/`. Launch awaits the Sub J smoke result.
+
+### EXEC 25 · 2026-11-30
+
+- Sub I1 `59046485` COMPLETE, public LB 0.483. M20 projected the raw blend. I1 standardized each input before blending and reprojecting, changing the blend direction.
+- [Sub J v1](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-j-fiora-neg) READY FOR UI SUBMIT. FIORA SHA256 verified, VT scored 1 and tail scored 25 with zero fallback candidates. Four tails changed with Rank 1 preserved. Exact CSV comparison found 0/366 positive rows changed vs Sub I0. Three VT scorers, kmax=1, zero merge failures, 400 valid rows in sample order.
+- [Bi-polar FPNet-SimNP-v2 v1](https://www.kaggle.com/code/krishnaanchal/casmi-fpnet-simnp-v2-bipol) accepted, QUEUED. 46,000 steps, seed 20261129, dual T4, offline, 5.2 h guard.
+- 2026-11-28 · FIORA full FT v1 COMPLETE · 20,240 steps, partial epoch 1, 307,371 training examples, 228.163 min training and 231.555 min total.
+- Train step:loss · 1000:1.31004715, 2000:0.75107127, 3000:1.82713592, 4000:0.74532634, 5000:1.41993248, 6000:1.05312157, 7000:1.21776569, 8000:0.98420209, 9000:0.65539902, 10000:0.79977131, 11000:1.29083586, 12000:1.47345340, 13000:0.91838634, 14000:1.03750348, 15000:0.76114827, 16000:1.29006076, 17000:0.78429741, 18000:1.19360292, 19000:1.27935946, 20000:1.43377495.
+- Internal validation step:loss · 0:1.53052649, 3021:1.28240918, 4723:1.17307119, 7790:1.11418036, 10863:1.08784609, 13936:1.07536432, 17052:1.06771093, 19416:1.05901589, 20240:1.06181232.
+- Best SHA256 `f055f4876db8b595196a60b0608a4d0829c09249b360003e034200b53dd91ad8`. Final SHA256 `0e9578c22ab83bfac0ada30cd1237574e9380dc217bb9ddfefdcf9a4014e8afa`.
+
+- M21|GATE|cohort=NP_POS|model=OS_V1|n=21/21|base_mrr=0.443273|solo=0.402797|blend_r2_25=0.473032|blend_all=0.431365|blind=0.230688|delta_spec=0.172109
+- M21|GATE|cohort=NP_POS|model=TIMSTOF_BEST|n=21/21|base_mrr=0.443273|solo=0.425032|blend_r2_25=0.455439|blend_all=0.424487|blind=0.326720|delta_spec=0.098312
+- M21|GATE|cohort=NP_NEG|model=OS_V1|n=21/21|base_mrr=0.623073|solo=0.466458|blend_r2_25=0.648901|blend_all=0.626679|blind=0.201188|delta_spec=0.265270
+- M21|GATE|cohort=NP_NEG|model=TIMSTOF_BEST|n=21/21|base_mrr=0.623073|solo=0.568742|blend_r2_25=0.646429|blend_all=0.631406|blind=0.168046|delta_spec=0.400696
+- M21|GATE|cohort=UNSEEN_PROXY_NEG|model=OS_V1|n=22/22|base_mrr=0.963636|solo=0.693867|blend_r2_25=0.962121|blend_all=0.940909|blind=0.224515|delta_spec=0.469353
+- M21|GATE|cohort=UNSEEN_PROXY_NEG|model=TIMSTOF_BEST|n=22/22|base_mrr=0.963636|solo=0.776224|blend_r2_25=0.963636|blend_all=0.965909|blind=0.292424|delta_spec=0.483800
+- M21|GATE|cohort=PANEL_NEG|model=OS_V1|n=52/52|base_mrr=0.941346|solo=0.451215|blend_r2_25=0.948718|blend_all=0.939103|blind=0.140981|delta_spec=0.310234
+- M21|GATE|cohort=PANEL_NEG|model=TIMSTOF_BEST|n=52/52|base_mrr=0.941346|solo=0.480381|blend_r2_25=0.948718|blend_all=0.939103|blind=0.161494|delta_spec=0.318888
+
+### 2026-11-30 · EXEC 26
+
+- Public 0.512 source audit saved under `audit_0512/`. Ishan Karnick `ishankarnick/casmi26-lb-0-512-parent-spectrum-evidence` current script ID `376016416`, claims 0.512 for v1. `goodpjw2008/enveda-casmi-parent-spectra-28-arms-lb-0-512` script `373691454` claims 0.512 for submission `59140104` from its private copy and adds one diagnostic code cell to Ishan's source. Mizero Lucky Gall `mizeroluckygall/casmi26-parent-spectrum-evidence-layer-by-layer` script `376058716` reproduces Ishan's code cells and quotes its score.
+- All three preserve the pinned frozen source, VT kmax=1, scorer weights 0.125/0.375/0.15 and kernel list. Adds `ishankarnick/casmi26-vtpid` and parent-spectrum config w=1.0, minm=4, gate=False using train.parquet; outer source also differs. Strict provenance verdict FLAG pending source verification, including the inherited `taeyangg4/casmi26-extlib-gnps-full` attachment. No extra model attachment or extlib2 attachment found.
+- Sub H 0.479 and Sub I1 0.483. Exact Cell 34 generated runner and combined core compile in both. Cell 34 lines 9–17 clear the output, print subprocess tails, check return code, and log failure while falling back to empty PC; Cell 43 lines 65–67 retain base lists on missing PC. No observed crash established as the LB cause. I1 standardizes inputs before the 60/40 blend and reprojection, whereas M20 blends raw logits before projecting. Exact local 20-spectrum / 128-fingerprint probe blocked by Windows Application Control (WinError 4551 on torch_python.dll); pool_fp.npy also unavailable locally.
+- Sub J v1 remains READY FOR UI SUBMIT from EXEC 25 verification. Single successful live status query reports Bi-polar FPNet-SimNP-v2 QUEUED.
+
+### 2026-11-30 · EXEC 27
+
+- Cell 34 has one exact runner change per arm: I1 calls `/kaggle/working/_simnp_cal.py` with `channel='pubchem'`; H calls `_simnp_bank.py`. Generated core matches I0. I1 PubChem and VT share the same SHA-pinned environment paths from `/kaggle/input` recursive discovery. Cell 34 inherits cwd and env, with a four-hour timeout. Missing pins in a hidden rerun fall back to anchor. A per-query logits exception is logged and skipped; a subprocess exception leaves Cell 43 with base lists. Static audit found no confirmed triggering crash. I1 has five models resident on one GPU versus three; VRAM, runtime, and unseen-input failure remain unmeasured.
+- 0.512 script 376016416 differs beyond VT parent evidence. Outer differences include smoke mode, mount/scorer selection, public+v80 final and outsider neural feature ensembles, fallback handling, mass/network stages, ExtLib implementation and controls, P5/FR guards and configurable downstream stages, active NPF, and VT wiring/smoke assertions. Cell comparison saved at `work/exec26/m27_0512_outer.diff` with large literals represented by SHA256.
+- `m27_live_pc_check/` staged locally, source compiles (41,471 bytes), Internet OFF and T4 metadata. Four PubChem arms use 20 labeled NP spectra and fail loud on child or per-query failure. VT-only is the PubChem negative control. No push or runtime validation.
+- BiPol RUNNING. Latest submissions 59046485 COMPLETE 0.483, 59037770 COMPLETE 0.511, 59033977 COMPLETE 0.510. Sub J absent from latest three; previous smoke verdict READY FOR UI SUBMIT.
+
+### 2026-11-30 · EXEC 27b
+
+- Deadline Dec 14, 2026 (14 days). Planning frontier supplied by team: Top 10 ~0.536, #1 ~0.569. Kaggle runs only on `krishnaanchal`. External GPU weights may enter through a clean local/dataset import with full SHA256 pins and reproducible scripts. Every Cell 34 edit requires a passing fail-loud live M27 before submission.
+- Execution order: (1) after BiPol completes, EXEC 28 harvest, live M27 verification/fix, and rebase audit against 0.512 script 376016416; (2) train a 450k bi-polarity SimNP scorer compatible with v80 main-list and VT slots; (3) evaluate contrastive fine-tuning of FIORA-timsTOF negative and/or GLACIER positive intensity path against hard ±10 ppm timsTOF isomers; (4) audit DreaMS provenance and availability.
+- v80 uses `SpectrumCandidateModel` (~2.964M parameters), 96×4 peak features, metadata and adduct, 2048-bit Morgan radius-2 candidate FP. Main-list reads `config.json`, `model.py`, `features.py` and `final_model.pt` (state_dict). VT shares kit preprocessing/model, prefers `config_used.json`, and weights bg_v2/x1full/v80 at 0.125/0.375/0.15. Main-list combines public and v80 normalized scores at 0.5/0.5. SimNP export is compatible in principle with regenerated Morgan features and strict loader smoke. Four-hour training feasibility unverified, requiring >31.25 simulated examples/s for one pass before real data, hard-negative preparation and evaluation.
+- GLACIER loads a weights-only-readable Lightning checkpoint dict with `hyper_parameters` and `state_dict` into `JointModel`. The local wrapper freezes all parameters; use upstream training forward with Graphormer and breakpoint logic frozen for intensity-only autograd. Wrapper supports [M+H]+ and [M+Na]+. [M+NH4]+ is outside the wrapper allowlist. DreaMS Kaggle search: NONE.
+- BiPol RUNNING. Four latest submissions: 59162109 PENDING, 59161237 PENDING, 59046485 COMPLETE 0.483, 59037770 COMPLETE 0.511. Pending rows have blank descriptions; Sub J ID remains unconfirmed. Zero GPU launches.
+
+### 2026-11-30 · EXEC 27c
+
+- DreaMS retired. BiPol RUNNING. Latest submissions: 59162109 PENDING, 59161237 PENDING, 59046485 COMPLETE 0.483, 59037770 COMPLETE 0.511.
+- CPU-only [Morgan-2048 cache](https://www.kaggle.com/code/krishnaanchal/casmi26-sim-morgan2048-cache) v2 launched offline. v2 selects trained-bundle features.py using the adjacent checkpoint and config to disambiguate the separate staged copy.
+- Cache v3 verified the exact mounted v80 feature-source SHA256 and reached fingerprint generation. The ordered worker pool exceeded the configured 360 s budget before export. No cache, parity result, or artifact SHA256 was produced. Local source now handles the empty TimeoutError message so a future run can emit M27C|ERROR.
+
+### 2026-12-01 · EXEC 27d
+
+- [Morgan-2048 cache v4](https://www.kaggle.com/code/krishnaanchal/casmi26-sim-morgan2048-cache) pushed and confirmed QUEUED. CPU only, Internet off, 3600 s budget, all detected CPUs, unordered 128-row chunks with indexed writes, 25k progress, 100-row parity retained. Local syntax verified.
+- BiPol RUNNING. Latest submissions: 59162109 PENDING, 59161237 PENDING, 59046485 COMPLETE 0.483, 59037770 COMPLETE 0.511.
+
+### 2026-12-01 · EXEC 28
+
+- BiPol COMPLETE. The two latest anonymous submissions, 59162109 and 59161237, remained PENDING. Sub J ID and score could not be attributed from the CLI. Next three were 59046485 COMPLETE 0.483, 59037770 COMPLETE 0.511, 59033977 COMPLETE 0.510.
+- K0 staged locally in sub_k0_base0512/ from script 376016416. All code cells compile. I0 smoke assertions restored. Attachments match I0 plus vtpid, extlib2 absent. Inherited ExtLib provenance flag remains. K0 not pushed.
+
+```text
+M24|EVAL|step=15000|cohort=Combined|n=338|fold0=0.543161,0.940828|s1=0.569607,0.952663|s2_best=0.579429,0.940828|v2_solo=0.565720,0.937870|ens_s1_s2=0.579439,0.952663|ens_3way_simnp=0.581137,0.949704
+M24|CHECKPOINT|best|step=15000|sha256=a7cf8ca59529e8d77396731ae1cb8fe2ee3479187a5775928d7d533abbed7ebc|mrr=0.565720
+M24|EVAL|step=30000|cohort=Combined|n=338|fold0=0.543161,0.940828|s1=0.569607,0.952663|s2_best=0.579429,0.940828|v2_solo=0.564969,0.946746|ens_s1_s2=0.579439,0.952663|ens_3way_simnp=0.578582,0.943787
+M24|CHECKPOINT|cotrain|step=42320|sha256=97066602cbe3090a0ba79edb92818f4d51b66d39415963373310cc9977960dc5
+M24|EVAL|step=42320|cohort=Combined|n=338|fold0=0.543161,0.940828|s1=0.569607,0.952663|s2_best=0.579429,0.940828|v2_solo=0.553541,0.949704|ens_s1_s2=0.579439,0.952663|ens_3way_simnp=0.581857,0.946746
+M24|CHECKPOINT|final|step=46000|sha256=6e4dc41eb84eb3666e3c287baa61180a3efb1a37aaef84ab4b4db90628b2b6c7
+M24|EVAL|step=46000|cohort=[M+H]+|n=267|fold0=0.569304,0.943820|s1=0.590023,0.955056|s2_best=0.605301,0.943820|v2_solo=0.584666,0.943820|ens_s1_s2=0.600632,0.955056|ens_3way_simnp=0.604523,0.940075|v2_blind=0.155862,0.610487|delta_spec=0.428804
+M24|EVAL|step=46000|cohort=[M-H]-|n=71|fold0=0.444849,0.929577|s1=0.492832,0.943662|s2_best=0.482134,0.929577|v2_solo=0.472431,0.957746|ens_s1_s2=0.499741,0.943662|ens_3way_simnp=0.486726,0.943662|v2_blind=0.177604,0.746479|delta_spec=0.294827
+M24|EVAL|step=46000|cohort=Combined|n=338|fold0=0.543161,0.940828|s1=0.569607,0.952663|s2_best=0.579429,0.940828|v2_solo=0.561090,0.946746|ens_s1_s2=0.579439,0.952663|ens_3way_simnp=0.579779,0.940828|v2_blind=0.160429,0.639053|delta_spec=0.400661
+M24|VT15|step=46000|cohort=[M+H]+|n=182|truth_inserted=True|fold0=0.629284|s1=0.628968|s2_best=0.624442|v2_solo=0.660442|ens_s1_s2=0.637428|ens_3way_simnp=0.654460
+M24|VT15|step=46000|cohort=[M-H]-|n=56|truth_inserted=True|fold0=0.584154|s1=0.596478|s2_best=0.578478|v2_solo=0.629506|ens_s1_s2=0.616785|ens_3way_simnp=0.636991
+M24|VT15|step=46000|cohort=Combined|n=238|truth_inserted=True|fold0=0.618665|s1=0.621324|s2_best=0.613627|v2_solo=0.653163|ens_s1_s2=0.632571|ens_3way_simnp=0.650350
+M24|DONE|steps=46000
+M24|RUNTIME|18282.72s
+```
+- All three downloaded BiPol checkpoints match the logged SHA256s.
+- Initial M27 launch resolved to the longer pubchem slug and failed setup with NameError: FOLD. Retried with FOLD/POP mounted paths and the exact requested slug. [M27](https://www.kaggle.com/code/krishnaanchal/casmi26-m27-live-pc-check) ERROR: BASE generated logits for 20 molecules in 10 s, then subprocess timed out with 70.99824003699999 s remaining at launch. No arm VRAM, ranking metrics, or I1-specific result. Cell 34 submission gate remains closed.
+
+### 2026-12-01 · EXEC 29
+
+- Morgan cache v4 exhausted 3600 s after reaching 200,000 rows (3574.17 s). CPU-only v5 RUNNING on launch, same 3600 s cap and unmodified 100-row parity oracle, with worker-local reuse of the RDKit fingerprint generator and tautomer enumerator.
+- Latest submissions: 59162109 PENDING, 59161237 PENDING, 59046485 COMPLETE 0.483, 59037770 COMPLETE 0.511, 59033977 COMPLETE 0.510.
+- M27 v2 COMPLETE. Three fail-loud arms finished. Printed thresholds used standardized PubChem shortlist scores, so the raw Cell 43 gates were recomputed from the three emitted JSON files. BASE/I1/M20 counts above pool +600 were 2/1/2, and above pool +150 were 5/7/5 (20 each). Against BASE, I1 changed 1/2 gates and 3 PubChem leaders, M20 changed 0/0 gates and 0 leaders. All zero truth hits in the PubChem-only lists.
+```text
+M27|ARM|name=BASE|status=OK|wall_s=212.96|peak_vram_mb=916.84|n_hits=0|top1_mean=3.498608|spread=0.282155|pct_gt600=0.000|pct_m150=0.000|mrr25=0.000000
+M27|ARM|name=I1|status=OK|wall_s=191.04|peak_vram_mb=1321.38|n_hits=0|top1_mean=3.584434|spread=0.300255|pct_gt600=0.000|pct_m150=0.000|mrr25=0.000000
+M27|ARM|name=M20|status=OK|wall_s=192.78|peak_vram_mb=1321.38|n_hits=0|top1_mean=3.517141|spread=0.284782|pct_gt600=0.000|pct_m150=0.000|mrr25=0.000000
+```
+- K0 v1 launched only after M27 finished. No competition submission performed.
+- K0 v1 COMPLETE, smoke PASS and READY FOR UI SUBMIT on the requested runtime gates. Downloaded CSV has 400 unique IDs and the sample order assertion passed. vt_pid.npy active for 12/12 smoke molecules, VT overlay merge failures 0. Inherited ExtLib provenance flag remains tracked. No submission performed.
+
+### 2026-12-01 · EXEC 30
+
+- I1 and H order check PASS. Zero-based outer cell 15 writes the helper and sets checkpoint env in successful mount verification; cell 16 defines the frozen runner, and cell 18 invokes it to reach frozen cell 34. No working-directory wipe found in this path. M27 nonempty 20/20 each; I1 leaders matched BASE 17/20 and M20 matched 20/20. Raw best score / raw best minus pool mean: BASE 377.742759 / 80.737619; I1 31.395657 / 130.393758; M20 389.725362 / 78.931326. Mean raw leader-to-second gap 50.393165 / 71.503496 / 52.404715. PubChem-only lookup excludes pool keys; none of the returned lists matched truth.
+- K1 v1 pushed with FROZEN_B64 SHA256 2a0cb5f621e46dd060d3035f8468166cdb4212d104abbf83d0dc7610511e83c3 matching K0. Only the embedded VT runner changed; three checkpoint kernel attachments added.
+- Cache v5 ERROR, timeout after 225,000 rows at 3541.41 s. No parity result or artifact. Pillar 2 staged in train_simnp_scorer_450k/, syntax PASS; GPU launch gated by completed cache with zero parity mismatches.
+- Latest five submissions: 59191256 PENDING, 59174556 COMPLETE 0.512, 59173598 COMPLETE 0.512, 59173494 COMPLETE 0.512, 59162109 COMPLETE 0.512. 59161237 outside the five-row snapshot; status unconfirmed.
+- K1 v1 COMPLETE and READY FOR UI SUBMIT on smoke gates. Three SHA256 PASS lines and sd_ratio=1.000 verified under the outer VT log prefix. Parent evidence active 12/12, kmax=1, merge failures 0, 400 unique CSV rows in sample order. VT subprocess logged CPU for its preview. No submission performed. Pillar 2 remains staged, since cache v5 ERROR.
+
+
+### 2026-12-01 · EXEC 31
+
+- CPU Morgan cache v6 RUNNING at launch. Same v5 source except the 7200 s guard. Offline, CPU only. Pillar 2 remains gated on a completed cache and zero parity mismatches.
+- M27 measured mean best raw PubChem score BASE 377.742759 vs I1 31.395657. The actual >600 gate compares against best pool raw score and fell from 2/20 to 1/20. The >150 gate rose 5/20 to 7/20. Verified mechanism is the pre-standardized blend shifting the competing scores. A per-bit skewness cause and attribution of the full leaderboard drop remain unverified.
+- Sub J and Sub K0 both 0.512 per team mapping. Latest CLI rows (anonymous): 59193592 PENDING, 59191256 PENDING, 59174556/59173598/59173494/59162109/59161237 COMPLETE 0.512; 59046485 COMPLETE 0.483.
+- Public source audit saved under audit_0514. kozykappa 376480976 0.514 title, guarded post-VT ICE+GL H1N1, 0.5/0.5, source-selected checkpoint pins unverified. rajrajak99 374407640 0.514 title, VT c1=1.35/kmax=10/fill=[2,10]/GPU/top50, NPX 0.38, E180X 1.1 and formula hedge; adds legacy ExtLib/extlib2, direct v3 and replacement v80, with Source C disabled. adityaraj0612 373751320 0.514+ target, enables Source C/cross-adduct at 0.78/0.70, VT kmax=10 with two scorers, removes NPF; same four new attachments as Raj. mraz1006 375780617 0.513 title, adds Sovereign/ENUM/CONGENER and v4b/quantum-sim/LOTUS mounts. All four remove vtpid; all inherit taeyangg4 GNPS ExtLib from K0. FLAG_DO_NOT_USE for all four full rebases.
+
+### 2026-12-01 · EXEC 32
+
+- Morgan cache v6 COMPLETE, manifest and log agree, feature-source SHA verified against staged v80. M27C|CACHE|n_rows=250000|n_valid=250000|parity_mismatches=0|size_mb=64.000128|secs=4019.18|sha256=5231cc0a1c5d0f9f246a325ccbfed2bcf90cbe3354a79de51af44f8a19189c11
+- [450k SimNP scorer v1](https://www.kaggle.com/code/krishnaanchal/casmi26-simnp-scorer-450k) pushed after the cache passed and confirmed QUEUED at launch. Offline dual T4, 5 h guard, v80-compatible bundle and M30 holdout gates.
+- H1N1 script 376480976 outer cell 29 runs post-VT on same-formula groups in the final top 25. ICE uses real positive [M+H]+ and [M+Na]+; GL uses real [M+H]+ exclusively if present, else positive NH4/water-loss proxies. NH4 proxy precursor = prec - 18.033823 + 1.007276, trim below proxy prec - 1.5; water-loss precursor = prec + 18.010565, trim below original prec - 1.5. Fragment m/z, remaining intensities and other metadata unchanged. Fusion passes 1/rank, lambdas 0.5/0.5, top_n=25 and min_covered=2 to external gl_fuse.rerank_multi. In-group rank 1 can move. Exact helper normalization and checkpoint identity not verifiable from the cell. Sequential nominal 1500 s/model, 120 s minimum, 8.75 h session guard with 300 s reserve; source has no measured wall time. Custom helper/package selection remains unverified.
+- Submission snapshot: 59193592 and 59191256 PENDING without scores; 59174556/59173598/59173494/59162109/59161237 COMPLETE 0.512; 59046485 COMPLETE 0.483; 59037770 COMPLETE 0.511; 59033977 COMPLETE 0.510. Blank descriptions prevent verifying the K1 ID.
+
+### EXEC 33
+
+- 59193592 and 59191256 PENDING. Next five COMPLETE 0.512 (59174556, 59173598, 59173494, 59162109, 59161237); 59046485 COMPLETE 0.483. No top-eight score exceeded 0.512.
+- 450k scorer COMPLETE; 20508 steps, 4859.57 s; step-driven, no loss curve emitted. All six bundle hashes verified locally. Strict state_dict loader passed on Kaggle. Best and final share SHA256 64fa77d0229327f4d15920bb36dc4223a47869edb96ec324eb4422f4dcebab01.
+
+```text
+M30|SCORER|final|COMBINED_FOLD0_UNSEEN|Combined|n=338|v80_solo=0.397981,0.852071|simnp_scorer_solo=0.491555,0.917160|ens_50_50=0.492462,0.917160|blind=0.162198,0.597633|delta_spec=0.329357
+M30|SCORER|final|COMBINED_FOLD0_UNSEEN|[M+H]+|n=267|v80_solo=0.420668,0.861423|simnp_scorer_solo=0.517353,0.917603|ens_50_50=0.519400,0.921348|blind=0.163545,0.591760|delta_spec=0.353808
+M30|SCORER|final|COMBINED_FOLD0_UNSEEN|[M-H]-|n=71|v80_solo=0.312666,0.816901|simnp_scorer_solo=0.394538,0.915493|ens_50_50=0.391161,0.901408|blind=0.157131,0.619718|delta_spec=0.237406
+M30|SCORER|final|NP_VT15|Combined|n=238|v80_solo=0.436328,1.000000|simnp_scorer_solo=0.576722,1.000000|ens_50_50=0.545675,1.000000|blind=0.259960,1.000000|delta_spec=0.316762
+M30|SCORER|final|NP_VT15|[M+H]+|n=182|v80_solo=0.448735,1.000000|simnp_scorer_solo=0.587988,1.000000|ens_50_50=0.545617,1.000000|blind=0.259933,1.000000|delta_spec=0.328055
+M30|SCORER|final|NP_VT15|[M-H]-|n=56|v80_solo=0.396009,1.000000|simnp_scorer_solo=0.540108,1.000000|ens_50_50=0.545863,1.000000|blind=0.260047,1.000000|delta_spec=0.280060
+M30|SCORER|DONE|steps=20508|wall_s=4859.57|final_sha256=64fa77d0229327f4d15920bb36dc4223a47869edb96ec324eb4422f4dcebab01
+```
+- M33 v1 ERROR at GLACIER SHA assertion after both ICEBERG pins passed. Required EXEC 33 pin 9192e4c2eeafe83317d5a2c2641e1fc4d68934488757a4faafbe66f2ab397a12 differs from both the approved dataset manifest and independently hashed bytes 9192e4c2eeafe83317d5a2c2641e1fc4d68934488757a4faafeb66f2ab397a12 (be vs eb). Gate stopped before H1N1 scoring and emitted no M33|H1N1| metrics.
+
+### EXEC 34
+
+- M33 v2 verified both ICEBERG pins and the corrected GLACIER SHA256. ICEBERG runner failed during offline environment setup; no v2 metrics. v3 fixed its wheel marker but scored zero for both simulators due to collision-energy field type. v4 sent ce_ev as a list and rejected zero coverage; terminal ERROR, detailed artifact unavailable at initial retrieval.
+- L1 v1 launched after M33 v2 terminated. Exact K0 FROZEN_B64 SHA256 2a0cb5f621e46dd060d3035f8468166cdb4212d104abbf83d0dc7610511e83c3. Main/outsider 0.50/0.15/0.35, VT 0.125/0.375/0.05/0.20. Smoke verification pending.
+- Scaled scorer v2 staged; VT loader is dynamic (width/layers/heads). Config 256/4/8, 55,000 steps, cosine 2.5e-4, seed 20261202, 4.8 h cap. Launch gated on L1 terminal status.
+- 59193592 and 59191256 PENDING; 59174556/59173598/59173494/59162109/59161237 COMPLETE at 0.512; 59046485 COMPLETE at 0.483.
+- L1 v1 COMPLETE and passed both scorer markers, 4 VT scorers, parent evidence 12/12, kmax=1, zero merge failures and 400 unique rows in sample order. Runtime to the same smoke marker was 2425.27 s vs K0 2207.44 s (+217.83 s), outside the later +30 s gate. Scorer v2 was already launched after v1 and reported RUNNING (256/4/8, 55k, seed 20261202).
+- EXEC 34a: Retired K1 on hidden rerun. API 59193592 COMPLETE, score blank, errorDescription: "Your notebook hit an unhandled error while rerunning your code. Note that the hidden dataset can be larger/smaller/different than the public dataset". 59191256 PENDING, errorDescription blank. Exact failing code line and timeout are unconfirmed. Static risks: six FPNet models held concurrently; no outer child timeout; width/nonfinite/SHA assertions kill VT child, with hidden fallback preserving the existing CSV when the outer handler runs. Models use the same device, so no device mismatch was proven.
+- L1 hardened revision accepted as Kaggle v7. Optional scorer only, same v80 subprocess device/dtype, explicit strict loader and cleanup, finite-score checks, hidden-only v80 fallbacks for main/outsider and VT, frozen payload unchanged. Awaiting v7 smoke and runtime gate. No K1 retry/submission.
+- Hardened L1 v7 smoke PASS, identified by the unique outsider SHA marker in the completed output. Main scored 300, outsider scored 240, VT used four scorers and parent spectra on 12/12, kmax=1, zero merge failures, 400 unique IDs matching sample order. Same smoke marker: K0 2207.44 s, hardened L1 2068.85 s, delta -138.59 s, +30 s gate PASS. READY FOR UI SUBMIT on smoke gates; no submission made.
+
+### EXEC 34b
+
+- Source-only audit saved under audit_0515/ with K0 and H1N1 diffs. No verified 0.515 score surfaced. Ozertuu 376665210, Aditya 373618457 and Sven Dumain 373635423 target 0.515+. Identical attachments: add quantum-sim/LOTUS, drop K0 vtpid / H1N1 separate simulators. Aditya and Sven executable cells match. NPX .38, two VT scorers, kmax 10, no K0 NPF or post-VT H1N1. FLAG_DO_NOT_USE (unverified added assets). Raja 374002534 adds unverified v3/v80 and legacy ExtLib/extlib2, VT c1=1.25, kmax 10, top50 GPU, formula hedge; FLAG_DO_NOT_USE. JuniorParadox 375639376 adds no attachments, uses two VT scorers/kmax 10, drops parent evidence and H1N1; EXTRACT_MECHANISM_ONLY.
+- Matching frozen source in the three 0.515-target forks uses existing ICEBERG package: _claw_preseed_site(ICE_PKG, '/kaggle/working/ice_site'); ice_fuse.run_ice(..., site='/kaggle/working/ice_site', extra_args=['--any-rdkit']). No new post-VT ICEBERG setup.
+- Scorer v2 RUNNING. 59207221 and 59206647 PENDING, 59193592 COMPLETE with no score (retired K1 error), 59191256 COMPLETE 0.514, 59174556 and 59173598 COMPLETE 0.512. Blank descriptions leave L1 v7 submission ID unverified. Zero GPU launches.
+
+### EXEC 35
+
+- Private-LB CV charter: No public leaderboard hyperparameter sweeps. Candidate additions require leak-free offline CV, spectrum-blind control, and molecule-paired bootstrap confidence intervals. All five audited 0.515 forks retired and their unverified attachments excluded.
+- 59207221 and 59206647 PENDING, 59193592 COMPLETE without score due to hidden rerun error, 59191256 COMPLETE 0.514, 59174556/59173598/59173494/59162109 COMPLETE 0.512. L1 v7 attribution unresolved.
+- Scorer v2 256/4/8 COMPLETE, 55,000 steps in 8217.53 s, config files equal and strict loader verified. Best/final SHA256 00473a21214871b7a8d51ff225573b607b3e406005c1855e112968822fbf9a8e. Per-query reciprocal ranks absent from export, so no scorer paired CI calculated. Full 24 lines in train_simnp_scorer_450k_v2_out/M34_STEP.txt.
+  - M34|STEP|step=15000|stage=curve|panel=COMBINED_FOLD0_UNSEEN|polarity=Combined|n=338|v80_solo=0.397981,0.852071|v1_solo=0.491555,0.917160|v2_solo=0.501708,0.934911|ens_v1_v2=0.513421,0.934911|blind=0.172579,0.633136|delta_spec=0.329129
+  - M34|STEP|step=15000|stage=curve|panel=NP_VT15|polarity=Combined|n=238|v80_solo=0.436328,1.000000|v1_solo=0.576722,1.000000|v2_solo=0.602926,1.000000|ens_v1_v2=0.615808,1.000000|blind=0.273373,1.000000|delta_spec=0.329553
+  - M34|STEP|step=30000|stage=curve|panel=COMBINED_FOLD0_UNSEEN|polarity=Combined|n=338|v80_solo=0.397981,0.852071|v1_solo=0.491555,0.917160|v2_solo=0.561853,0.943787|ens_v1_v2=0.544211,0.943787|blind=0.184009,0.624260|delta_spec=0.377844
+  - M34|STEP|step=30000|stage=curve|panel=NP_VT15|polarity=Combined|n=238|v80_solo=0.436328,1.000000|v1_solo=0.576722,1.000000|v2_solo=0.664139,1.000000|ens_v1_v2=0.638327,1.000000|blind=0.285186,1.000000|delta_spec=0.378953
+  - M34|STEP|step=45000|stage=curve|panel=COMBINED_FOLD0_UNSEEN|polarity=Combined|n=338|v80_solo=0.397981,0.852071|v1_solo=0.491555,0.917160|v2_solo=0.576239,0.943787|ens_v1_v2=0.563614,0.940828|blind=0.173795,0.615385|delta_spec=0.402443
+  - M34|STEP|step=45000|stage=curve|panel=NP_VT15|polarity=Combined|n=238|v80_solo=0.436328,1.000000|v1_solo=0.576722,1.000000|v2_solo=0.676703,1.000000|ens_v1_v2=0.648576,1.000000|blind=0.279605,1.000000|delta_spec=0.397098
+  - M34|STEP|step=55000|stage=final|panel=COMBINED_FOLD0_UNSEEN|polarity=Combined|n=338|v80_solo=0.397981,0.852071|v1_solo=0.491555,0.917160|v2_solo=0.576857,0.946746|ens_v1_v2=0.568969,0.937870|blind=0.167942,0.606509|delta_spec=0.408915
+  - M34|STEP|step=55000|stage=final|panel=COMBINED_FOLD0_UNSEEN|polarity=[M+H]+|n=267|v80_solo=0.420668,0.861423|v1_solo=0.517353,0.917603|v2_solo=0.610821,0.951311|ens_v1_v2=0.605626,0.947566|blind=0.164011,0.606742|delta_spec=0.446811
+  - M34|STEP|step=55000|stage=final|panel=COMBINED_FOLD0_UNSEEN|polarity=[M-H]-|n=71|v80_solo=0.312666,0.816901|v1_solo=0.394538,0.915493|v2_solo=0.449133,0.929577|ens_v1_v2=0.431117,0.901408|blind=0.182725,0.605634|delta_spec=0.266408
+  - M34|STEP|step=55000|stage=final|panel=NP_VT15|polarity=Combined|n=238|v80_solo=0.436328,1.000000|v1_solo=0.576722,1.000000|v2_solo=0.660705,1.000000|ens_v1_v2=0.645683,1.000000|blind=0.271271,1.000000|delta_spec=0.389434
+  - M34|STEP|step=55000|stage=final|panel=NP_VT15|polarity=[M+H]+|n=182|v80_solo=0.448735,1.000000|v1_solo=0.587988,1.000000|v2_solo=0.672404,1.000000|ens_v1_v2=0.655972,1.000000|blind=0.258174,1.000000|delta_spec=0.414230
+  - M34|STEP|step=55000|stage=final|panel=NP_VT15|polarity=[M-H]-|n=56|v80_solo=0.396009,1.000000|v1_solo=0.540108,1.000000|v2_solo=0.622681,1.000000|ens_v1_v2=0.612244,1.000000|blind=0.313837,1.000000|delta_spec=0.308844
+- M33 logical v5 published as Kaggle v12, first attempt failed on missing glob import. Corrected retry pushed as v14 and completed. Gate FAIL for advancement: no positive paired CI excludes zero; unlocked .40 in-pool was significantly worse. Removed-panel unchanged and separate NP top-25 cohort unavailable. Runner coverage incomplete (ICE 123, GL 423 across real and blind requests).
+
+```text
+M33|NOTE|using labeled positive panels; separate n=210 top-25 cohort unavailable
+M33|COVERAGE|paired_requests=450|ice=123|gl=423|ms_per_mol=554.63
+M33|H1N1|cohort=PANEL_POS_IN_POOL|n=232|lock1=0|base_mrr=0.976121|ms_per_mol=554.63|w0.15=paired_boot95_lo:0.000000,paired_boot95_hi:0.000000,mrr:0.976121,blind:0.976121,delta:0.000000,resc:0,dmg:0,moved:55|w0.25=paired_boot95_lo:-0.010776,paired_boot95_hi:0.001437,mrr:0.972529,blind:0.969194,delta:0.003335,resc:0,dmg:2,moved:57|w0.40=paired_boot95_lo:-0.019774,paired_boot95_hi:-0.000359,mrr:0.967501,blind:0.925444,delta:0.042057,resc:0,dmg:3,moved:58
+M33|H1N1|cohort=PANEL_POS_IN_POOL|n=232|lock1=1|base_mrr=0.976121|ms_per_mol=554.63|w0.15=paired_boot95_lo:0.000000,paired_boot95_hi:0.000000,mrr:0.976121,blind:0.976121,delta:0.000000,resc:0,dmg:0,moved:56|w0.25=paired_boot95_lo:0.000000,paired_boot95_hi:0.002155,mrr:0.976840,blind:0.974828,delta:0.002011,resc:0,dmg:0,moved:57|w0.40=paired_boot95_lo:-0.003233,paired_boot95_hi:0.002155,mrr:0.975762,blind:0.974007,delta:0.001755,resc:0,dmg:0,moved:57
+M33|H1N1|cohort=PANEL_POS_REMOVED|n=232|lock1=0|base_mrr=0.366954|ms_per_mol=554.63|w0.15=paired_boot95_lo:0.000000,paired_boot95_hi:0.000000,mrr:0.366954,blind:0.366954,delta:0.000000,resc:0,dmg:0,moved:0|w0.25=paired_boot95_lo:0.000000,paired_boot95_hi:0.000000,mrr:0.366954,blind:0.366954,delta:0.000000,resc:0,dmg:0,moved:0|w0.40=paired_boot95_lo:0.000000,paired_boot95_hi:0.000000,mrr:0.366954,blind:0.366954,delta:0.000000,resc:0,dmg:0,moved:0
+M33|H1N1|cohort=PANEL_POS_REMOVED|n=232|lock1=1|base_mrr=0.366954|ms_per_mol=554.63|w0.15=paired_boot95_lo:0.000000,paired_boot95_hi:0.000000,mrr:0.366954,blind:0.366954,delta:0.000000,resc:0,dmg:0,moved:0|w0.25=paired_boot95_lo:0.000000,paired_boot95_hi:0.000000,mrr:0.366954,blind:0.366954,delta:0.000000,resc:0,dmg:0,moved:0|w0.40=paired_boot95_lo:0.000000,paired_boot95_hi:0.000000,mrr:0.366954,blind:0.366954,delta:0.000000,resc:0,dmg:0,moved:0
+```
+
+### EXEC 36
+
+- Stock H1N1 (M33) retired after failed paired CV gate; excluded from L2. 59207221/59206647 PENDING at submission snapshot, 59193592 COMPLETE no score (previously verified unhandled hidden-rerun error), 59191256 COMPLETE 0.514, 59174556/59173598/59173494/59162109 COMPLETE at 0.512.
+- L1 coefficients verified main/outsider 0.50/0.15/0.35, VT 0.125/0.375/0.05/0.20. Main/outsider load dynamic config.json, VT prefers config_used.json; scorer v2 exported byte-identical configs at 256/4/8 and strict loader passed.
+- L2 v1 pushed: frozen SHA256 2a0cb5f621e46dd060d3035f8468166cdb4212d104abbf83d0dc7610511e83c3; main and outsider 0.50/0.10/0.40, VT 0.125/0.375/0.05/0.25, v2 strict pin and inherited v80 fallback. Sub J FIORA negative-only VT .20 and locked tail .40. Smoke pending.
+- Scorer v3 staged at 384/6/8, target 70k, 2k warmup to 2e-4 then cosine, seed 20261203, 4.5h training stop / 4.8h wall guard, real/positive/negative replay 85/9/6 in final 10%, strict checkpoints and per-molecule 1000-bootstrap metrics. Launch gated on L2 smoke completion.
+- L2 v1 COMPLETE and functional gates PASS: scorer v2 config 256/4/8, main 300 / outsider 240 / four VT scorers SHA PASS, parent evidence 12/12, FIORA SHA PASS (VT 1 and tail 1 negative, zero positive scored/changed, zero locked rank-1 changes), kmax=1, zero merge failures, 400 ordered unique rows. Inherited unqualified +30 s gate FAIL: 2275.92 s vs K0 2207.44 s (+68.48 s). HOLD UI SUBMIT under runtime rule.
+- Scorer v3 v1 pushed after L2 terminal completion and confirmed QUEUED, https://www.kaggle.com/code/krishnaanchal/casmi26-simnp-scorer-450k-v3 . Staged time model plans up to 70k using measured step speed to reserve the final 10% replay before the 4.5 h stop. No wait for training.
+
+### EXEC 37
+
+- Submissions snapshot: 59213597/59207221/59206647 PENDING; 59193592 COMPLETE without score, unhandled hidden rerun error; 59191256 COMPLETE 0.514; 59174556/59173598/59173494 COMPLETE 0.512. Descriptions blank, so L1 v7/L2 v1 IDs and L2 hold clearance could not be independently verified.
+- Scorer v3 COMPLETE, 384/6/8, 70000 steps, 11578.71 s; co-train checkpoint at 63000 and all 7000 replay-tail steps completed. Identical config files and strict state_dict loads verified; all bundle hashes matched. All 24 logged bootstrap intervals recomputed from the per-molecule exports. Final lower bounds >0 for all three comparisons on both panels; offline CI gate PASS. No independent cotrain metrics emitted.
+  - final_model.pt SHA256 4e77c66a952909638d0d514eccde2a4819623c2557257d4d80d4c7d6b307005a
+  - best_combined.pt SHA256 7cbe1067ad4cb763d355f860154551e9f5dc0d569b0da0c083a29aa240cde28d
+  - best_npvt15.pt SHA256 ddf0eef3a08825197c6ad14794e4e7c0fe17a15d82a7fd6c1f698701edc9d6d4
+  - cotrain_model.pt SHA256 0b6ed0f86af055373eff9dc443143dd6342d8c69d7da90a777806af50ab88403
+- Full verbatim metrics: train_simnp_scorer_450k_v3_out/M36_VERIFIED.txt. Final CIs:
+  - M36|BOOT95|step=70000|stage=final|panel=COMBINED_FOLD0_UNSEEN|n=338|comparison=v3_vs_v80|delta=0.208443|lo=0.165203|hi=0.251552
+  - M36|BOOT95|step=70000|stage=final|panel=COMBINED_FOLD0_UNSEEN|n=338|comparison=v3_vs_v2|delta=0.029567|lo=0.001779|hi=0.059346
+  - M36|BOOT95|step=70000|stage=final|panel=COMBINED_FOLD0_UNSEEN|n=338|comparison=ens_v2_v3_vs_v2|delta=0.026635|lo=0.005962|hi=0.048137
+  - M36|BOOT95|step=70000|stage=final|panel=NP_VT15|n=238|comparison=v3_vs_v80|delta=0.274466|lo=0.220673|hi=0.328964
+  - M36|BOOT95|step=70000|stage=final|panel=NP_VT15|n=238|comparison=v3_vs_v2|delta=0.050089|lo=0.013608|hi=0.086073
+  - M36|BOOT95|step=70000|stage=final|panel=NP_VT15|n=238|comparison=ens_v2_v3_vs_v2|delta=0.040298|lo=0.015332|hi=0.066388
+
+### 2026-12-02 · EXEC 38-TPU
+
+- Team mapping: 59213597 L2 v1, 59207221 L1 v8, and 59206647 all PENDING with no score on the single CLI snapshot.
+- Source-only audit in audit_0517/. No verified scored 0.517 notebook found. Kozykorpesh 376733064 0516(e) title adds ahmedberatozer ICEBERG/GLACIER, drops vtpid, runs E overlay before H1N1 same-formula post-VT fusion (0.5/0.5, min coverage 2); FLAG_DO_NOT_USE. Aditya 374169767 targets 0.516+, adds quantum-sim/LOTUS, drops vtpid, VT c1=1.15/kmax=10/fill=[2,10], NPX .38, E180X 1.1 and .01/.90 formula hedge; FLAG_DO_NOT_USE. Raja 373981809 title 516 has same main thresholds, adds direct v3, replacement godgod3 v80, legacy ExtLib and ExtLib2, drops vtpid and original v80 kernel; FLAG_DO_NOT_USE. Nearest untitled sources were also screened; none substantiated 0.517.
+- L3 v1 pushed as the sole GPU run; local frozen K0 SHA PASS. Scorer v3 weights and negative-only FIORA held to requested config. Smoke gate K0+120 s.
+- TPU v4+v5 [v1](https://www.kaggle.com/code/krishnaanchal/casmi26-simnp-scorer-v4v5-tpu) QUEUED at launch. CPU-only v2 dry-run PASS in 45.79 s at batch 8, 20 steps, strict=True. Full trainer batch 160. CPU v1 timed out at batch 160 under 120 s. TPU runtime/PJRT isolation and compile counts are unverified by CPU smoke. No GPU training launched.
+- Standing workflow: for each TPU notebook, create a matching local GPU training notebook and leave it unpushed. This pass staged train_simnp_scorer_v4v5_gpu/ with two isolated T4 workers, fp16 AMP, same objective and CV; syntax PASS only.
+- L3 v1 COMPLETE: functional smoke PASS. Frozen K0 SHA exactly matched. Scorer v3 384/6/8 main/outsider/VT SHA PASS (300/240/four VT scorers); FIORA VT and tail each scored one negative with zero positive scored/changed and no tail rank-1 changes. Parent evidence 12/12, kmax=1, merge failures 0, 400 unique rows in sample order. Wall to sample-order marker 2335.10 s vs K0 2207.44 s (+127.66 s), exceeds K0+120 by 7.66 s. HOLD UI SUBMIT. No additional GPU run.
+
+### EXEC 38 audit correction
+
+- Kaggle Code UI screenshot supplied by the user displays casmi26-v66ag 0.517 and casmi26-jcag 0.516. Both sources and K0 diffs were already saved under audit_0517/, but the CLI listing omitted displayed scores and the first summary missed their attribution. v66ag adds post-VT analog-agreement scoring with w=0.5, min prediction -1, direct-match shield 0.80, preserving vtpid; EXTRACT_MECHANISM_ONLY under offline-CV policy. jcag adds quantum-sim/LOTUS (unverified), changes c1=1.25 and kmax=10, and adds agreement and a formula hedge; FLAG_DO_NOT_USE.
+- Screenshot also displays Dennis parent-spectrum reranking 0.515, and Özer From Peaks to Structures, Evgen Dvorkin Deep EDA, and Mizero Evidence-Gated Isomer Rerank at 0.514 each. Mizero was source-diffed in EXEC 38. Dennis was source-screened earlier. The screenshot versions of Özer and Dvorkin were not fully diffed in that pass.
+
+### Screenshot follow-up · six-notebook verdict
+
+All six sources compared with Sub K0. Saved source diffs in audit_0517/ and audit_0515/dennis6886/. Scores below are Kaggle UI values supplied in the screenshot; public deltas do not establish isolated gains.
+
+- josepedrosolano/casmi26-v66ag (0.517): EXTRACT_MECHANISM_ONLY. Retains vtpid and kmax=1; adds a spectral-neighbor analog channel ranked by analog_ranker3.txt, then boosts overlapping VT candidates and replays the VT merge. No new nonempty attachment slug, but incremental ranker provenance and offline gain unverified. Highest-priority isolated mechanism to evaluate under the CV charter.
+- josepedrosolano/casmi26-jcag (0.516): FLAG_DO_NOT_USE. Shares analog agreement, removes vtpid, changes VT to c1=1.25/kmax=10/fill=[2,10], adds formula hedge, and attaches unverified quantum-sim/LOTUS. Score cannot isolate agreement.
+- dennis6886/casmi26-parent-spectrum-reranking (0.515): FLAG_DO_NOT_USE. Drops K0 vtpid despite title. Adds NLC with rank 1 locked, tail-only ICE/GL, and a later corroborated-challenger overlay. Adds unverified standalone ICEBERG/GLACIER.
+- ozertuu/casmi26-0-511-from-peaks-to-structures (0.514): FLAG_DO_NOT_USE. Drops vtpid, adds unverified standalone ICEBERG/GLACIER and post-VT H1N1 top-25 fusion, 0.5/0.5 and min_covered=2.
+- evgendvorkin/spectra-to-structures-deep-eda-molecular-clues (0.514): FLAG_DO_NOT_USE. Drops vtpid and adds the same unverified standalone simulator mounts. Executable post-VT ICE/GL top-25 fusion, 0.5/0.5 and min_covered=2; EDA title does not imply an EDA-only notebook.
+- mizeroluckygall/casmi26-evidence-gated-isomer-rerank (0.514): FLAG_DO_NOT_USE. Same mechanism family and attachment delta as Dennis: NLC rank-1 lock, tail-only ICE/GL, then corroborated challenger. No stand-alone evidence of a lift from the challenger.
+
+Conclusion: no direct rebase. Only isolate v66ag's agreement mechanism with verified assets and measure against a fixed anchor on leak-free CV with a blind control and paired bootstrap. No jobs launched.
+
+### EXEC 39 (2026-12-02)
+- Kaggle snapshot: L1 v8 59207221 COMPLETE 0.510, K0 anchor 0.512. L2 v1 59213597 PENDING, 59206647 COMPLETE 0.497, TPU v4+v5 QUEUED. L3 remains HOLD.
+- L1 forensic audit: local hardened source shares the v80 adduct IDs, peak tensor, CE and Morgan contract. Training derives polarity from adduct suffix while live inference uses observed ionization mode; disagreement is an input edge case. M30 uses the exact v80 raw score formula, but tests a single selected spectrum and an offline candidate pool, unlike live multi-spectrum scoring and public/v80 fusion. Main and outsider independently z-score each arm per molecule before 0.50/0.15/0.35 fusion. No established contract cause of the leaderboard drop. Exact v8 source and smoke CSV unavailable locally. Verified v7 proxy vs K0: 400 matched IDs, 1 changed Top-1, 11 changed ordered lists, 10 changed candidate sets. Exact v8 VT split unverified.
+- josepedrosolano/casmi26-v66ag (376615142, displayed 0.517): added sanpier/catalogue-experiment-saner and an unresolved blank dataset entry in exported metadata. No added kernels or model mounts. Inherited GNPS ExtLib; no explicit extlib2. Analog index built from competition train.parquet, but imported analog_core.py and prefit analog_ranker3.txt are discovered by glob and training lineage is unverified. Reject exact fork/artifacts; agreement rule can be reimplemented from competition-only data for isolated CV.
+- v66ag dumps top 200 distinct analog InChIKey14s per query. With direct similarity <0.80 and exact original VT replay matching current CSV, overlapping VT keys with LightGBM pred >= -1 receive 0.5*(1+clip(pred,-3,3)/3). Re-sort and replay unchanged VT rule. Tower boost and support edit disabled, FROZEN_B64 identical. Analog start guard 6.5 h, FPNet subprocess timeout 3600 s per job, actual overhead unverified. No accelerator jobs launched.
+
+### EXEC 40b (2026-12-02)
+- Verified UI scores supplied by team: exp355 0511 icegl only 0.514, K0 0.512, J 0.512, L2 v1 0.511, L1 v8 0.510, Shubhi Parent Spectrum Reranking v1 0.497. K0 deltas L1 −0.002 and L2 −0.001. L3 v1 HOLD. TPU v4+v5 QUEUED on one read-only check.
+- Smoke vs K0, Top-1/ordered Top-25/member-set changes: L1 v7 1/11/10 and L2 v1 3/11/8, all within VT-12, zero in non-VT-388. VT [M+H]+ present (11): L1 1/10/9, L2 3/10/7. VT [M-H]- present (5): L1 1/5/5, L2 0/5/4. Adduct groups overlap. These smoke differences cannot establish the hidden LB root cause.
+- v80 and SimNP main/outsider use the same mean of per-spectrum raw candidate scores. Main scoring includes processed high-library rows, with outsider scoring conditional on evidence and downstream gates. v80 competition train.parquet only, refit_full, aux_weight 0.5 and 16 hard negatives from 128; SimNP v2 mixes real/synthetic and uses combined in-batch/local CE plus 2x fingerprint BCE. v80 loss implementation unavailable in local export.
+- v66ag clean-room CPU plan: competition-only mass-delta index, modified cosine of mass-shifted neighbors, auditable edit rules, out-of-fold LightGBM trained with identity positives, no FPNet required for the recreated arm. Exact public thresholds/features/labels are opaque in analog_core.py and analog_ranker3.txt. Reuse exact agreement replay gate, hold out val_split_v2 identities across retrieval and fitting, run shuffled spectra and paired 1,000-resample molecule bootstrap and report MRR, rescues/damages, and timing. No jobs launched.
+
+### EXEC 41 (2026-12-02)
+- Sole GPU push K2 v1, K0 plus FIORA-negative only in code. Local syntax PASS, exact frozen K0 SHA256 2a0cb5f621e46dd060d3035f8468166cdb4212d104abbf83d0dc7610511e83c3. Remote v1 inherited the unused ahmedberatozer FIORA OS dataset from L2 metadata. Removed it from local metadata and placed v1 on compliance HOLD. No second GPU run submitted.
+- CPU analog agreement v3 RUNNING on Kaggle with CPU and Internet OFF. Embedded the cross-checked split after v1 skipped the invalid dataset mount. v3 uses a competition-structure catalogue plus VT0 so known identities can appear in candidate lists. The mass/route baseline and fingerprint-based neighbor mapping are clean-room proxies, not the full K0 VT replay.
+- Teammate Job 1 staged locally with both gates and syntax PASS. Gate A uses library-exposure proxies, exact raw averaging, and reconstructs NP VT15. Gate B uses labeled reference formulas to create hard isomer groups and reports baseline difficulty and paired coverage. Runtime and CI unverified until teammate runs. No teammate push. TPU v4+v5 QUEUED on the sole status check. L3 remains HOLD.
+- K2 v1 latest status QUEUED. Smoke verdict withheld on attachment compliance. Teammate Gate A now measures direct-library similarity using separate seen reference spectra and bounded mass-matched non-holdout references for unseen queries. Reports multi-spectrum coverage and direct-match counts. Exact hidden-rerun behavior and both gates remain unexecuted.
+- Teammate Job 1 uploaded as private Kaggle v1 via Quick Save (no execution): https://www.kaggle.com/code/krishnaanchal/casmi26-teammate-job1-m41-shortlist-cv . Verified T4 configuration and required mounts. Share future teammate notebooks via private Kaggle Quick Save by default.
+- Teammate Job 1 failure reproduced in Kaggle log: evaluation_setup referenced an undefined, unused spectrum() helper. Removed the call and updated the tuple consumer, verified all cells compile, and Quick Saved private v6 without GPU execution. Runtime rerun pending.
+- Teammate Job 1 v13 completed Gate A. v80 / 80% v3 blend MRR: seen 0.510990 / 0.527381 (CI crosses zero), unseen 0.354287 / 0.434846, NP VT15 0.565178 / 0.794628. Gate B failed when a shared deadline reduced GLACIER watchdog to 1 s. Private v14 Quick Saved with Gate B only by default, separate 480 s budgets and a 570 s GLACIER watchdog. Timeout regression PASS; GPU run pending.
+
+### EXEC 42 (2026-12-02)
+- Saner catalogue-experiment-saner (owner sanpier, ID 12823240, license unknown, blank description) contains 47 files; no analog_core.py or analog_ranker3.txt. Its separate catalogue learned.py uses 60/30/30 train/calibration/test on pinned 0.465 candidate evidence, with public-model pretraining overlap acknowledged as unknown. API and local v66ag metadata both return a literal blank attachment slug; underlying private/deleted status unresolved. ADOPT_RECIPE_RETRAIN_RANKER for the visible agreement mechanism only; prefit analog artifact provenance unverified.
+- M41_ANALOG CPU v4 pushed with valid Python 3 kernelspec, GPU and Internet OFF, confirmed RUNNING asynchronously.
+- M1 v1 pushed as sole GPU smoke. Local syntax, 967699-byte source and K0 FROZEN_B64 SHA256 2a0cb5f621e46dd060d3035f8468166cdb4212d104abbf83d0dc7610511e83c3 pass. Removed unused unverified Saner and ahmedberatozer mounts. Gate protects every row with a negative spectrum, uses Rank-1 lock at library similarity >=0.80, and retains prior CSV on hidden failure. Smoke initially QUEUED.
+- Teammate Job 2 local only: teammate_job2_glacier_cf_ft/notebook.ipynb. Syntax, embedded worker and Python 3 kernelspec PASS. Fine-tunes only output_map and rebuilds/asserts the M41 174-query gate; GPU runtime unverified.
+- TPU v4+v5 QUEUED on sole status check. Latest three submission IDs 59249035, 59249029, 59248854 PENDING with blank descriptions; cannot identify K2 from this snapshot. L3 remains HOLD.
+- M1 v1 reached CANCEL_ACKNOWLEDGED from QUEUED. Smoke unverifiable, HOLD. No second GPU launch.
+
+### EXEC 43 (2026-12-02)
+- Job 2 privately Quick Saved v1 with no execution. Kaggle verified Python 3 kernelspec, T4 x2 shape, Internet OFF and all five required mounts.
+- K2 v1 COMPLETE and retired from the submission plan. M1 v1, v2, v3 CANCEL_ACKNOWLEDGED. v1 failure_message empty and no cancellation receipt in logs. Concurrency vs platform cause unresolved. Remote latest M1 v4 already RUNNING with T4 x2, Internet OFF, and no Saner or ahmedberatozer mounts. Local staged FROZEN_B64 exact K0 pin verified again. No GPU push from EXEC 43. Smoke gates unverified.
+- CPU M41_ANALOG v4 RUNNING on the non-blocking check. Submissions 59249035, 59249029, 59248854 PENDING without public scores. TPU v4+v5 QUEUED and untouched. L3 HOLD.
+
+### EXEC 45 / 45-FIX (2026-12-02)
+- CPU runtime bundle v1 COMPLETE. Offline import PASS; 54 files, zero model weights, manifest SHA256 9fe12a1b8bcd3aad20916a607e7d6bd652dc3b49fa9a5210cb472d75ede45566. Source pinned to BAMeScience commit 21dc75bf10e76f807414dd2e7370d326fb8149a5, six pure-Python wheels and cp313 RDKit 2026.03.3.
+- M1 v5 launched after CPU verification and before EXEC 45-FIX arrived. Exact frozen hash preserved, explicit self-owned runtime mount and FT checkpoint, no Saner or ahmedberatozer mounts. Cell 0 validates manifest, pins, paths and clean top-level import. Sole GPU push; RUNNING at launch. L3 HOLD.
+- Job 2 was already remote v3, so its source was pulled and Quick Saved as private v4, zero GPU. Cell 0 now checks exact GLACIER checkpoint path and both ICEBERG pins. Worker uses the prechecked checkpoint path and reports expected and actual digest on mismatch. Local stock SHA matched, syntax PASS; Kaggle run unverified.
+- M41 Analog CPU v4 COMPLETE. Fit 6500 queries, 232276 examples and 3928 positives. Holdout n=543: base 0.001185, agreement 0.001191, blind 0.001185, 1/0 rescues/damages, paired CI [0,0.000016], 196.98 ms/query. NP VT15 n=246: all 0.000370, 0/0 rescues/damages, CI [0,0], 109.49 ms/query. No positive lower CI.
+- Submissions 59249035, 59249029, 59248854 PENDING without public scores. TPU v4+v5 QUEUED and untouched.
+- Job 2 teammate copy confirmed duplicate pin typo faafbe66 vs verified faafeb66. Private v7 Quick Saved with Cell 0 as the sole pin source; worker accepts verified local checkpoint and rejects mismatch in regression probe. No GPU run. M1 v5 COMPLETE in 2344.39 s to sample-order marker. All functional gates passed, including both FIORA SHA checks, H1N1 17 groups and 6 changed rows, zero high-confidence rank-1 or negative changes, VT parent 12/12, 3 scorers, kmax=1, merge failures 0, 400 ordered rows. K0 comparison Top-1 0, ordered lists 7, membership 1. HOLD on required preflight latency: ALL_MOUNTS_PASS at 12.96 s.
+
+### EXEC 47 (2026-12-03)
+- Job 2 original failure was a duplicated worker pin with faafbe66 instead of faafeb66. Worker had selected the right ckpt/glacier.pt; no file-selection failure evidenced. Shared Cell 1 now verifies mounted checkpoint pins, readable train/pool parquet projections and embedded split. CPU-only v1 COMPLETE with JOB2_PREFLIGHT_PASS secs=7.84 mode=CPU. Full private v13 Quick Saved, zero GPU, SMOKE_ONLY=False.
+- Submissions snapshot: 59256542 COMPLETE 0.513, 59249035 0.516, 59249029 0.513, 59248854 0.512, 59213597 0.511, 59207221 0.510, 59206647 0.497, 59193592 COMPLETE without public score. No source-version mapping for 59256542 in API. TPU v4+v5 RUNNING.
+- M41 Analog CPU v4 COMPLETE; reproduced prior three metric lines. Stage 2 local scaffold stages 36 features, metric-key dedup, grouped LightGBM/CatBoost OOF, matched-mass blind gate and bootstrap. Syntax, kernelspec and formula probe PASS. Upstream OOF candidate-feature producer and verified feature artifact remain pending. No Stage 2 push.
+
+### EXEC 48 (2026-12-03)
+- Job 3A CPU preflight v2 COMPLETE: JOB3A_PREFLIGHT_PASS secs=5.97 raw=41 features=36/36. Original CPU attempt found duplicate RDKit wheel names; retry restricted lookup to the metric owner mount. Validated listed checkpoint pins, expected schema, and RDKit metric key in a clean subprocess.
+- Local Job 3A validator/exporter staged with 41 contract inputs, 36 derived features, fold identity receipts, matched-mass blind validation, exact output aliases, and H1N1 sweep. Strict OOF scoring is blocked by missing fold-excluded base predictions. Stock v80 full refit cannot stand in for OOF scores on the seen-library cohort. Exact upstream baseline/candidate trace and physics feature materialization are still pending. Full private Quick Save withheld. Zero GPU launches.
+- M1 v5 vs locally available 376480976 comparator: M1 .25 total blend at low direct library confidence, .20 at high; comparator passes .50/.50 ICE/GL lambdas to external helper. M1 excludes every dual-polarity row with a negative spectrum and locks Rank 1 at >= .80. Comparator filters eligible positive spectra and can move Rank 1. Exact exp375 source unavailable locally; no causal attribution of the supplied 0.003 LB gap.
+- TPU v4+v5 RUNNING on single check, untouched.
+
+### EXEC 49 (2026-12-03)
+- TPU v4+v5 RUNNING on sole check. No harvest required yet.
+- v80 inventory includes final_model.pt, best_validation_model.pt and last_validation_model.pt. No named fold0 checkpoint. Validation checkpoints cannot be used as OOF without exact identity exclusion evidence. v80 config confirms train.parquet full refit for stock final.
+- Job 3A EXEC 49 CPU cohort audit COMPLETE: JOB3A_PREFLIGHT_PASS secs=6.67 raw=41 features=36/36. Actual competition train.parquet contains all 250 NP holdout keys and all 250 carry enveda-np-examples. The historical 238 NP VT15 queries are selected inside the 338 fold0-unseen cohort from those keys. Requested zero-train-overlap v80 arm is incompatible with this panel.
+- CPU audit stopped before candidate scoring/export by design. No 5-query scored Parquet, no full private Quick Save, zero GPU launches. H1N1 sweep expanded to 32 arms including matched blind scores and molecule bootstrap; local fixture passed, no measured scores.
+
+### EXEC 50 (2026-12-03)
+- v80 local training log reports 27,383 validation identities but no verified identity list matching val_split_v2. All stock v80 checkpoints excluded. Single 338-query fold0 cohort, 238 NP VT15 slice tags sourced from saved scorer v3 artifact.
+- CPU smoke v1 reached ICEBERG budget with zero scores. v2 COMPLETE: JOB3A_PREFLIGHT_PASS secs=21.28 raw=41 features=36/36, JOB3A_E2E_PASS at 267.28 s, 3 queries, 35 rows, 119 columns. ICEBERG and GLACIER both scored 10/10 real/blind candidate jobs each. Paired coverage checks passed for FIORA, fold0, v3 and mass feasibility. Emitted 32 sweep arms each for ALL_UNSEEN and NP_VT15. Output Parquet presence confirmed.
+- Full teammate Job 3A private v1 Quick Saved with zero GPU. CPU retry preflight exceeded earlier 15 s timing target. The present producer uses fold0 candidate-order proxy, not an exact M1 baseline. VT parent evidence and NP likeness are missing; legacy Job 3B must adopt explicit base_neural mapping before consuming. Full 338-query coverage and optional checkpoints remain unverified.
+- TPU v4+v5 was RUNNING on the one requested check, untouched.
+
+### EXEC 51 (2026-12-03)
+- TPU v4+v5 RUNNING on the single requested check, untouched.
+- Job 3B CPU v1 COMPLETE on real EXEC 50 Job 3A Parquet. JOB3B_SMOKE_PASS rows=35 queries=3 features=36/36 positives=1 secs=29.87. Finite real and blind OOF predictions and paired bootstrap emitted for ALL_UNSEEN and NP_VT15. Full private CPU v1 Quick Saved. Full 338-query input still required.
+- Job 3A GPU v2 stopped in Cell 1 because the listed runtime notebook attachment did not expose its manifest. Published private weights-free FIORA runtime dataset with manifest-verified files. Kaggle expanded uploaded ZIP, so CPU retry resolves the manifest directly inside the dataset mount.
+- Job 3A EXEC 51 CPU v2 COMPLETE at 447.12s to JOB3A_E2E_PASS. Preflight 21.26s. 43,645 eligible parent PIDs and 54,904 consensuses, zero val_split_v2 overlap. Nine candidate rows had nonzero VT parent evidence; 35/35 had finite pinned RDKit NP scores. 35 rows, 119 columns, 36/36 features and 32 sweep arms per slice. Full private Kaggle v3 Quick Saved because v2 already existed. Zero GPU launches. Full cohort and GPU mount remain unverified.
+
+### 2026-12-03 run harvest and 20-notebook audit
+- Job 2 Fork 1 complete: 24000 steps; CF+ICE MRR 0.669619 vs stock+ICE 0.663226, paired CI [-0.004486,0.017566]. Keep stock GLACIER.
+- TPU v4/v5 both 70000 steps and strict=True. Three-way combined +0.009027 vs v3, CI [-0.010763,0.030775]; NP VT15 +0.005120, CI [-0.014664,0.025376]. Keep v3.
+- Job 3A Fork 2 passed runtime mount and zero-overlap parent audit; selected 301/338 and failed before physics/Parquet. Missing query reasons unlogged. Job 3B smoke pass, full CV pending.
+- Reviewed current top 20 public notebook sources. Extract formula consensus and verify with pinned assets. Team 0.520-title fork runtime ranker matches public ozertuu text byte-for-byte; training split unverified. Current best scored 0.516 (59249035); 59290111 pending in snapshot. Full report under audit_0520/CASMI26_2026-12-03_AUDIT.md. No runs launched.
+
+### EXEC 53 (2026-12-03)
+- Keep SimNP v3 and stock GLACIER. Retire GLACIER-CF and TPU v4/v5 from active training per paired-CV gates.
+- CC0 ozertuu/casmi26-analog-channel retrieval/edit source uses supplied competition parquet and deterministic edits. Exact 19-feature ranker includes two FPNet A+B features without verified holdout-excluded checkpoints. No prefit ranker used; exact clean 19-feature CV not launched. Fold0-only or verified A+B fold exports are required.
+- Job 3A model-free CPU replay reproduced 301/338. All 37 skips were missing matched donors. Patched real/blind retention and query coverage receipts, and staged local Job 3B support for absent controls. Three-query CPU smoke v2 COMPLETE, JOB3A_E2E_PASS 35 rows / 120 columns / 36 features at 446.83 s. This smoke had three paired donors; full 338-query recovery remains unverified. Job 3A private v4 Quick Saved with no GPU execution.
+- Formula/NLC CPU v3 launched. Formula rule uses PubChem/LOTUS documentation priors, so FLAG for competition-only provenance; NLC uses spectra and chemistry rules. Isolated real fold0+VT ordering proxy, plus spectrum replacement, paired bootstrap and separate NLC arms.
+- Submission 59290111 PENDING without a public score in the single snapshot. Zero GPU launches.
+
+### EXEC 54
+
+- Formula/NLC v3 RUNNING. The inspected source adds 1.10 × documentation, including LOTUS. Independent no-LOTUS CPU notebook staged and uploaded, but Kaggle MCP omitted mounts and preflight failed on train.parquet.
+- CC0 Analog 15f CPU notebook staged and syntax checked. No FPNet features or prefit ranker in the analog fit. Correct-account commit lacked mounted inputs. No baseline score or holdout overlap verified. Exports keep holdout identities excluded from both fits.
+- CLI fallback unexpectedly created private CPU copies under krishnaanchalop, both last reported RUNNING. These are outside the authorized account and their outputs are excluded. Zero GPU jobs launched. Submission 59290111 maps to version 377488845, with no API status or score.
+
+### EXEC 55
+
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Only this account is authorized for CLI pushes. Prior out-of-scope CPU copies remain quarantined and excluded.
+- Formula/NLC v3 COMPLETE. ALL_UNSEEN baseline 0.417097, Formula 0.520935, NLC 0.420363, NLC+Formula 0.529025. NP_VT15 baseline 0.366362, Formula 0.506042, NLC 0.370206, NLC+Formula 0.515976. Formula arms include documentation priors.
+- Clean formula v3 and CC0 Analog 15f v2 pushed via CLI, both CPU-only and offline. Remote pull verified 1 competition source, 5 datasets, 0 kernel sources on each, zero omissions.
+- 59290111 PENDING, public score blank. Zero GPU launches.
+
+### CV ledger reconciliation and public source refresh
+
+- Backfilled measured component and proxy metrics with explicit scope, blind-control definitions and promotion decisions. Exact full-pipeline 338/238/174 evidence remains pending.
+- Clean no-LOTUS preflight and canonical donor-overlap checks passed. The 240 s deadline aborted scoring before the full 338 denominator. CC0 Analog 15f still RUNNING without a published preflight receipt at this check.
+- Pulled 27 public sources, verified 399 compressed upstream cells and identical analog artifacts across 19 notebooks. Two principal 0.520 source groups differ by one NLC cell. FACS is the main independent tail idea. See audit_0520_refresh/AUDIT.md. No jobs launched.
+
+### EXEC 57
+
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Clean formula v4 pushed CPU-only and offline. Remote pull verified 1 competition, 5 datasets and 0 kernel sources. Formula guard 1800 s. Documentation-bearing arm skipped because separately clean field provenance was not verified. Stock GLACIER, SimNP v3 and K0 Cell 34 untouched.
+- Formula v4 and Analog 15f v2 both ended ERROR in the shared Fold0 + VT baseline replay before metrics, after 1833 s / 3026 s of total log time. Both reported 51278 safe donor spectra and zero canonical donor overlap. Analog library holdout overlap and ranker SHA were not reached. FACS vs SDR evaluator staged under m57_facs_vs_sdr_cpu_cv. The available Job 3A Parquet is smoke-only and SimNP v3 exports per-molecule reciprocal ranks. Full paired 338/238 candidate scores and provenance are needed before pushing the benchmark.
+- Submission 59290111 PENDING, no public score. Zero GPU launches.
+
+### EXEC 58
+
+- Reharvested both CPU errors. Clean Formula v4 timed out in baseline replay at the 1800 s guard. Analog 15f v2 timed out in the same shared replay at 3000 s. No CV table or analog weights.
+- Team source and exact script-version output receipts verified: 59249035 at 0.516 uses notebook v2 / 377098030; 59290111 PENDING uses notebook v4 / 377488845. The first carries unverified ahmedberatozer ICEBERG and GLACIER mounts and applies LOTUS-informed formula consensus. The second is a 36-cell normalized executable match to Kozykappa's no-standalone-NLC overlay branch, with the bundled unverified analog ranker plus LOTUS-informed formula overlay. Its named mount list matches K0. No direct rebase.
+- Unified CV notebook staged under unified_cv_evaluator. Real Job 3A smoke Parquet schema and ledger emitter passed with 35 rows / 3 queries. Full scored export, upstream exact stage-order traces and Iso174 cohort receipt required. No pushes and zero GPU launches.
+
+### EXEC 59
+
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Downloaded only the public Fold0 split metadata. Joined exclusions by sid to the 275,810-row train_structs catalogue. The 55,367 held-out SIDs leave 220,443 training SIDs, matching the published Fold0 input audit.
+- Candidate training identity receipt overlaps 376 of the 750 locked val_split_v2 keys using the published metric key column, and overlaps zero of the evaluated 338 and zero of the NP238. This is the complement of the pre-training exclusion split, before pool filtering. The existing evaluator explicitly requires exclusion against all 750, so the stock Fold0 checkpoint cannot support the requested receipt from these inputs. Exact post-pool training keys are unverified.
+- Split SHA256 dd62549f81b9540890e0da17a06d0dcd216a2781b2c31687bd333445fe57d45e. Catalogue SHA256 f20aa1cac23af42e430a6633707fda34e48dea97114bdc3e443897f692df3656.
+- Shared cache and dependent CPU evaluations remain blocked on the provenance contract. No pushes or GPU launches. Submissions 59249035 and 59290111 quarantined in the top ledger.
+
+### Job 3A Fork 3 harvest
+
+- krishnaanchal/fork-3-casmi26-teammate-job3a-oof-feature-produce COMPLETE. Preflight 9.50 s, 36/36 features, parent-spectrum holdout_overlap=0. Exported m47_candidates.parquet, m47_oof_candidate_features.parquet and m47_manifest.json.
+- Coverage 336/338 with 15,008 rows and 120 columns. Two queries had no candidates after deduplication. The coverage log reports 51 missing blind donors. JOB3A_E2E_PASS confirms execution; exact fixed-cohort ledger remains CV PENDING.
+
+### EXEC 60
+
+- ACCOUNT_LOCK_PASS user=krishnaanchal. EXEC 59B retired. No accessible running session was identified for cancellation. Zero GPU launches.
+- Fork 3 fixed denominator 338 / 238. GOQYKNQRPGWPLP and OILAIQUEIWYQPH have no candidates, both outside NP_VT15, both RR zero. 285 paired blind queries in the export. Scope Fold0 exclusion to evaluated identities; keep the full 750-key exclusion for SimNP v3, parent spectra, blind donors and analog fitting.
+- Submission 59290111 PENDING, no public score at the single CLI check.
+- CPU remounts verified on Formula v5, Job 3B v2, SDR v1 and Analog v3. Original H1N1 sweep used eligibility denominators 321 / 231 and is not a fixed-cohort comparison.
+- casmi26-m53-formula-consensus-clean-v4 COMPLETE.
+- casmi26-stage2-job3b-reranker-cv COMPLETE.
+- casmi26-m57-facs-vs-sdr-cpu-cv COMPLETE.
+- casmi26-m54-cc0-analog-15f-cpu RUNNING.
+
+### EXEC 61
+
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Stage-2 CPU stress v1 completed with one dataset and one kernel mount verified. Full, no-NP-likeness, reduced proxy and Cat-heavy proxy rows are above. Deployable model export withheld because exact live feature parity remains unverified.
+- Analog v3 RUNNING; no metrics or SHA256s available at harvest. Submission 59290111 PENDING, no public score.
+- Sub N1 local draft stages clean NLC then mass/formula, pinned positive H1N1 at weight 1.00 with dual polarity and 0.90 lock, plus inherited negative FIORA from M1 runtime bundle. Frozen pin, Python 3 and syntax pass. Precise live SDR wiring and requested FIORA mount parity outstanding. Analog gate pending. No submission or GPU push.
+
+### EXEC 62
+
+- Account lock passed. Analog v3 was RUNNING at the non-blocking harvest; gate and SHA256s pending. 59290111 PENDING, no public score.
+- Stage-2 no-rank proxy finished; its paired gains over Fork 3 baseline were positive on all three denominators. Not a rebuilt live producer. No head-to-head H1N1 CI or deployable export verified.
+- Sub N1 staged locally with private FIORA runtime dataset and pinned Fold0/SimNP v3 SDR. CPU preflight v2 SUBN1_PREFLIGHT_PASS at 8.11 s; remote mounts 1 competition / 16 datasets / 3 kernels matched. This is a mount/hash/import check; SDR and full-stack hidden rerun remain unexecuted. Analog excluded pending gate. Zero GPU or submission pushes.
+
+### EXEC 63
+
+- ACCOUNT_LOCK_PASS user=krishnaanchal. No active GPU job among the 30 most recently run account notebooks at launch. One Sub N1 GPU smoke pushed. No submission pushed. 59290111 PENDING, public score blank.
+- M63 CPU parity PASS, max_abs_diff=0, no nonfinite mismatches, 15008 rows. All ten paired H1N1 head-to-head intervals have positive lower bounds. Bundle manifest SHA256 765b1634226e5a20090fdcdd46dc98a3bf1a8a2e4e92feefb0b0650b4ea4448c; verified all 12 file hashes. Numerical parity covers Fork 3 derived features.
+- Analog 15f v3 RUNNING at the non-blocking harvest, no metrics or artifact SHA available.
+
+- EXEC 63 N1 harvest: SUBN1_PREFLIGHT_PASS 9.59 s; remote frozen pin matches K0. Clean NLC/formula changed 8, H1N1 23 groups / 11 changed / 0 protected Rank-1 changes; FIORA VT and tail pins passed, zero positive scored and tail Rank-1 changes; SDR pin passed, 1 changed and Rank 1 fixed. VT parent 12/12, 3 scorers, kmax=1, 0 merge failures, 400 ordered rows. Final smoke marker 2443.58 s, +236.14 s vs K0. CSV changes Top-1/ordered25/membership: 1/12/1 overall, 1/11/0 [M+H]+, 0/5/1 [M-H]-, dual 0/4/0. READY FOR UI SUBMIT. Analog v3 still RUNNING.
+
+### EXEC 64
+
+- ACCOUNT_LOCK_PASS user=krishnaanchal. CPU chained replay COMPLETE, 0 competition / 1 dataset / 2 kernel mounts verified. S2 inference in CV used only each query's held-out fold models, not the deployment ensemble. Fixed 338/238/100 and matched blind 285/203/82. Fork 3 top-25 replay differs from exact production VT candidate generation, physics coverage and live order. S2 vs N1 CI crosses zero on non-NP.
+- S2 CPU preflight COMPLETE: bundle SHA256 12/12, 10.07 s, 1 competition / 16 datasets / 4 kernels. Local consumer staged. Upstream raw-score collector incomplete; no GPU or submission push.
+- Analog 15f v3 ERROR, Library.add does not exist (Library.adduct is the field). The index reported zero canonical overlap, then failed before fit or predictions.
+- N1 submission 59303729 and 59290111 PENDING in the single check. Pulled and audited two public 0.521-claim sources. Kozykappa switches H1N1 input policy to AS355; Koushik adds guarded analog rank-2 insertion. Both reuse the same unverified embedded ranker and LOTUS-informed overlay. See audit_0521/AUDIT.md.
+
+### EXEC 65
+
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Analog v4 CPU pushed, mounts verified 1 competition / 1 dataset / 1 kernel. Library.adduct fix and guarded rank-2 arm on fixed 338/238/100 staged. RUNNING at check.
+- S2 CPU fixture COMPLETE, SUBS2_PREFLIGHT_PASS bundle SHA256 12/12, SUBS2_COLLECTOR_FIXTURE_PASS 3 queries, max_abs_diff=0, ten finite model outputs, 0 exceptions, 0.74 s. GPU draft exact frozen SHA, Python 3 syntax and 1/16/4 mounts verified locally. Captures existing neural scores and partial H1N1 cosines. Stage-2 live input table still needs exact physics matches/coverage, FIORA and parent-consensus features. GPU smoke remains HOLD.
+- Submission 59303729 and quarantined 59290111 both PENDING, no public scores. Zero GPU or competition submission pushes.
+
+### EXEC 66
+
+- ACCOUNT_LOCK_PASS user=krishnaanchal. N1 59303729 and quarantined 59290111 both PENDING, no public scores. Analog v4 still RUNNING; published log unavailable at harvest, TRAIN_SPECS_PASS unverified.
+- CPU S2 assembly fixture v2 COMPLETE. Verified all 12 bundle pins, 3 Fork 3 queries, max_abs_diff=0, finite outputs from 10 models, 0 exceptions, 0.88 s. Shared schema and 0.90 regime gate staged. Live physics matches, FIORA/parent consensus and production assembly still pending. S2 Quick Save held.
+- Job 4 standalone source staged with stock GLACIER, common paired candidate coverage, fixed 338/238/100 replay, and policy-score Parquet export. CPU mount counts verified 1 competition / 2 datasets / 1 kernel. Zero GPU executions or competition submission pushes.
+
+- Job 4 CPU preflight v5 JOB4_PREFLIGHT_PASS secs=13.31 rows=15008. Private v1 Quick Saved without running, offline NvidiaTeslaT4, remote 1/2/1 mounts verified. https://www.kaggle.com/code/krishnaanchal/casmi26-teammate-job4-as355-vs-h1n1-cv
+
+### EXEC 67
+- ACCOUNT_LOCK_PASS user=krishnaanchal. No GPU run or submission.
+- Sub N1 (59303729) PENDING with no public score. Analog 15f v4 RUNNING at the requested single check.
+- Sub S2 locally preserves the pinned K0 FROZEN_B64 digest and Python 3 with 1/16/4 configured mounts. ICEBERG/GLACIER/FIORA raw sidecar code compiles and Fork 3 parent consensus is ported. Live parent/feasibility collection and final table wiring remain pending. Private Quick Save remains gated.
+- CPU diagnostic v1 launched with 1/7/4 remote mounts verified. It recomputes scores from Fork 3 producers on two real queries and uses saved values only as a parity reference. [CPU diagnostic](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-s2-exec67-cpu-live-e2e)
+- CPU diagnostic v1 ERROR after SUBS2_PREFLIGHT_PASS bundle_sha256=12/12 and parent lookup (43922 PIDs, 55238 consensuses, zero holdout overlap). The 350 s diagnostic hit its deadline preparing the 338-query cohort before the two-query scoring cap. No coverage/parity verdict and no Quick Save.
+
+### EXEC 68
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Sub N1 59303729 PENDING, public score blank. Analog 15f v4 RUNNING.
+- Staged two-query-first CPU diagnostic with a 1200 s deadline. The diagnostic still invokes Fork 3 scoring; no CPU v2 push or production E2E pass.
+- Added post-VT parent extraction and raw-table materialization helpers. Remaining work is notebook integration using the live direct-library similarity and candidate/spectrum inputs, then testing the actual S2 path. Python 3 syntax, frozen K0 SHA256 and local 1/16/4 mounts verified. S2 Quick Save remains on hold. Zero GPU launches.
+
+### EXEC 69
+- ACCOUNT_LOCK_PASS user=krishnaanchal. N1 59303729 PENDING with no public score. Analog 15f v4 RUNNING at its single check.
+- S2 now exports the existing N1 H1N1 0.90 gate map and writes/invokes _sub_s2_stage2.py to assemble live parent, physics and neural inputs and apply the pinned feasibility transform and ten rankers. Local syntax, K0 hash, Python 3 and 1/16/4 configured mounts verified.
+- CPU E2E v2 runs S2 workers directly, with a synthetic 0.95 ordering check. Remote mounts verified 1/16/6. [CPU diagnostic](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-s2-exec67-cpu-live-e2e)
+- CPU v2 preflight PASS (12/12, 11.29 s) then ERROR: no test positive same-formula group in N1 top eight below the 0.90 gate. CPU v3 widened selection to N1 top 25 while keeping the scored pool capped at eight. Remote 1/16/6 mounts verified and preflight PASS (12/12, 13.87 s), but there was still no eligible positive group. Producer coverage, ten-model prediction and lock remained untested. GPU Quick Save withheld. Zero GPU launches.
+
+### Job 4 Fork 4 — AS355 vs H1N1
+- Hold on switching N1 to AS355. N1-chained ALL_338 delta −0.000027, paired 95% CI [−0.001892, +0.001883]. All nine intervals include zero. Physics coverage 321/338. [Kaggle run](https://www.kaggle.com/code/krishnaanchal/fork-4-casmi26-teammate-job4-as355-vs-h1n1-cv)
+
+```text
+M66_AS355|REQUESTS|paired=590
+M66_AS355|COVERAGE|rows=26806|queries=321
+M66_AS355|cohort=ALL_338|arm=locked90|n=338|h1n1=0.539817|as355=0.540024|rescues=6|damages=7|blind_n=285|blind_mrr=0.108527|delta_spec=0.470865|lo=-0.001542|hi=0.002014
+M66_AS355|cohort=ALL_338|arm=unlocked|n=338|h1n1=0.556615|as355=0.556789|rescues=6|damages=8|blind_n=285|blind_mrr=0.108540|delta_spec=0.490735|lo=-0.001572|hi=0.002006
+M66_AS355|cohort=ALL_338|arm=N1_chained|n=338|h1n1=0.543730|as355=0.543703|rescues=7|damages=9|blind_n=285|blind_mrr=0.108070|delta_spec=0.475365|lo=-0.001892|hi=0.001883
+M66_AS355|cohort=NP_238|arm=locked90|n=238|h1n1=0.502927|as355=0.503241|rescues=5|damages=6|blind_n=203|blind_mrr=0.094605|delta_spec=0.456444|lo=-0.002127|hi=0.002966
+M66_AS355|cohort=NP_238|arm=unlocked|n=238|h1n1=0.522581|as355=0.522849|rescues=5|damages=7|blind_n=203|blind_mrr=0.094623|delta_spec=0.479415|lo=-0.002174|hi=0.002939
+M66_AS355|cohort=NP_238|arm=N1_chained|n=238|h1n1=0.506009|as355=0.506297|rescues=6|damages=7|blind_n=203|blind_mrr=0.094734|delta_spec=0.459520|lo=-0.002196|hi=0.002935
+M66_AS355|cohort=NON_NP_100|arm=locked90|n=100|h1n1=0.627616|as355=0.627565|rescues=1|damages=1|blind_n=82|blind_mrr=0.142992|delta_spec=0.506566|lo=-0.000421|hi=0.000268
+M66_AS355|cohort=NON_NP_100|arm=unlocked|n=100|h1n1=0.637616|as355=0.637565|rescues=1|damages=1|blind_n=82|blind_mrr=0.142992|delta_spec=0.518761|lo=-0.000421|hi=0.000268
+M66_AS355|cohort=NON_NP_100|arm=N1_chained|n=100|h1n1=0.633504|as355=0.632731|rescues=1|damages=2|blind_n=82|blind_mrr=0.141087|delta_spec=0.514590|lo=-0.002558|hi=0.000239
+```
+
+
+### EXEC 70
+- ACCOUNT_LOCK_PASS user=krishnaanchal. N1 59303729 PENDING without a public score; Analog 15f v4 RUNNING at the single check.
+- CPU v4 preflight verified 12/12 hashes in 8.09 s. M70_GATE_AUDIT|missing=388|lt80=0|b80_90=0|ge90=12|missing_processed=0|unprocessed=388|pos_iso_lt90=0|pos_iso_missing=0|pos_iso_lt80=0|pos_iso_b80_90=0|pos_iso_ge90=23
+- Missing keys were preview placeholders, with no missing processed IDs. The live Stage 2 runner now explicitly preserves placeholders and all rows at or above 0.90. S2 source 994851 bytes, exact K0 hash, Python 3, local 1/16/4 mounts verified.
+- v4 stopped on an unused formula column in holdout metadata. Removed that projection and pushed CPU v5 with remote 1/16/7 mounts verified. [Diagnostic](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-s2-exec67-cpu-live-e2e)
+- CPU v5 selected two val_split_v2 queries, verified paired H1N1 coverage, ran negative FIORA with zero fallbacks and neural scoring, then failed because the parent port omitted PS_TOPK. Restored exact Fork 3 constants PS_TOL=.02 and PS_TOPK=60 in production and CPU v6. CPU v6 launched with 1/16/7 remote mounts verified.
+
+- CPU v6 reached the live parent lookup with zero holdout overlap. The coverage reporter failed on NumPy formula arrays after reading the generated Parquet. CPU v7 converts those arrays back to tuples and completed with the actual S2 workers.
+- M51_VTPID|parent_pids=850|consensus=1098|holdout_overlap=0
+- SUBS2_LIVE_COVERAGE|ice_match=5|glacier_match=5|fiora_cos=7|fiora_match=7|vt_pid_matches=1|base_neural=16|v3=16|fragment_explained=16|loss_feasible=16
+- SUBS2_REAL_LIVE_E2E_PASS|used_sub_s2_live_workers=True|all_required_cols_present=True|finite_predictions=True|models=10|rank1_locked_ge90=True|exceptions=0
+- [Private S2 v1](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-s2-0512-stage2-reranker) Quick Saved without execution. Remote 1/16/4 mounts, private visibility, offline T4 settings, exact local K0 SHA and Python 3 verified. READY FOR GPU SMOKE. Zero GPU jobs and zero submissions launched.
+
+- 2026-12-04 · Kaggle public score refresh · 59311547 0.521 (highest in latest 10, source unverified); 59310173 0.331; N1 59303729 0.487; 59290111 0.520 (existing quarantine retained). All COMPLETE.
+- 2026-12-04 · [Selective override](https://www.kaggle.com/code/krishnaanchal/casmi26-selective-override-cv) · No gain on 66 scaffold-held-out molecules. Removed-pool top-25 coverage 28/66 capped attainable MRR at 0.424242.
+- 2026-12-04 · [Consensus discovery](https://www.kaggle.com/code/krishnaanchal/casmi26-multispectrum-consensus) · Eight new hits, zero lost top-25 hits, but 41 correct first ranks displaced and 32 newly correct.
+- 2026-12-04 · [Reserve confirmation](https://www.kaggle.com/code/krishnaanchal/casmi26-multispectrum-reserve) · Zero shared canonical keys between the two 512-key cohorts. Seven recoveries, one eviction. Three recoveries at ranks 3, 3 and 4 drove most of the gain. All 12 populated K0 preview lists already had 25 candidates. Real-versus-blind paired scaffold interval crossed zero. Hold for exact-anchor replay. CPU only.
+
+### EXEC 72
+- ACCOUNT_LOCK_PASS user=krishnaanchal. No pushes, GPU jobs or submissions.
+- N1 0.487 and S2 v2 0.331 retired. N1 applied unshielded formula promotions and widened/intensified H1N1. S2 replaced incoming order below .90 using the ten-model ensemble even with no physics evidence. Hidden attribution remains unmeasured.
+- 59311547 0.521 mapped to cuteee motu my bb v1, the 0.520 stack with AS355 selected. Inherited analog/LOTUS provenance flag retained. MultiCE public 0.522-named source flagged for external mounts and absent checkpoint in preview.
+- Analog 15f v4 CANCEL_ACKNOWLEDGED. Index 272847 structures, holdout overlap 0, TRAIN_SPECS_PASS n=1. No final metrics or checkpoint SHA published. See audit_0522/EXEC72_AUDIT.md.
+
+### EXEC 73
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Zero GPU launches and no competition submit.
+- [Sub P1 v1](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-p1-0513-pinned-h1n1) Quick Saved without execution after CPU preflight PASS 8.85 s. Both commits verified 1/16/2 mounts. Compared local K2: the frozen assignment moved to preflight and the FIORA runtime changed to the clean pinned mount. The isolated new ranking stage is H1N1, with no NLC, formula, SDR or Stage 2.
+- Analog v4 attempted uncapped analog-generation passes across the 272,847-structure index. v5 introduces a twenty-query profile, bounded balanced fold sampling, a hard 1200 s extraction allowance and removes the second exhaustive feature pass. Full artifact is refit on the bounded feature table. v5 remote 1/1/1 mounts verified.
+- Safeguarded CV completed as a Fork 3 score replay with held-out fold rankers. Baseline applies FIORA then P1-like H1N1 at .50/.50. Real production inference equivalence remains unmeasured. Residual alpha 1.00 reached .561750 vs .532054 across 338, CI [.018692,.041882]. Both tail-locked formula 338-query intervals include zero.
+
+```text
+M73_SAFE_FORM|cohort=ALL_338|arm=tail_all|n=338|p1_mrr25=0.532054|mrr25=0.533325|blind_n=285|blind_mrr25=0.109708|delta_spec=0.461708|rescues=13|damages=3|lo=-0.000715|hi=0.003302|rank1_changed=0
+M73_SAFE_FORM|cohort=ALL_338|arm=tail_shield80|n=338|p1_mrr25=0.532054|mrr25=0.533048|blind_n=285|blind_mrr25=0.110245|delta_spec=0.460842|rescues=9|damages=2|lo=-0.000294|hi=0.002515|rank1_changed=0
+M73_RESID_S2|cohort=ALL_338|arm=0.25|n=338|p1_mrr25=0.532054|mrr25=0.539634|blind_n=285|blind_mrr25=0.116766|delta_spec=0.461667|rescues=30|damages=11|lo=0.003162|hi=0.012250|physics_eligible=233
+M73_RESID_S2|cohort=ALL_338|arm=0.50|n=338|p1_mrr25=0.532054|mrr25=0.544921|blind_n=285|blind_mrr25=0.118404|delta_spec=0.465992|rescues=35|damages=12|lo=0.006484|hi=0.020047|physics_eligible=233
+M73_RESID_S2|cohort=ALL_338|arm=0.75|n=338|p1_mrr25=0.532054|mrr25=0.553759|blind_n=285|blind_mrr25=0.124719|delta_spec=0.467376|rescues=39|damages=13|lo=0.012086|hi=0.032422|physics_eligible=233
+M73_RESID_S2|cohort=ALL_338|arm=1.00|n=338|p1_mrr25=0.532054|mrr25=0.561750|blind_n=285|blind_mrr25=0.125474|delta_spec=0.474051|rescues=43|damages=13|lo=0.018692|hi=0.041882|physics_eligible=233
+M73_SAFE_FORM|cohort=NP_238|arm=tail_all|n=238|p1_mrr25=0.494131|mrr25=0.495739|blind_n=203|blind_mrr25=0.095370|delta_spec=0.447011|rescues=10|damages=3|lo=-0.001009|hi=0.004774|rank1_changed=0
+M73_SAFE_FORM|cohort=NP_238|arm=tail_shield80|n=238|p1_mrr25=0.494131|mrr25=0.495345|blind_n=203|blind_mrr25=0.096124|delta_spec=0.445795|rescues=6|damages=2|lo=-0.000425|hi=0.003411|rank1_changed=0
+M73_RESID_S2|cohort=NP_238|arm=0.25|n=238|p1_mrr25=0.494131|mrr25=0.502961|blind_n=203|blind_mrr25=0.106983|delta_spec=0.443040|rescues=23|damages=8|lo=0.002207|hi=0.015624|physics_eligible=160
+M73_RESID_S2|cohort=NP_238|arm=0.50|n=238|p1_mrr25=0.494131|mrr25=0.507803|blind_n=203|blind_mrr25=0.110033|delta_spec=0.445236|rescues=27|damages=8|lo=0.005350|hi=0.022525|physics_eligible=160
+M73_RESID_S2|cohort=NP_238|arm=0.75|n=238|p1_mrr25=0.494131|mrr25=0.519235|blind_n=203|blind_mrr25=0.118735|delta_spec=0.446031|rescues=30|damages=8|lo=0.012398|hi=0.039348|physics_eligible=160
+M73_RESID_S2|cohort=NP_238|arm=1.00|n=238|p1_mrr25=0.494131|mrr25=0.528074|blind_n=203|blind_mrr25=0.119956|delta_spec=0.454761|rescues=33|damages=8|lo=0.019451|hi=0.050653|physics_eligible=160
+M73_SAFE_FORM|cohort=NON_NP_100|arm=tail_all|n=100|p1_mrr25=0.622311|mrr25=0.622781|blind_n=82|blind_mrr25=0.145202|delta_spec=0.498094|rescues=3|damages=0|lo=0.000000|hi=0.001077|rank1_changed=0
+M73_SAFE_FORM|cohort=NON_NP_100|arm=tail_shield80|n=100|p1_mrr25=0.622311|mrr25=0.622781|blind_n=82|blind_mrr25=0.145202|delta_spec=0.498094|rescues=3|damages=0|lo=0.000000|hi=0.001077|rank1_changed=0
+M73_RESID_S2|cohort=NON_NP_100|arm=0.25|n=100|p1_mrr25=0.622311|mrr25=0.626915|blind_n=82|blind_mrr25=0.140984|delta_spec=0.507780|rescues=7|damages=3|lo=0.000835|hi=0.009725|physics_eligible=73
+M73_RESID_S2|cohort=NON_NP_100|arm=0.50|n=100|p1_mrr25=0.622311|mrr25=0.633260|blind_n=82|blind_mrr25=0.139125|delta_spec=0.517376|rescues=8|damages=4|lo=0.001863|hi=0.023495|physics_eligible=73
+M73_RESID_S2|cohort=NON_NP_100|arm=0.75|n=100|p1_mrr25=0.622311|mrr25=0.635927|blind_n=82|blind_mrr25=0.139535|delta_spec=0.520218|rescues=9|damages=5|lo=0.001656|hi=0.029274|physics_eligible=73
+M73_RESID_S2|cohort=NON_NP_100|arm=1.00|n=100|p1_mrr25=0.622311|mrr25=0.641899|blind_n=82|blind_mrr25=0.139134|delta_spec=0.521805|rescues=10|damages=5|lo=0.003255|hi=0.038115|physics_eligible=73
+```
+- Analog v5 RUNNING at the bounded launch check. Kaggle did not expose live logs, so measured qps, ETA, final CV and exported hashes remain unverified.
+
+### EXEC 74
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Zero GPU launches or competition pushes.
+- Tail-only clean formula retired following M73_SAFE_FORM: paired intervals crossed or touched zero.
+- P2 staged over P1 with positive same-formula matched-peak capture, negative FIORA capture and Fold0/SimNP raw scoring. Neural capture does not execute the SDR reorder. Residual order uses incoming reciprocal rank + 0.50 times standardized ten-model average percentile rank, below 0.80 only and with at least two matched candidates in an ICE or GL channel.
+- Local P2 Python 3 syntax, K0 digest and 1/16/4 mounts verified. [Three-branch CPU diagnostic](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-p2-exec74-cpu-e2e) launched with 1/16/7 mounts verified.
+- P2 CPU diagnostic COMPLETE, 364.67 s worker wall time. All 12 bundle hashes verified; two val_split_v2 queries, parent holdout_overlap=0, covered ordering and uncovered/shield/missing preservation passed. Coverage export for eligible A: ICE 5, GL 5, neural 8/8, fragment and neutral loss 8/8, no FIORA or parent matches in eligible A.
+- [P2 v1](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-p2-0513-resid-s2) Quick Saved privately and offline with 1/16/4 mounts verified. HELD_PENDING_P1_LB. No GPU job or competition submission.
+- Analog 15f v5 remained RUNNING at the non-blocking harvest. No throughput or output hashes published.
+
+### EXEC 75
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Analog 15f v5 RUNNING approximately 32 minutes since mount verification. No published throughput, metrics, overlap receipt or artifacts. M75 chained CPU replay skipped under its gate.
+- Latest submission 59345059 PENDING with no public score. Kaggle metadata identifies Shubhi as submitter, with no notebook attribution. P1 v1 has no verified submission or leaderboard score. Zero GPU jobs or submissions launched.
+- P1 latest notebook session RUNNING at EXEC 75. This session did not launch it.
+
+### EXEC 76
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Analog 15f v5 ERROR. Index reached 272847 structures with reported holdout_overlap=0; training feature guard fired before any feature rows, measured speed, evaluation or model export.
+- M76 staged local seven-arm source hashes and scorecard, with the exact K0 frozen hash. An exact K2 replay needs a separate FIORA-enabled VT branch from pre-VT upstream artifacts. The 250-query live panel, competition input adapter and direct/ExtLib/parent exclusion are not verified. No CPU preflight or private GPU Quick Save. P1/P2 smokes remain on calibration hold.
+
+### EXEC 77
+- Account lock verified; zero Kaggle calls or launches. Added local panel selection, exact schema projection, streaming canonical Parquet mask/recheck and isolated pre-VT snapshot/branch helpers. Python syntax passed. K0's live candidate-group eligibility, ExtLib/parent sidecar masking and exact worker integration remain unverified, so no M76 preflight claim or GPU Quick Save. P1/P2 remain on hold.
+- Analog v5 budget used min(extraction_start+1200, cell_start+1600); indexing consumed time in the outer allowance. The alarm expired before the first 20-query profile yielded any feature rows; logs cannot establish timing of one query. Exact kernel loops over spectra, edit deltas and mass-window records, with quadratic peak pairing per survivor, followed by reaction generation and fragment rescoring. V6 plan: instrument start/end of each probe, separate stage budgets, cache and bound retrieval/rescoring, and preserve masked grouped OOF evaluation.
+
+### EXEC 78
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Added ExtLib aligned metadata/peak/mass masking and VT parent canonical PID crosswalk plus position-preserving mask and post-write audits. Syntax verified. Real mount schema, effective frozen-path overrides and exact VT/live worker handoff remain unverified.
+- No CPU preflight commit or private GPU Quick Save. No GPU launches. P1, P2 and Analog v6 untouched. No M76 PASS receipts.
+
+### EXEC 78B
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Staged shadow tree construction, readable override target checks, and hash-before-redirect source helpers. The exact K0 blob matched and all 59 decoded cells plus the VT runner compiled locally after the text redirect.
+- Directory-link traversal still needs a centralized discovery adapter. K0 frozen cell 2 uses Path.rglob to discover its pinned RDKit wheel; a root string substitution alone does not make recursive pathlib discovery follow linked directories. Local symlink test blocked by Windows WinError 1314. Real masked worker resolution and branch integration remain pending. No CPU preflight or Quick Save, no GPU launches. P1/P2/Analog v6 untouched.
+
+### EXEC 78C
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Switched shadow tree to real directories and leaf symlinks using os.walk(followlinks=True). Local syntax passed; no local symlink calls.
+- CPU-only discovery diagnostic COMPLETE, remote mounts 1/16/4 verified. https://www.kaggle.com/code/krishnaanchal/casmi26-m76-shadow-discovery-cpu
+- M76_BASE_PINS_PASS secs=7.09 K0_SHA256=PASS FIORA=PASS ICEBERG=PASS GLACIER=PASS
+- M76_PIN_CHECK_PASS bundle_sha256=12/12
+- M76_SHADOW_DISCOVERY_PASS|dir_symlinks=0|rglob_rdkit_found=True|bundle=12/12|synthetic_override=PASS
+- Discovery gates are verified. The diagnostic used a synthetic sample CSV override. No real 250-query mask audit or live two-branch worker handoff yet; full CPU preflight and GPU Quick Save remain gated. P1/P2/Analog v6 untouched, zero GPU runs.
+
+### EXEC 78D
+- ACCOUNT_LOCK_PASS user=krishnaanchal. Real CPU preflight v1 passed checkpoint/bundle pins with 1/16/4 remote mounts. It failed projecting test schema because train lacks spectrum_id. Generated deterministic unique spectrum IDs using the mounted Arrow dtype and relaunched CPU v2, again verifying 1/16/4 mounts.
+- Built full M76 draft with the frozen-source hash checked before redirect, nested worker redirects, the isolated two-branch replay and live regime validation before the scorecard. Local compile passed for 30 upstream code cells and seven arm entrypoints. Panel eligibility uses pool formula evidence for selection, with final live eligibility checked on the K0 result. No GPU runs or Quick Save. https://www.kaggle.com/code/krishnaanchal/casmi26-m76-backtest-cpu-preflight
+- CPU v2 still RUNNING at the last CLI/MCP checks, 24.4 min after mount verification. No v2 output log or zero-overlap receipt available. Full GPU draft stays local; no Quick Save, GPU execution or edits to P1/P2/Analog v6.
+
+### EXEC 79
+- ACCOUNT_LOCK_PASS user=krishnaanchal. CPU preflight v2 ERROR with a 1200 s guard timeout and a partial train.part. No completed mask or handoff audit.
+- CPU v3 launched offline; 1/16/4 remote mounts verified. Formula screening is enabled when all 750 structures are resolved, with heavy-composition screening retaining protonation variants for full canonicalization. The full GPU draft was synchronized locally and remains gated on the CPU receipts.
+- M76 CPU v3 timed out after only 706/750 formula references resolved and it reverted to a full scan. CPU v4 applies the pinned raw-to-canonical crosswalk and fails early on incomplete reference coverage. Remote 1/16/4 mounts verified. Last observed RUNNING. Further checks await user completion notice. GPU Quick Save remains gated; zero GPU jobs launched.
+
+### EXEC 79B
+- ACCOUNT_LOCK_PASS user=krishnaanchal. P1 v1 reported 0.490, RETIRED_POSTMORTEM. H1N1 hardwires .50/.50 per-channel z scores, 4x M1 unlocked and 5x locked. P1 also removes the mixed-polarity exclusion and can reorder a FIORA-adjusted tail. Hidden causal attribution and unlocked counts unavailable. Visible smoke: 23 groups, 11 paired and changed, zero Rank-1 changes.
+- Analog 15f CPU retries permanently retired. Fork 3 replay demoted as a sole promotion gate. P2 remains held.
+- M76 v4 RUNNING at the requested check with 1/16/4 verified remote mounts, no final log. Local GPU draft calibration now requires S2 < N1 and P1 < K0 <= M1 and retains Recall25 and Cond_MRR25. No GPU Quick Save or execution.
+
+### EXEC 80
+- ACCOUNT_LOCK_PASS user=krishnaanchal. M76 CPU v4 ERROR after the 1200 s mask guard interrupted canonicalization in ExtLib. All 750 reference keys resolved, train.parquet was written, and model pins passed. ExtLib/VT masks and the handoff receipt were absent. Remote mounts previously verified 1/16/4.
+- Exact gl_fuse.rerank_multi implementation absent from the local cache. Call site passes reciprocal rank and [0.5,0.5]; internal normalization, ties and missing-score policy unverified. P1 uses within-formula population z scores.
+- M76 GPU v1 HELD because CPU v4 failed required receipts. Zero GPU launches, pushes or competition submissions.
+- EXEC 81: CPU v5 pushed offline with 1/16/4 remote mounts verified. Formula screening and cached unique-SMILES classification enabled. GPU draft synchronized locally; launch requires CPU receipts and zero competing GPU runs.
+
+### EXEC 81 result
+M76_BASE_PINS_PASS secs=11.47 K0_SHA256=PASS FIORA=PASS ICEBERG=PASS GLACIER=PASS
+M76_PIN_CHECK_PASS bundle_sha256=12/12
+M76_MASK_TIMING|train_s=259.05|extlib_s=151.71|vtpid_s=6.72|extlib_unique=150265|extlib_formula_matched=3869|total_s=432.01
+M76_MASK_AUDIT|train_overlap=0|extlib_overlap=0|vtpid_overlap=0|regimeA_present=60/60|panel_rows=60/130/60
+M76_HANDOFF_CHECK_PASS|shadow_root=/kaggle/working/m76_input|dir_symlinks=0|rglob_rdkit_found=True|masked_overrides_verified=True|unredirected_input_refs=0|frozen_cells=59|arms=7/7|secs=547.03
+- CPU v5 COMPLETE, 1/16/4 remote mounts. Masking 432.01 s exceeded 180 s target. Audit uses exact-formula screening, so its zero counts do not independently cover cross-formula InChIKey14 aliases.
+- Exp355 rerank_multi uses within-group z(prior) + .5 z(ICE) + .5 z(GL), missing contribution zero, stable ties on 1e-9 grid when two channels contribute. P1 uses raw reciprocal rank as prior.
+- M76 GPU v1 QUEUED, private/offline NvidiaTeslaT4, remote 1/16/4 mounts verified. https://www.kaggle.com/code/krishnaanchal/casmi26-m76-live-k0-backtest
+
+### EXEC 81B
+- ACCOUNT_LOCK_PASS user=krishnaanchal. M76 v1 RUNNING about 129 min after remote mount verification. Bounded CLI live log snapshot still ended at Datasets, priors and wheels. Exact active frozen cell and completion ETA unavailable.
+- Separate 12-molecule micro-probe v1 accepted QUEUED, offline T4 x2, all 1/16/4 mounts verified. Unbuffered inner/outer tracing and 1500 s watchdog enabled. https://www.kaggle.com/code/krishnaanchal/casmi26-m76-micro-probe-gpu
+- CONTINUE_M76 pending probe evidence. No cancellation, modification of v1, or competition submission.
+- EXEC 81B harvest: micro-probe platform COMPLETE via watchdog exit at 1500 s. Frozen Cell 32 (Engine 2) finished in 1024.5 s on 12 molecules; Cell 34 (PubChem) started at 1484.2 s before watchdog. No pre-VT/VT pass. Full M76 still RUNNING at single check; recommend CANCEL_M76_NOW for runtime budget, exact live cell unverified. No cancellation executed.
+- EXEC 81C: ACCOUNT_LOCK_PASS user=krishnaanchal. M76 GPU v1 CANCEL_REQUESTED at the single CLI check, so the stopped-state launch gate remains closed. V2 panel and replay upgrades pending. Zero GPU launches or submissions.
+
+### EXEC 81C continuation
+- ACCOUNT_LOCK_PASS user=krishnaanchal. CLI verified M76 v1 CANCEL_ACKNOWLEDGED.
+- Staged and syntax-checked local 400-molecule panel selection, 10-adduct filtering, empirical multiplicity selection, and z-prior replay helpers. GPU v2 notebook wiring and runtime validation remain pending. No GPU launch or submission.
+- EXEC 81D: verified prior M76 CANCEL_ACKNOWLEDGED and no active recent owned jobs. Logical M76 v2 uploaded as Kaggle version 4, offline T4 x2, remote 1/16/4 mounts retained. Frozen hash, Python 3 and outer/embedded syntax verified locally. Realized panel counts, batch attribution, runtime and calibration await logs. https://www.kaggle.com/code/krishnaanchal/casmi26-m76-live-k0-backtest
+- M76 v2 source verification: all three pulled full-backtest code cells match local v2. The screenshot was the separate 1500 s micro-probe. Saved identical full v2 source under private casmi26-m76-test-matched-400-v2 v1 without execution, verified source and 1/16/4 mounts. https://www.kaggle.com/code/krishnaanchal/casmi26-m76-test-matched-400-v2
+
+- 2026-12-05 | M76 400-molecule test-matched GPU copy (casmi26-m76-test-matched-400-v2) | ERROR at 13858.0 s in pipeline_cell_48:11, Engine 2 did not cover all active molecules. Panel built (400 molecules, 1108 spectra) and merge produced 400 rows, but the run aborted before VT branch replay and emitted no M76_BT or calibration verdict. Original live-k0-backtest slug returned CANCEL_ACKNOWLEDGED.
+
+### EXEC 82 — M76 v2 Engine 2 coverage autopsy
+
+M76_PANEL_SPEC|mols=400|A=80|B=220|C_pos=42|C_neg=58|spectra=1108|median=3|min=1|max=8|timstof_pct=14.62
+M76_MASK_AUDIT|train_overlap=0|extlib_overlap=0|vtpid_overlap=0|regimeA_present=80/80|panel_rows=80/220/100
+engine lists 396 2836s
+engine lists 396 2842s
+M76_STAGE|cell=26|end=504.1s|dt=16.1s
+M76_STAGE|cell=32|end=3346.3s|dt=2842.1s
+M76_STAGE|cell=34|end=6877.9s|dt=3531.6s
+M76_STAGE|cell=36|end=6977.1s|dt=99.2s
+M76_STAGE|cell=37|end=6999.7s|dt=22.6s
+M76_STAGE|cell=39|end=9186.7s|dt=2187.1s
+M76_STAGE|cell=41|end=13368.2s|dt=4181.4s
+M76_STAGE|cell=45|end=13858.0s|dt=489.8s
+
+Cell 48:10–11 compares all stringified test molecule IDs to Engine 2 keys. Cell 32 exported 396/400. Its runner skips records absent from the blended scores. The scorer omits empty candidate arrays, caused by no finite neutral mass or an empty pool at both ±10 and ±30 ppm around median neutral mass. All 10 panel adducts are mapped, including negative mode. The four IDs and per-query mass diagnostics were absent from the log. The empty mass-window explanation assumes finite precursor-derived masses.
+Proposed M76-only fix: log the uncovered IDs, retain the existing merged ranking as fallback via ENG.get, keep the final validity checks, and report per-arm coverage. Preserve the pinned payload. Using 928 s fixed and scaling the remainder with molecule count gives ~1h36m / ~2h30m / ~3h51m to cell 48 for 150/250/400; downstream replay is unmeasured.
+
+```text
+M76_STAGE|cell=48|start=13858.0s
+Traceback (most recent call last):
+  File "/kaggle/working/p2s_code/runner.py", line 17, in <module>
+    exec(compile(''.join(c['source']),f'pipeline_cell_{i}','exec'),scope)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pipeline_cell_48", line 11, in <module>
+AssertionError: Engine 2 did not cover all active molecules
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [3]":
+---------------------------------------------------------------------------
+```
+
+
+### EXEC 83 — M76 150-molecule replay
+- Staged m76_live_k0_150_v3 with 30/80/40 panel (C 20 positive/20 negative), pinned blob intact, AST pass, and 1/16/4 local mounts. Cells 48 and 50 relax optional Engine 2/PubChem coverage and log missing coverage. Cell 50 exports and counts missing Engine 2 keys safely. Strict output validity checks remain.
+- Assertion inventory (zero-based cells): 48:6,7,11,18,20,48,57,58,71,72,74; 49:49–51; 50:16,18–20,22–24,26–27,35–38,40; 52:137–138,143–145,147,157,161,164,166,172; 53:30–31,34; 54:25–27,30,33–39,70,95. Hard Engine 2 lookups at 50:27,44,59 addressed in the replay wrapper. Cells 55–58 have no matching assertions. The frozen notebook has 59 cells, indexed 0–58.
+- GPU launch HELD. Kaggle returned HTTP 429 during the active-job inventory, so zero account-wide active jobs was not verified. No pushes or competition submissions.
+- Sub L3 v1 casmi26-sub-l3-0512-scorerv3-fioraneg: CLI COMPLETE and submission.csv present. Tracker hold remains for +7.66 s over timer. This variant includes negative FIORA, so it is not a K0-plus-Scorer-only test.
+
+- EXEC 83B | M76 150-molecule v3, Kaggle version 1: https://www.kaggle.com/code/krishnaanchal/casmi26-m76-live-k0-150-v3 | QUEUED | CLI pull verified identical 1/16/4 mounts, T4 x2, Internet OFF. Prior M76 statuses CANCEL_ACKNOWLEDGED and ERROR, no HTTP 429. No competition submission.
+M76 150 v3 Kaggle Version 1 failed at 490.9 s in patch_payloads: Cell 48/50 helper rewrites changed decoded source strings to lists; redirect_text calls str.replace. Panel 30/80/20/20 and mask 0/0/0 passed. Local sourcefix draft retains strings and passes actual embedded redirection and compile across all frozen code cells. No retry launched.
+- M76 150-molecule source fix pushed as Kaggle Version 3, QUEUED. Remote code cells match the staged source and 1/16/4 mounts verified. T4 x2. https://www.kaggle.com/code/krishnaanchal/casmi26-m76-live-k0-150-v3
+
+### EXEC 84B — M76 replay autopsy and local hardening
+M76_PANEL_SPEC|mols=150|A=30|B=80|C_pos=20|C_neg=20|spectra=419|median=3|min=1|max=8|timstof_pct=13.84
+M76_MASK_AUDIT|train_overlap=0|extlib_overlap=0|vtpid_overlap=0|regimeA_present=30/30|panel_rows=30/80/40
+M76_ENG2_MISSING|count=1|ids=['m76_118']
+M76_STAGE|cell=K0 upstream cell 14|end=7726.9s|dt=7266.4s
+M76_BATCH_RULE_AUDIT|found=unverified|rows_changed=NA
+M76_STAGE|cell=K0 replay cell 0|end=10406.5s|dt=1104.1s
+M76_STAGE|cell=K2 replay cell 0|end=11532.5s|dt=1126.0s
+- Diagnostics are from the corrected Kaggle Version 3, failed after 11546.8 s at M1 replay cell 0, undefined _vt_rerun. No scorecard emitted. Log also reported 34 realized panel-regime mismatches. CLI recovered bootstrap.log.
+- Local draft compiled. It supplies _vt_rerun, checks the early cache, exports direct similarity before replay and isolates the primary post-VT arms. Full six-molecule synthetic execution and nested worker audit remain unverified. No GPU retry or submission.
+
+### EXEC 84C — 2026-12-07
+- Sub L3 v1 0.511 (user-reported), −0.002 vs Sub K2 v3 0.513. SimNP scorer swaps retired at 0-for-3 (L1 0.510, L2 0.511, L3 0.511).
+- M76 local draft compiled with unchanged K0 pin, live similarity buckets, partial scorecard support, isolated derived computations, and early checkpoint. Six-query derived ranking fixture passed. Full synthetic replay and dynamic nested-worker execution were not verified. GPU launch held.
+- EXEC 84D | M76_STATIC_AST_PASS|ast_undef=0|nested_workers_checked=10. Notebook compile and K0 pin passed. Pre-replay cache check, derived exception boundaries and guarded scorecard present. Targeted CLI status ERROR. Push held because Kaggle already accepted Version 3 on this slug and the request authorized Version 2 only.
+- EXEC 84E | M76 hardened 150-molecule replay pushed as Kaggle Version 4 | RUNNING | remote mounts verified 1/16/4 | T4 x2, Internet OFF | https://www.kaggle.com/code/krishnaanchal/casmi26-m76-live-k0-150-v3
+- M76 Kaggle Version 4 harvest: pre-replay cache checkpoint passed. K0/K2/M1/N1/S2/P1/P2_a050 replay cells finished. The 18,000 s watchdog stopped P2_a100 replay cell 1 during Morgan feature tautomer canonicalization, before M76_BT and calibration output. Notebook export ended at 18,020.9 s. No retry launched.
+
+### EXEC 85 — Dec 7
+- M76 Version 4 output inventory confirms the seven completed rankings (K0/K2/M1/N1/S2/P1/P2_a050), ground truth, projected test, direct similarity, both checkpoint states and P2 captures. No P2_a100 scorecard recovered. CPU-only Version 1 launched at https://www.kaggle.com/code/krishnaanchal/casmi26-m76-v4-cpu-scorecard.
+- Public metadata/source pulled into public_audit_dec07: banany338's V66AG explanation and rank-1-lock explanation, and kozykappa's 0.527 N12. All three attach the same listed 23 datasets and v80 notebook. External physics mounts and Saner plus embedded analog_ranker3.txt require provenance review; no clean rebase. The clean-room candidates are rank-1-locked same-formula reranking and an 8-versus-12 analogue retrieval ablation on an independent holdout. Reject public-LB-derived STRAT thresholds and unverified checkpoints as deployment evidence.
+- EXEC 85 CPU scorecard COMPLETE; M76_CALIBRATION_PASS on ordering criterion. K0 0.668902, K2 0.668809, M1 0.679392, N1 0.639244, S2 0.524963, P1 0.645877, P2_a050 0.645044, zprior positive 0.675591, zprior dual 0.679566. All Recall25 0.866667. Both zprior CIs vs K0 cross zero. Residual skipped for 99 order mismatches. Full log and source audit saved under public_audit_dec07.
+- EXEC 86 | CPU-only M76 ablation v2 pushed; mounts verified. Saved v4: positive/dual z-prior live_ge80 MRR 0.436596/0.451845 vs K0 0.403569, live_lt80 0.771635/0.771081 vs 0.775531. Top-1 flips 0/1. All eight flagged datasets were API-readable and public-list verified. Seven are new to K2; Saner is inherited. Visibility does not verify weight training provenance. Mount comparison in public_audit_dec07/exec86_visibility.txt.
+- EXEC 86 result | CPU v2 completed all 13 arms. Keep M1 as leading unchanged live candidate (0.679392, CI vs K0 +0.000237 to +0.022489). Best new arm damp12 0.679299, CI vs M1 -0.008472 to +0.009414. Positive/dual KEEP1 and strong gate lost to K0. Regime B carried four/seven live_lt80 damages in positive/dual v4 z-prior. Full ablation and visibility receipts saved; zero GPU runs or submissions.
+
+### EXEC 87 — Q1 provenance and runtime
+- All seven dataset file listings and cached official metadata inspected. jnliang v7-crossphys, v7-xinst, v9-fwdfrag, v10-fwdfrag and v11-isomercross declare CC0-1.0 with blank descriptions. Listed kits/configs/weights do not establish a training corpus, NIST exclusion or input lineage. UNVERIFIED.
+- ahmedberatozer ICEBERG 2.1 declares MassSpecGym msg_all (stripped gen.pt/inten.pt). GLACIER declares MassSpecGym (stripped glacier.pt). Package metadata license other; both list MIT code and a separate notice. Maintainer confirms upstream MassSpecGym checkpoints do not use NIST-trained models and have no separately specified weight license (https://github.com/coleygroup/ms-pred/issues/47). Host allows permissively released MassSpecGym weights (https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742991). Exact mirror weight/license binding unverified; use independently approved pins only.
+- analog_ranker3.txt embedded SHA256 83ee5eab12497add3d8c1e31761c5a2c5d704729331f32d5f171bcaf6ce87ee0, 19-feature LambdaRank, comment claims held-out library molecules. Live library is competition train.parquet; no fit script/corpus manifest for the checkpoint. Drop analog producer and its dependent VT replay, or independently refit a grouped-OOF 15-feature model on competition-only training, excluding held-out identities and validating N8 vs N12. Do not reuse the 19-feature model thresholds blindly.
+- M76 A selected 30 non-holdout keys, not live >=0.80 evidence; B selected withheld isomer proxy. 34 realized regime mismatches. Shared generated query IDs and exact scorecard membership check found no indexing evidence, and A degeneracy was not established. Compare live similarity strata and same-formula candidate counts before attributing a cause.
+- Q1 blueprint: K2 anchor with pinned negative-only FIORA; isolate KEEP1 using approved ICE/GL inputs in CV; stock KEEP1 ablation lost and does not earn deployment. Six-channel weights conditional on independent provenance and paired CV. N12 and VT agreement conditional on clean grouped refit and gate. Exclude STRAT, 132-row tuning and unverified checkpoints/V23. No audited full runtime or VRAM receipt; M1 smoke reference 2344.39 s, public analogue cap 2700 s and stop-start at 7.25h; hidden 9h fit unverified. Zero pushes, GPU jobs or submissions.
+- EXEC 89 | Five jnliang CC0 bundles HOLD for Slot 2. V11 kit cites competition train.parquet; V7 XInst cites training-ID negatives and synthetic enveda-180, neither binds an exact corpus to weights. No NIST mentions in inspected text. M1 v4g physics package runner/path substitution available with pins and compatibility setup. 15-feature grouped OOF refit and runtime arithmetic in public_audit_dec07/EXEC89.md. Hidden 9-hour runtime and T4 peak VRAM unverified. EXEC 89 read-only.
+- EXEC 88 | CPU-only Internet-OFF DNL replay pushed. Kaggle derived the actual slug casmi26-m76-dnl-cpu-backtest from the notebook title. Verified RDKit wheel and M76 cache mounts. No GPU or duplicate push.
+- EXEC 88 recovery | First CPU run failed before scoring on missing canonicalizer. Corrected canonical definition, removed unused formula helper reference, verified no unresolved globals, and pushed exact requested casmi26-m76-v4-deepmind-dnl-cpu Version 1, CPU/offline only.
+- EXEC 88 COMPLETE | DROP for Q1. DNL 73/150, Cleav 141/150, discriminative 52/135, shared CPU feature cost 76.465 ms/query. Best M1+DNL 0.679577 vs M1 0.679392, paired CI [0,+0.000556], one query rank 18 to 12 and zero damages. Cleav and combo were flat/slightly worse. Veto M1 0.673170. Full verbatim M76_DNL table in public_audit_dec07/m76_dnl_cpu_scorecard.log. No GPU jobs or submissions.
+
+### EXEC 90 — Sub Q1
+- CPU preflight Version 1 https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q1-cpu-preflight. Verified 1/21/2 mounts. SUBQ1_PREFLIGHT_PASS|bundles=5|checkpoints=7|ICEBERG=PASS|GLACIER=PASS|FIORA=PASS|secs=10.10
+- Q1 GPU smoke Version 1 https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q1-0513-6scorer-fioraneg | QUEUED | 1/21/2 remote mounts, T4 x2, Internet OFF. M76 targeted gate COMPLETE.
+- K2 frozen payload unchanged (2a0cb5f6...). Published H1N1 proxy and six-scorer KEEP1 with positive spectra only; negative-only K2 rows preserved by the Q1 overlay. V11 .60 validation/.40 final. Approved v4g physics runners only; Saner runtime replaced with pinned self-owned FIORA runtime, no added LOTUS formula overlay, external mirrors, analog ranker, or STRAT. Local compile and H1N1 selftest passed. GPU telemetry and output awaiting smoke. No submission.
+- EXEC 91 | CPU-only M76 2026 lab Version 1 launched at https://www.kaggle.com/code/krishnaanchal/casmi26-m76-v4-2026-breakthroughs-cpu. Remote offline CPU metadata, M76 cache and RDKit wheel verified. GEMS uses bounded exact bond-unit switches; missed oracle uses truth formula only to assess reach, deployment uses incoming rank-1 formula. No GPU run or competition submission.
+- Q1 v1 GPU smoke ERROR before six-scorer inference: reset_peak_memory_stats(device) raised Invalid device argument. Removed allocator resets and guarded allocator read locally, retaining nvidia-smi sampling. Compile and original K0 SHA passed. No retry launched.
+- Q1 telemetry fix pushed as Kaggle Version 6, QUEUED, T4 x2 and Internet OFF. Verified remote 1/21/2 mounts via CLI. https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q1-0513-6scorer-fioraneg
+
+### Dec 7 — Q1 and EXEC 91 completed
+- Q1 Kaggle v6 COMPLETE, 2499.33 s to fusion receipt (2521.57 s notebook log). 400 valid ordered rows. All six channels covered 11 positive rows, 11 changed, zero rank-1 flips, zero negative-only changes and zero fusion errors. Peak sampled per-device memory 8119 MiB. Smoke passed. Hidden runtime and leaderboard gain unverified. No submission.
+- EXEC 91 CPU lab COMPLETE, 7965.30 s in cell (8026.11 s notebook log). GEMS DROP: 0/20 oracle recoveries, 0 in top 10; tail5/tail10 recall .853333/.846667 and MRR .678824/.678454 vs M1 .866667/.679392. Congener DROP: 555 edges, all real arms below M1, best .679318 with paired CI [-.000556,+.000333]. Medoid DROP: best .679656, CI [-.000438,+.001244]. SpecQual weighted UNAVAILABLE, raw captures aggregate per molecule/candidate without spectrum IDs. Uniform cached replay .676418 and live_lt80 delta -.004169. No promotion into Q1/Q2. Full lines in public_audit_dec07/m76_2026_lab.log. Timing counters are cumulative and include evaluation overhead.
+
+### EXEC 92 — additive SimNP replay and Analog N12 refit
+- Q1 targeted status COMPLETE. Cached SimNP v3 post-VT replay launched CPU/offline at https://www.kaggle.com/code/krishnaanchal/casmi26-m76-v3-postvt-cpu. Remote RDKit wheel and M76 cache mounts verified.
+- Analog N12 clean refit Version 1 RUNNING at https://www.kaggle.com/code/krishnaanchal/casmi26-analog-n12-clean-refit. Remote mounts 1 competition/1 dataset/1 notebook, T4 x2, Internet OFF. Uses deterministic one-fifth donor subset of the verified zero-overlap competition train cache, canonical grouped folds, 0.05 Da mass bins, SciPy sparse fragment/loss retrieval plus exact modified-cosine shortlist. First 20 queries gate extraction; cap 45 min, abort projected >2h, hard notebook guard 2.5h. Throughput and refit results pending. No competition submissions.
+- EXEC 92 CPU replay Version 2 pushed with cached canonicalization after Version 1 repeated it across arms. CPU/offline mounts verified again. Awaiting user completion update; no promotion verdict until scores are harvested.
+- EXEC 92 CPU v2 COMPLETE | DROP additive post-VT SimNP v3. M1 .679392, best neg_all w=.40 .680914, delta +.001522, CI [-.000230,+.003628], C_neg .788095 vs .789637, live_lt80 delta -.000015. Best all_lt80 w=.15 .680066, CI [-.000253,+.001825], identical KEEP1. Recall .866667 across arms, all confidence intervals include zero. Verbatim metrics in public_audit_dec07/m76_v3_postvt_cpu.log.
+- EXEC 92B | Local Analog N12 notebook compile/undefined-name PASS. Added OOF fixed threshold grid, masked M76 N8/N12 paired comparison, frozen-M1 agreement proxy with rank 1 locked, guarded ranks 21-25 insertion and matched-mass blind. Report all panel misses and leak-free eligible misses separately. Q1 COMPLETE, existing Analog N12 Version 1 RUNNING on sole targeted check. No duplicate GPU push; staged changes are local.
+- EXEC 94 | Analog N12 V1 CANCEL_ACKNOWLEDGED after user-reported 65 min without index marker. Code audit found serial cached unique-SMILES RDKit in scan, rowwise peak processing and no index progress; exact stall unverified. CPU V2 RUNNING at https://www.kaggle.com/code/krishnaanchal/casmi26-analog-n12-clean-refit, offline, verified 1/1/1 remote mounts. Global dedup, multiprocessing, batched top-30 processing, flushed progress and 25-minute index cap. ANALOG_N12_V2_AST_PASS|undefined=0. No GPU or competition submission.
+- EXEC 95 | Analog N12 CPU V2 ERROR. 1500 s index guard fired in PyArrow to_pandas during spectra_top30 at 1,081,344/2,467,293 rows. Notebook log ended at 1605.96 s. ANALOG_INDEX / ANALOG_PROBE / OOF / exports unavailable. Sub Q2 HOLD. Stopped under ERROR branch before the submissions lookup. No push, GPU launch, or submission.
+- EXEC 96 | Latest submissions: 59491128/59489946/59478275/59478196 PENDING, 59456496 COMPLETE 0.526; blank descriptions leave Q1 unmapped. Analog CPU V3 RUNNING: https://www.kaggle.com/code/krishnaanchal/casmi26-analog-n12-clean-refit. Remote 1/1/1 mounts, GPU=False, Internet=False. Replaced peak pandas materialization with Arrow offsets/values and eligible-row NumPy gather, direct CSR, 20 s heartbeat, unchanged 25 min guard. AST undefined=0; runtime speedup pending. Zero GPU runs/submissions.
+- Analog CPU V3 ERROR | 1500 s index guard at 1,900,544 / 2,467,293 source rows in Arrow spectrum pass. Canonicalization finished at 222.46 s. V3 made progress but still read all peak columns; timeout raised while reading next batch, not a PyArrow conversion exception. Staged CPU-only retry caps the source scan at 786,432 rows in deterministic shuffled row-group order; uses identical slice in both passes and logs/export scope, keeps holdout and hard guard. Static pass. Q2 HOLD, no retry pushed.
+- EXEC 97 | Analog N12 CPU V4 RUNNING https://www.kaggle.com/code/krishnaanchal/casmi26-analog-n12-clean-refit. Remote mounts 1/1/1, GPU=False, Internet=False. Both Arrow passes scan all 2,467,293 masked competition train rows; existing deterministic 20% donor-key selection retained. Index 2700 s, session 12600 s, 20 s heartbeat. Submissions: 59491128 and 59489946 PENDING; 59478275 and 59478196 COMPLETE 0.527; 59456496 COMPLETE 0.526. Q1 mapping unresolved (blank descriptions). No GPU or submission.
+
+### EXEC 98 — full-scan Analog V4 and M76 miss autopsy
+- Analog N12 CPU V4 reused from EXEC 97. Both passes scan all 2,467,293 rows, excluding holdout identities from the donor index and retaining the deterministic 20% donor-key admission. INDEX_CAP=2700 s, SESSION_CAP=12600 s, offline CPU, verified remote 1/1/1 mounts. No duplicate launch.
+- M76 miss autopsy CPU Version 1 pushed at https://www.kaggle.com/code/krishnaanchal/casmi26-m76-v4-miss-autopsy-cpu. Verified remote 0/1/1 mounts (pinned RDKit wheel and M76 frozen cache), GPU=False, TPU=False, Internet=False. No GPU jobs or competition submissions.
+- Live snapshot: 59491128 and 59489946 PENDING; 59478275 and 59478196 COMPLETE 0.527; 59456496 and 59456491 COMPLETE 0.526. All six descriptions blank, so Q1 could not be mapped. Analog N12 V4 live status RUNNING.
+- M76 CPU autopsy COMPLETE. Autopsy body 80.93 s. MISS_SUMMARY|total=20|in_prevt_gt25=0|same_formula_in_top25=11|formula_miss=9|neg_mode=6|sparse_lt5peaks=1|timstof=10. Regime A 11 misses, B 9, C 0. Ten Regime A truths were first in saved pre-VT Engine 2 and absent from K2/M1. The other ten were absent from the inspected Engine 2 / VT / K2 states. Absence from uninspected retrieval channels is unverified. Check pre-VT fusion retention and precursor/adduct consistency before testing more final-list reranking.
+- FIORA unlock DROP for promotion on this cache. All 8 arms repeated M1 MRR25=.679392, C_neg=.789637, live_lt80=.770077, paired 95% CI [0,0], zero rescues/damages/flips. Coverage with at least 2 finite cosine entries was 3 queries at <.80 and 1 at <.70. Low coverage prevents a broader efficacy conclusion. Full rows and log in public_audit_dec07/m76_v4_miss_details.json and m76_v4_miss_autopsy.log. The notebook also reran the inherited SimNP replay before the autopsy.
+
+### EXEC 99 — M76 eviction trace and Analog V4 harvest
+- Ten Regime A timsTOF truths started at Engine 2 rank 1 (direct similarity .998105–1.0) and were absent from K2/M1 top 25. Frozen cell 53 lines 19–26 inserts eligible Engine 2 leaders at rank 2 unless already first, but lines 30–41 can roll back the entire batch. Outer cell 26 lines 477/488 can truncate the tail after external promotion, and outer cell 52 line 134 delegates to VT merge. The available local miss report lacks intermediate truth memberships, overlay receipt, and K0 ranks. First eviction and production-vs-panel classification UNRESOLVED.
+- Other ten misses: 1 Regime A, 9 Regime B, all QTOF-family, nine formula misses. Four measured deviations are gross (absolute ~2,938–246,470 ppm), four others exceed 10 ppm, one is −8.13 ppm, and the sodium row has no modeled residual. These mixed residuals do not demonstrate timsTOF drift, incorrect adduct labels, or PubChem absence.
+- Analog N12 V4 COMPLETE. Zero holdout overlap, index 1815.45 s, 1.544191 queries/s, predicted 43.173 min at 4000 queries. OOF n=97: N8 .047852 vs N12 .052062, paired CI [−.012547,.023625]. Agreement and insertion unchanged at every tested threshold, zero recoveries of nine eligible misses. Q2 HOLD. Artifact SHA256 31b66b24bf0ec8d24579b2c04a76454b087ecce6998493107fd69e3782cf81c2. Log work/exec99-analog.log.
+- Latest submissions: 59491128 and 59489946 PENDING; 59478275 and 59478196 COMPLETE .527. Blank descriptions leave Q1 attribution unresolved. Zero pushes, GPU launches, and submissions.
+
+### EXEC 100 — Analog denominator and M76 recall probe
+- Analog V4 agreement thresholds −1.5/−1.0/−0.5/0.0 all returned MRR25 .763983 vs same-slice M1 .763983 (n=100), paired CI [0,0], zero rescues/damages. Matched blind n=30, both .812560, delta zero. Full-panel M1 .679392 is a different denominator. OOF n=97 measures processed queries including zero-RR empty groups; 4000 planned, but the elapsed 2600 s extraction budget stopped the loop. Export log SHA256 31b66b24bf0ec8d24579b2c04a76454b087ecce6998493107fd69e3782cf81c2.
+- 59491128 and 59489946 remain PENDING, with blank descriptions. CPU-only probe v1 pushed at https://www.kaggle.com/code/krishnaanchal/casmi26-m76-recall-eviction-probe-cpu; verified 0/2/1 mounts, GPU/TPU and Internet OFF.
+- EVICTION_VERDICT=REAL_PRODUCTION_BUG_IN_K0 (production code path, observed on M76; hidden incidence unknown). All ten truths remained first before E180X, fell to ranks 19–25 after its tier-A stable sink (K0 outer cell 39 lines 72–82), and dropped out in VT. Outer cell 52 line 7 uses fill=[3,8] despite kmax=1; vt_core merge lines 308–316 fills then truncates. All three arms chose the same alternate Rank 1 per molecule. No GPU run or submission.
+- QTOF_RECOVERABLE|total=10|in_pool=10|at_35ppm_or_0012Da=8|by_adduct_clean=3|by_isotope_offset=0|truly_absent=0|scope=mounted_main_pool. Recovery means mass-window eligibility, not rank or actual replay. Adduct-clean counts mixed passes at 10 ppm, isotope counts incremental eligibility after widening. Full stage and per-spectrum trace in public_audit_dec07/m76_recall_eviction_probe.log.
+
+### EXEC 101 — K0 mass windows and real preview drift
+- REAL_HIDDEN_TEST_RISK. K0 outer cell 39 lines 15–43 defines E180X Tier A as enveda-180 training identities minus natural keys (pool src>=2 plus NP table ik14/scorer_key). Lines 72–82 sink Tier-A candidates even from rank 1, without direct-library shielding. Outer cell 52 line 7 configures kmax=1 for score insertion and fill=[3,8] for a separate fill followed by a Top-25 cut.
+- Frozen Cell 32 casmi_engine.py lines 357–365 converts each spectrum with pv.neutral_mass, takes median of finite mapped neutral masses, and searches ±10 ppm with ±30 ppm only on empty pool window. Cell 34 pc_runner.py lines 35–44 computes its own median via casmi.chem, then lines 60–64 use 10/30 ppm for main-pool reference; actual PubChem shard probes use ±10 ppm only (CORE PPM and V17 patch windows).
+- 59491128 and 59489946 PENDING; 59478275 and 59478196 COMPLETE .527. Q1 remains unmapped. One CPU-only drift diagnostic pushed, verified 1 competition / 2 dataset mounts, GPU/TPU/Internet disabled. https://www.kaggle.com/code/krishnaanchal/casmi26-mass-drift-prevalence-cpu
+- CPU v1 emitted preview receipts then failed on train.parquet FieldRef.Name(smiles); schema exposes normalized_smiles. Local fix compiles and is staged; one-push limit kept, so NP250 and training instrument metrics remain unmeasured. Preview: 400 timsTOF molecules, 1213 spectra, 345 multi-spectrum, zero >10/20/35 ppm or >0.5 Da spread and zero unmapped in both channels; no QTOF or Orbitrap preview coverage. Sodium 16 molecules, ammonium 3, canonical formate 17. Raw log public_audit_dec07/mass_drift_prevalence_cpu.log.
+
+### EXEC 102 — absolute drift and Analog throughput
+- Corrected offline CPU V2 completed diagnostic in 24.22 s. NP benchmark joined 234/250 identities, 1097 timsTOF spectra, 2 spectra >10 ppm and 1 >20 ppm, zero molecule medians >10/15/20/30 ppm in both channels. Independent timsTOF sample 0/1000 median >10 ppm and 0/6373 spectra >10 ppm. CLOSE_MASS_DRIFT_BRANCH for measured timsTOF cohorts; 16 unmatched NP identities remain unmeasured. Staged V2 sampled only QTOF and timsTOF, so Orbitrap was not measured.
+- QTOF: 80/1000 PubChem-map and 80/999 Engine-2-map molecule medians >10 ppm; 33 had a clean spectrum, 47 reached <=35 ppm. Raw receipts in public_audit_dec07/mass_drift_prevalence_cpu_v2.log.
+- Analog V4 index completed; serial extraction ended after 97 queries under the 2600 s feature budget (last query may overrun), despite the optimistic first-20 probe (1.544 q/s). Candidate generation runs before the 100-identity cap, and N8/N12 repeat structural editing and fragment scoring for real and blind. Per-query logs are absent, so the exact stall and 3000-query throughput are unverified. Proposed bounded 4-worker extraction with strict per-query deadline, logging misses/timeouts and verifying coverage and throughput on a representative timed batch before refitting.
+- Latest: 59491128 and 59489946 PENDING; 59478275 and 59478196 COMPLETE .527. Blank descriptions leave Q1 unmapped. Zero GPU launches or competition submissions.
+
+### EXEC 103 — Analog N12 V5
+- CLOSE_MASS_DRIFT_BRANCH for measured timsTOF: 0/1000 training and 0/234 NP benchmark above 10 ppm median absolute drift. Sixteen NP benchmark identities were unmatched.
+- Analog N12 V4 COMPLETE before CPU-only V5 launch. V5 RUNNING at https://www.kaggle.com/code/krishnaanchal/casmi26-analog-n12-clean-refit with exact remote 1/1/1 mounts and GPU, TPU and internet disabled. ANALOG_N12_V5_AST_PASS|undefined=0|donor_cov=100pct|workers=4|q_timeout_s=2.0.
+- V5 scans the full competition source, retains the richest usable spectrum per canonical identity/adduct, checks holdout exclusion, caps edits before identity canonicalization, reuses edits and fragment evaluations for N8/N12, and counts killable 2.0 s worker timeouts in OOF. 100-query probe sizes up to 3000 within 45 min. Grouped OOF, blind control, M76 agreement/insertion and artifact hashes retained. Actual coverage, throughput, completed query count, live inference parity and CV promotion remain unverified. No GPU or submission.
+
+### EXEC 104 — Analog N12 V5 harvest
+- V5 ERROR before index build. In [1], line 93, the raw competition train mount reported 2,539,608 rows, but V5 retained the 2,467,293-row assertion from the V4 masked input. No index, probe, OOF, M76 metrics, or new checkpoint SHA256. Sub Q2 HOLD. Full traceback in work/exec104-analog-v5.log. Stopped under the ERROR branch before the submissions lookup. No pushes, GPU runs, or submissions.
+
+### EXEC 105 — Analog N12 CPU V6
+- Latest six: 59491128 and 59489946 PENDING; 59478275 and 59478196 COMPLETE .527; 59456496 and 59456491 COMPLETE .526. Blank descriptions leave Q1 unmapped.
+- V5 ERROR at line 93 from a masked-input row-count assertion applied to raw train.parquet. V6 expects 2,539,608 raw rows, logs raw and post-mask eligible counts, and keeps the 750-key holdout overlap guard and all other V5 settings. ANALOG_N12_V6_AST_PASS|undefined=0|expected_raw_rows=2539608.
+- V6 RUNNING after the 20-second check, verified 1/1/1 remote mounts and GPU/TPU/Internet OFF. https://www.kaggle.com/code/krishnaanchal/casmi26-analog-n12-clean-refit. Post-mask runtime receipt pending. No GPU launches or submissions.
+
+### Dec 8 — Analog N12 V6 failure
+- V6 indexed 266,945 donors and 406,981 structure/adduct spectra in 1,926.95 s, with 1,955,054 eligible rows and zero holdout overlap. All 100 probe queries timed out and no features were produced; attempt-based QPS incorrectly admitted full extraction. Final 2,946/3,000 timeouts, zero nonempty, failed at line 486. No checkpoint. Q2 HOLD.
+- Staged V7 locally (AST undefined=0): 15 s killable query deadline, phase-at-timeout counters, separate useful throughput, and stop before full extraction if <20% nonempty or >25% timeouts. Runtime and root slow phase unverified. Log work/analog-v6-error.log. No launch.
+
+### EXEC 107 — public 0.531 swap and CPU Analog V7
+- Latest four COMPLETE: 59491128 .531, 59489946 .516, 59478275 .527, 59478196 .527. Sub Q1 Kaggle V6 .516 per supplied mapping; CLI descriptions blank.
+- sanpier/casmi26-lb-0-531-neural-rank-1-swap cell 41 adds Arm a after STRAT. Same formula, distinct canonical key, ICE and GL both missing, unanimous finite V10/V9/V7 CrossPhys/V11 lead, library_max <.825 in rerun, top 15 lists globally by worst z-margin then weighted margin. Negative is eligible. No attachment changes versus audited .527 six-scorer N12. Inherits analog-ranked lists but swap scorer does not call analog_ranker3; weak-group label is audit only. PUBLIC_LB_OVERFIT_REJECT as shipped (global top-15 cap, public-score selection, inherited unverified assets); unanimous per-query mechanism can be tested offline with verified scores.
+- Analog V6 probe 100/100 timed out at 2 s and zero useful rows. Source already used fork-shared CSR and sliced prospective mass bins; no evidence of matrix IPC or full-matrix cosine. Slow phase unmeasured. V7 exact sorted edit-mass windows before sparse cosine, uncapped 10-query stage calibration, timeout max(8,4×median), 100-query coverage/timeout gate. ANALOG_N12_V7_AST_PASS|undefined=0|fork_shared=True|mass_windowed=True|adaptive_timeout=True.
+- CPU V7 RUNNING after startup check. Remote verified 1/1/1, GPU/TPU and Internet OFF. https://www.kaggle.com/code/krishnaanchal/casmi26-analog-n12-clean-refit
+
+### EXEC 108 — Analog V7 harvest and polarity audit
+- V7 COMPLETE. Index 1935.74 s, 266945 donors / 406981 canonical/adduct rows, zero overlap. Calibration median .770 s, p90 3.900 s, 8 s guard. Probe 3.187282 attempts/s, 1.721133 useful/s, 5 timeouts (2 blind/3 real features), .54 nonempty. OOF 3000 (177 timeouts, 1709 nonempty), N8 .077438 vs N12 .078346, CI [-.001655,.003608], blind delta .077579. Checkpoint SHA256 b47754ccc548d0112f14c19a7099b198151e82df9389103576c804fe520bf287, manifest threshold -.5. M76 agreement -1.5 had one damage, other thresholds unchanged, all blind deltas zero and insertion 0/9. Q2 HOLD. Full receipts work/exec108-analog-v7.log and work/exec108-analog/analog_manifest.json.
+- Public .531 e160 cell 37 nested code feeds all polarities with original adduct IDs to V7 CrossPhys/V9/V10/V11, including [M-H]-/[M+Na]+/[M+NH4]+. Q1 filters positive spectrum rows ahead of all four and protects rank 1; positive Na/NH4 remain eligible. .531 swap eligibility is absence of any ICE/GL score plus post-STRAT same formula, four finite wins, library_max <.825 on rerun and global top-15. Hidden polarity counts and realized margins unavailable. Fixed local margin and live direct <.80 plus entropy/<5-peak ablation feasible in one cached-feature scoring pass, contingent on verified checkpoints and measured runtime. No launch.
+
+### EXEC 109 — bundled M76 ablation staging
+- Analog N12 V7 COMPLETE, Q2 HOLD (M76 calibrated agreement CI [0,0], insertion 0/9). arXiv:2606.19624 retired as evaluation-audit only per instruction. Q1 omitted negative spectra for V7 CrossPhys/V9/V10/V11; Q1 kernel COMPLETE.
+- Staged local per-spectrum ICEBERG/GLACIER and negative FIORA scorer adapters plus batch-independent unanimous replay, peak weighting and paired score emitter. Both v4g adapters and the FIORA-worker patch compile; pure-Python replay fixture passes. Stock v4g ICE/GL workers already use entropy similarity, so exact Q1 replay must retain that native score independently of a cosine comparison.
+- GPU launch HELD. Notebook integration, all-polarity real/blind neural capture, and validated end-to-end cache/arm parity remain pending. No GPU launch or competition submission.
+
+### EXEC 109B — M76 bundled GPU ablation v1
+- Assembled all-polarity and positive-only neural views with original adduct IDs, matched-mass blind controls, native entropy preserved for ICEBERG/GLACIER and FIORA cosine/entropy, spectrum-level physics and sparse replicate weights. Raw Parquet checkpointed incrementally before paired scorecard. Combined arm chooses its swap setting on the same panel and is explicitly exploratory. Q1 arm replays the six-scorer overlay on frozen M1, not the full submission.
+- M76_Q2_ABL_AST_PASS|undefined=0. M76_Q2_ABL_ASSEMBLED_FIXTURE_PASS|scorecard_arms=15|simulated_cache=true. Fixture used mocked scores/storage, no local torch/RDKit. Live model, polarity and cache coverage pending. Neural files hashed for provenance receipts; verified physics pins reused.
+- Q1 COMPLETE on targeted check. Single authorized GPU v1 QUEUED after 15 s. Verified remote 0/8/2, T4 x2, GPU=True, TPU=False, Internet=False. https://www.kaggle.com/code/krishnaanchal/casmi26-m76-q2-clean-ablation-gpu. No submissions.
+- M76 Q2 GPU v1 ERROR in cell In [3], line 13, ModuleNotFoundError: rdkit. Checkpoint preflight passed in 42.90 s, but neural definitions imported RDKit before the subsequent capture cell installed it. No scoring or Parquet export reached. Staged local fix moves pinned offline RDKit install and version check to preflight before the PASS receipt. AST, mocked fixture, and bootstrap order checks passed. No retry launched. Log work/m76-q2-gpu-v1-error.log.
+
+### EXEC 109C — RDKit-first M76 retry
+- M76_Q2_ABL_V2_READY|rdkit_before_imports=True|early_parquet=True|ast_undef=0. Pinned offline RDKit setup and version check precede scorer imports; v4g/FIORA preflight and incremental raw score export precede the scorecard.
+- Pre-push target ERROR; four other recent GPU candidates checked inactive. Single push of staged V2 fix received Kaggle Version 3. Remote 0/8/2 exact mounts verified, T4 x2, GPU=True and Internet OFF. QUEUED after 20 s; runtime preflight remains pending. https://www.kaggle.com/code/krishnaanchal/casmi26-m76-q2-clean-ablation-gpu. No submissions.
+
+### EXEC 109C harvest — M76 Q2 GPU v3 complete
+- RDKit 2026.03.3 offline bootstrap and checkpoint preflight passed (28.62 s); 150 molecules, 419 spectra, 64 paired blind. All four neural channels report 100% finite coverage (145 positive/85 negative input-group counts, overlapping). Raw cache 65,039 rows downloaded to work/exec109c-q2-out/m76_q2_raw_scores.parquet, SHA256 50cc5569e9b304d4863f1286d424b8c4e0d234bc99967bd95e736392b77fd959. Full log work/exec109c-q2.log.
+- M1 .679392; Q1 overlay .679824; all-polarity KEEP1 .681553 (+.002162, CI [-.000053,.005172]); 4/4 no-ICE/GL swap fired zero at all thresholds. Best all-active tau=.30 .684887 (+.005495, CI [-.006667,.016982], 4 Rank-1 flips). Sparse/FIORA entropy .680498. Exploratory combined .686331 (+.006939, CI [-.005738,.018760], 6 rescues/3 damages, blind delta .058703 on 64 pairs). Q2 HOLD for submission because every uplift CI includes zero and combined threshold was selected on the same panel. No new job.
+
+### EXEC 110 — local Q2 dissection
+- All-polarity KEEP1 .681553, C_neg .794957, live_ge80 .453494, live_lt80 .773203, 3 rescues/2 damages vs M1, blind delta .001411 (64 paired); Q1 replay .679824, C_neg .791720, live_ge80 .453733, live_lt80 .770683, blind delta .001237. Both-physics-absent uses V10/V9/V7 CrossPhys/V11 weights .48/.22/.16/.14 (sum 1).
+- Combined sparse+FIORA arm .680498, −.001055 vs KEEP1, C_neg .797457; drop/quarter-weight variants produced identical logged aggregates. Separate ablations, paired deltas against KEEP1/Q1, C_pos, per-query flips and guard separation unverified. Local captures lack the complete truth/gating replay inputs and mounted gl_fuse implementation; no usable local pandas/Arrow installation found under the active Python.
+- No-ICE/GL swaps had zero net Rank-1 flips vs M1 at every threshold; eligible/unanimous counts were not emitted. All-active tau .30 and combined each had 4 flips; rescues/damages are aggregate RR differences vs M1, not labels for the four flips. Analog V7 has no score quantiles/firing counts in local receipts; score-shift versus no ranking effect unresolved.
+- Q2 HOLD. Clean validation candidate is all-polarity KEEP1 alone, exact existing weights, no swap/sparse weighting/FIORA entropy/Analog. CI includes zero. No Kaggle calls or launches.
+
+### EXEC 111 — cache-only offline CPU dissection
+- Single CPU v1 mounted exactly 0/0/3, GPU/TPU/Internet OFF. Received pooling and Analog receipts in work/exec111-dissect.log. Sparse weighting changed real pooled ICE 406 candidate groups (18 queries), GL 363 (15), FIORA zero. FIORA entropy changed 1456 groups across 66 queries. Exact separated MRR/CIs and four-flip rows unavailable with the three allowed mounts, which lack complete canonical/formula mappings and pinned gl_fuse. No-ICE/GL funnel: four live_lt80 queries, zero unanimous winners even before formula filtering.
+- Analog N12 real 60,177 OOF scores; p50 -3.142672, p90 -.816474, 7041 >= -1.0 and 4500 >= -.5. M76_PREDS_NOT_SAVED. Held score-scale attribution and Q2 promotion. No GPU or submission.
+
+### EXEC 112 — exact replay attempt and Sub Q2 staging
+- CPU dissection v2 pushed with 0/2/2 mounts, CPU/offline. ERROR before parity: wheel glob found the explicit metric mount and a nested duplicate inside v4g. Staged correction resolves only the explicit metric root; no second CPU push in this pass. Parity, separated CIs, and per-flip outcomes unmeasured. Log work/exec112-dissect.log.
+- SUBQ2_STAGE_AST_PASS|undefined=0|k0_sha=PASS|allpol=True|fiora_entropy=True|sparse_wt=False. Local sub_q2_0516_allpol_fioraent fork retains 1/21/2 mounts and byte-identical K0; real all-polarity adduct inputs and 4-way weights .48/.22/.16/.14 with physics absent, negative FIORA entropy, local canonical unanimous switch disabled at tau .30 and live direct shield .80. No GPU push or smoke. Sparse weighting DROP; Analog V7 parked. Q2 promotion remains HOLD pending CPU parity and smoke.
+
+### EXEC 113 — CPU V3 parity and Sub Q2 smoke
+- CPU V3 exact 0/2/2 mounts, offline. PARITY_MAX_DIFF=4.69236078e-07. M1 .679392, Q1 .679824, KEEP1 .681553. FIORA-only .680498, delta vs KEEP1 -.001056 CI [-.007500,.003333], vs Q1 +.000674 CI [-.006346,.006223], C_pos .925000/C_neg .797457/live_lt80 .771724, 4/2 vs Q1, blind .001411. Sparse-only .681887, both .680498.
+- Swap OFF. CPU flip logging shadowed the physics input after the first recorded flip for the .25/.30 arms, so those swap rows and metrics are invalid. Corrected locally; no second CPU launch. Spectral formula unlocked w=.20 independently qualified: .683303, +.002805 vs entropy-only, CI [-.001111,.010000], 2 rescues/1 damage, blind .002741. Formula arms did not enter the faulty flip logger. Full raw receipts work/exec113-dissect.log.
+- SUBQ2_PUSH_AST_PASS|undefined=0|swap=False|tau=0.30|spec_form=True. All-polarity and FIORA entropy ON, sparse OFF, unlocked spectral formula w=.20 ON for smoke. Q2 v1 RUNNING after 20 s, exact remote 1/21/2, T4 x2, Internet OFF. Four recent GPU candidates inactive before push. https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q2-0516-allpol-fioraent. Zero competition submissions.
+- Q3 wiring: public .531 cell 33 lines 88/125/131 loads ranker and writes canonical keyed candidate predictions and direct evidence; cell 35 lines 32–67 replays from original pre-VT snapshot after verifying saved VT merge matches current list. Bias VT s by .5*(1+clip(pred,-3,3)/3) at pred>=-1 and direct<.80, reorder aligned VT arrays and merge; tower bonus disabled. Clean 15-feature b47754cc model cannot consume the original wider feature vector; validate interface and score scale first. No standalone NLC stage found. V7-XInst supplies backbone tokens to CrossPhys in both .531 and Q1, not a separate vote.
+
+### EXEC 114 — CPU V4 cached sprint
+- Q2 v1 RUNNING on sole status check. CPU V4 finished with 0/2/2 mounts, offline, no GPU or submission. Full receipts work/exec114-dissect-resume.log.
+- Formula w=.10/.20 signed blind gate PASS versus M1, but paired real gains were both negative (-.000096/-.002179), so no evidence of gain on the 64 blind-paired queries. Full-panel MRR .681914/.684359, blind gain -.001534/-.004138. Sparse cosine baseline .681887.
+- Fixed swap .25 -> .684109 (CI vs sparse [-.008889,.015556]), .30 -> .685220 ([-.006667,.016667]). .25 flipped 056 damage, 079 rescue, 085 damage, 097 neutral, 116 rescue; .30 excludes 056. All flips were 6/6. HOLD for promotion.
+- E180X pre-VT touched 70, helped 0, harmed 20 (all >=.90 and enveda-180 without confirmed NP status). Shield +.125213 all, +0 on 123 known natural, 20 rescues/0 damages. PANEL_ARTIFACT_DO_NOTHING for deployment from this panel; no post-VT or hidden effect inferred.
+- MS-AGG-lite ten molecule-grouped folds, 91 labeled training groups. Best C=.01 alpha=.75 MRR .685359, delta .003472, CI [-.000726,.009445], 5 rescues/1 damage, blind gain -.007356, paired real gain -.001302, ratio not meaningful. Mean weights .327139,.600390,.589755,.180002,.160483,.243279,.091920 (V10,V9,V7CP,V11,ICE,GL,FIORA). C=.01 alpha=.50 MRR .683693 CI [.000028,.004266] with zero paired real gain; tuned on the same panel. HOLD.
+
+### EXEC 115 — CPU V5 grouped MS-AGG and local Q3
+- Q2 v1 COMPLETE: 2284.798 s to receipt, 400 rows/order pass, 8119 MiB peak, zero errors or fusion/formula changes. All 12 scored preview rows protected, so no live formula change exercised. Log work/exec115-q2.log.
+- CPU V5 COMPLETE, exact 0/2/2 offline, 91 labeled groups, 10 held-out molecule folds, ALL150/NP123. Sparse + cosine baseline .681887/.753240. Best basic residual C=.01 alpha=1, .80 and .70 tied .685915/.758153, selected .80 per receipt. Sparse deltas +.004028/+ .004912; CIs [-.000969,.010375]/[-.000915,.013415], 6 rescues/2 damages. Formula w=.20 passes stacking rule: .688442/.761235, +.002528/+ .003082 vs MS-AGG, 2/1, blind incremental -.005144. Formula .10/.15 fail. Swap overlay .692581/.766283 but blind vs sparse -.080360/-.114290; left out. Full scorecard/weights/changed molecules work/exec115-dissect.log.
+- E180X closed PANEL_ARTIFACT_DO_NOTHING. Q3 staged locally only, MS-AGG full-panel refit vector, allpol, native FIORA cosine, quarter-weight sparse ICE/GL, shield .80, alpha=1, formula .20, swap OFF. SUBQ3_STAGE_AST_PASS|undefined=0|k0_sha=PASS|sparse=True|fiora_cos=True|msagg=True|shield=0.80|alpha=1.00|spec_form=0.2. Verified exact 1/21/2 local mount parity; both sparse runner patches compile against audited sources. Runtime parity remains unverified. No GPU launch or submission.
+
+### EXEC 116 — Q3 swap smoke and Safe staging
+- Q2 v1 COMPLETE; held. Arm E .692581/.766283 is MS-AGG + swap <.70, without formula. Joint formula+swap arm, formula changed-row IDs and per-row Rank 1 flips, and formula shield .70 versus .80 parity were not logged. Formula w=.20 alone added 2 rescues/1 damage versus MS-AGG. Bare MS-AGG shield arms tied only on logged aggregates.
+- Formula held off for this smoke under the conditional stacking criterion. Q3 allpol/sparse/native cosine/refit MS-AGG alpha=1 shield=.80, swap threshold .30 shield=.70. Production fixture exercised formula separately as well as six-way, negative five-way NaN handling, and .85 shield before scoring. SUBQ3_PUSH_AST_PASS|undefined=0|k0_sha=PASS|msagg=True|sparse=True|fiora_cos=True|spec_form=False|swap70=True|selftest=True.
+- Q3 v1 RUNNING after one 20 s check, remote 1/21/2, T4 x2, Internet OFF. https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q3-msagg-sparse-swap70. Q3-Safe locally staged, payload differs only by swap toggle. SUBQ3_SAFE_STAGE_PASS|undefined=0|swap70=False. Safe is not the formula-on CPU arm. No submission.
+
+### EXEC 117 — M76 Q2 CPU dissection V6
+
+- [Kaggle CPU V6](https://www.kaggle.com/code/krishnaanchal/casmi26-m76-q2-cpu-dissect) pushed under the verified account. Remote metadata retained all 0/2/2 mounts with GPU and Internet disabled.
+- Run reached the ICEBERG and GLACIER native-score checks. V5 parity, formula changed rows, joint ablations, and grouped OOF scorecards are pending harvest. Local log is work/exec117-dissect.log.
+
+**V6 harvest (COMPLETE).** V5 parity passed (maximum absolute difference 0.000000455). Formula w=0.20 reordered 48 lists, with 3 RR changes: m76_036 1/23 to 1/21, m76_071 1/4 to 1/8, and m76_112 1/2 to 1 (sole rank-1 flip).
+JOINT_1/2 both 0.695109 / 0.769365 (ALL150 / NP123), paired delta vs Arm E +0.002528 [-0.002445,+0.010055] / +0.003082 [-0.002982,+0.012262]. HOLD formula. JOINT_3 0.691776 / 0.765300, w=0.10 joint 0.692276 / 0.765910.
+DROP MS-AGG-v2a/v2b: small C ties v1, C=0.05 loses, and v2b increases blind MRR. V2b used winsorization without separate polarity scaling. Retain Arm E (0.692581 / 0.766283). Blind subsets 64 / 45. Q3 untouched.
+~~~text
+M117_PARITY|ALL150|Sparse=0.681886803|E=0.692581420|max_diff=0.000000420
+M117_PARITY|NP123|Sparse=0.753240455|E=0.766282671|max_diff=0.000000455
+M117_FORM_ROW|m76_001|NP=True|NEUTRAL|positive|sim=0.010905|rank1_flipped=False|0.000000->0.000000
+M117_FORM_ROW|m76_032|NP=True|NEUTRAL|negative/positive|sim=0.523804|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_034|NP=True|NEUTRAL|negative/positive|sim=0.000000|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_035|NP=True|NEUTRAL|negative/positive|sim=0.462606|rank1_flipped=False|0.000000->0.000000
+M117_FORM_ROW|m76_036|NP=True|RESCUE|positive|sim=0.097939|rank1_flipped=False|0.043478->0.047619
+M117_FORM_ROW|m76_039|NP=True|NEUTRAL|positive|sim=0.255628|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_047|NP=True|NEUTRAL|negative/positive|sim=0.371600|rank1_flipped=False|0.000000->0.000000
+M117_FORM_ROW|m76_053|NP=True|NEUTRAL|positive|sim=0.000000|rank1_flipped=False|0.000000->0.000000
+M117_FORM_ROW|m76_054|NP=True|NEUTRAL|negative/positive|sim=0.000000|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_059|NP=True|NEUTRAL|negative/positive|sim=0.086443|rank1_flipped=False|0.000000->0.000000
+M117_FORM_ROW|m76_060|NP=True|NEUTRAL|negative/positive|sim=0.187703|rank1_flipped=False|0.000000->0.000000
+M117_FORM_ROW|m76_065|NP=True|NEUTRAL|negative/positive|sim=0.114877|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_071|NP=True|DAMAGE|positive|sim=0.004511|rank1_flipped=False|0.250000->0.125000
+M117_FORM_ROW|m76_073|NP=True|NEUTRAL|positive|sim=0.220766|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_074|NP=True|NEUTRAL|negative/positive|sim=0.124739|rank1_flipped=False|0.500000->0.500000
+M117_FORM_ROW|m76_075|NP=True|NEUTRAL|negative/positive|sim=0.623147|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_078|NP=True|NEUTRAL|positive|sim=0.000000|rank1_flipped=False|0.000000->0.000000
+M117_FORM_ROW|m76_080|NP=True|NEUTRAL|negative/positive|sim=0.206125|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_082|NP=True|NEUTRAL|negative/positive|sim=0.000000|rank1_flipped=False|0.500000->0.500000
+M117_FORM_ROW|m76_084|NP=True|NEUTRAL|positive|sim=0.517579|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_089|NP=True|NEUTRAL|positive|sim=0.224625|rank1_flipped=False|0.000000->0.000000
+M117_FORM_ROW|m76_090|NP=True|NEUTRAL|positive|sim=0.466994|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_091|NP=True|NEUTRAL|positive|sim=0.381554|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_094|NP=True|NEUTRAL|positive|sim=0.009475|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_095|NP=True|NEUTRAL|negative/positive|sim=0.648865|rank1_flipped=False|0.500000->0.500000
+M117_FORM_ROW|m76_096|NP=True|NEUTRAL|negative/positive|sim=0.637860|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_102|NP=True|NEUTRAL|positive|sim=0.208631|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_108|NP=True|NEUTRAL|negative/positive|sim=0.000000|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_109|NP=True|NEUTRAL|positive|sim=0.090667|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_110|NP=True|NEUTRAL|negative/positive|sim=0.142568|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_112|NP=True|RESCUE|positive|sim=0.035447|rank1_flipped=True|0.500000->1.000000
+M117_FORM_ROW|m76_113|NP=True|NEUTRAL|negative/positive|sim=0.331517|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_114|NP=True|NEUTRAL|negative/positive|sim=0.036604|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_115|NP=True|NEUTRAL|positive|sim=0.000000|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_116|NP=True|NEUTRAL|negative/positive|sim=0.106132|rank1_flipped=False|0.500000->0.500000
+M117_FORM_ROW|m76_117|NP=True|NEUTRAL|positive|sim=0.086882|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_119|NP=False|NEUTRAL|positive|sim=0.098564|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_120|NP=True|NEUTRAL|positive|sim=0.000000|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_121|NP=True|NEUTRAL|positive|sim=0.000000|rank1_flipped=False|0.500000->0.500000
+M117_FORM_ROW|m76_122|NP=True|NEUTRAL|negative/positive|sim=0.000000|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_123|NP=True|NEUTRAL|negative/positive|sim=0.064542|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_124|NP=True|NEUTRAL|negative/positive|sim=0.248568|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_125|NP=True|NEUTRAL|negative/positive|sim=0.000000|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_126|NP=True|NEUTRAL|positive|sim=0.000000|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_127|NP=True|NEUTRAL|positive|sim=0.000000|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_129|NP=True|NEUTRAL|positive|sim=0.262134|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_135|NP=True|NEUTRAL|negative/positive|sim=0.344966|rank1_flipped=False|1.000000->1.000000
+M117_FORM_ROW|m76_141|NP=True|NEUTRAL|negative/positive|sim=0.710628|rank1_flipped=False|1.000000->1.000000
+M117|JOINT_1|ALL150|MRR=0.695109|blind_n=64|Sparse=+0.013222[+0.002079,+0.027179]/10/2/blind=-0.085503|E=+0.002528[-0.002445,+0.010055]/2/1/blind=-0.005144
+M117|JOINT_1|NP123|MRR=0.769365|blind_n=45|Sparse=+0.016125[+0.003145,+0.033605]/10/2/blind=-0.121605|E=+0.003082[-0.002982,+0.012262]/2/1/blind=-0.007315
+M117|JOINT_2|ALL150|MRR=0.695109|blind_n=64|Sparse=+0.013222[+0.002079,+0.027179]/10/2/blind=-0.085503|E=+0.002528[-0.002445,+0.010055]/2/1/blind=-0.005144
+M117|JOINT_2|NP123|MRR=0.769365|blind_n=45|Sparse=+0.016125[+0.003145,+0.033605]/10/2/blind=-0.121605|E=+0.003082[-0.002982,+0.012262]/2/1/blind=-0.007315
+M117|JOINT_3|ALL150|MRR=0.691776|blind_n=64|Sparse=+0.009889[+0.000126,+0.021558]/9/2/blind=-0.085503|E=-0.000806[-0.002500,+0.000083]/1/1/blind=-0.005144
+M117|JOINT_3|NP123|MRR=0.765300|blind_n=45|Sparse=+0.012060[+0.000831,+0.026980]/9/2/blind=-0.121605|E=-0.000983[-0.003049,+0.000101]/1/1/blind=-0.007315
+M117|JOINT_W10|ALL150|MRR=0.692276|blind_n=64|Sparse=+0.010389[+0.000932,+0.022140]/9/2/blind=-0.080295|E=-0.000306[-0.001000,+0.000083]/1/1/blind=+0.000065
+M117|JOINT_W10|NP123|MRR=0.765910|blind_n=45|Sparse=+0.012669[+0.001655,+0.027138]/9/2/blind=-0.114198|E=-0.000373[-0.001220,+0.000101]/1/1/blind=+0.000092
+M117|v2a_0.005|ALL150|MRR=0.685915|blind_n=64|v1=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.000000
+M117|v2a_0.005|NP123|MRR=0.758153|blind_n=45|v1=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.000000
+M117|v2a_0.005_SWAP|ALL150|MRR=0.692581|blind_n=64|E=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.000000
+M117|v2a_0.005_SWAP|NP123|MRR=0.766283|blind_n=45|E=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.000000
+M117|v2a_0.01|ALL150|MRR=0.685915|blind_n=64|v1=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.000000
+M117|v2a_0.01|NP123|MRR=0.758153|blind_n=45|v1=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.000000
+M117|v2a_0.01_SWAP|ALL150|MRR=0.692581|blind_n=64|E=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.000000
+M117|v2a_0.01_SWAP|NP123|MRR=0.766283|blind_n=45|E=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.000000
+M117|v2a_0.05|ALL150|MRR=0.685899|blind_n=64|v1=-0.000016[-0.000048,+0.000000]/0/1/blind=-0.011719
+M117|v2a_0.05|NP123|MRR=0.758133|blind_n=45|v1=-0.000019[-0.000058,+0.000000]/0/1/blind=-0.016667
+M117|v2a_0.05_SWAP|ALL150|MRR=0.692566|blind_n=64|E=-0.000016[-0.000048,+0.000000]/0/1/blind=-0.011719
+M117|v2a_0.05_SWAP|NP123|MRR=0.766263|blind_n=45|E=-0.000019[-0.000058,+0.000000]/0/1/blind=-0.016667
+M117|v2b_0.005|ALL150|MRR=0.685915|blind_n=64|v1=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.007812
+M117|v2b_0.005|NP123|MRR=0.758153|blind_n=45|v1=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.011111
+M117|v2b_0.005_SWAP|ALL150|MRR=0.692581|blind_n=64|E=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.007812
+M117|v2b_0.005_SWAP|NP123|MRR=0.766283|blind_n=45|E=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.011111
+M117|v2b_0.01|ALL150|MRR=0.685915|blind_n=64|v1=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.007812
+M117|v2b_0.01|NP123|MRR=0.758153|blind_n=45|v1=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.011111
+M117|v2b_0.01_SWAP|ALL150|MRR=0.692581|blind_n=64|E=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.007812
+M117|v2b_0.01_SWAP|NP123|MRR=0.766283|blind_n=45|E=+0.000000[+0.000000,+0.000000]/0/0/blind=+0.011111
+M117|v2b_0.05|ALL150|MRR=0.684248|blind_n=64|v1=-0.001667[-0.004444,+0.000000]/0/2/blind=+0.007812
+M117|v2b_0.05|NP123|MRR=0.756120|blind_n=45|v1=-0.002033[-0.005420,+0.000000]/0/2/blind=+0.011111
+M117|v2b_0.05_SWAP|ALL150|MRR=0.690915|blind_n=64|E=-0.001667[-0.004444,+0.000000]/0/2/blind=+0.007812
+M117|v2b_0.05_SWAP|NP123|MRR=0.764250|blind_n=45|E=-0.002033[-0.005420,+0.000000]/0/2/blind=+0.011111
+~~~
+
+### EXEC 118 — Q3 smoke, Q3-Safe launch, Dec 9 leaderboard
+
+- Sub Q3 v1 COMPLETE and SUBQ3_V1_READY_FOR_UI_SUBMIT. Smoke wall 2374.288 s, sampled peak 8119 MiB, unlocked self-test 3/3, K0 frozen SHA verified locally, seven checkpoint pins passed, fusion errors 0. Downloaded final CSV has 400 unique IDs in baseline order and runtime sample-order check passed. The preview yielded no live rank-1 swaps.
+- Sub Q3-Safe v1 RUNNING after 20 s. Remote 1/21/2 mounts verified, NvidiaTeslaT4, Internet OFF. https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q3-safe-noswap
+- Public leaderboard: #1 .578, #10 .558, #25 .546, #50 .541. BAWANDAR #438 at .531. Zero competition submissions.
+
+### EXEC 119 - Q3-Safe and Dec 10 readiness
+
+- Q3-Safe COMPLETE, SUBQ3_SAFE_READY_FOR_UI_SUBMIT, 2565.922 s, 8119 MiB, K0 SHA and 7/7 pins, 0 fusion errors, 400 unique IDs in sample order.
+- 59605282 PENDING, 59560885 COMPLETE .531, 59491128 COMPLETE .531, 59489946 COMPLETE .516. Q3 attribution unverified.
+- FIORA AdamW cosine floor 2e-6 at 20,240. Weights-only restart, 25k-30k projects 4.70-5.64 h. 21 NP_NEG gate; exact count within 234 unverified. Analog 1935.74 s index + ~126 s for 400 at probe throughput; no calibrated score shift, HOLD. Zero pushes/runs/submissions.
+
+### EXEC 120 - Read-only Dec 10 prep
+- 59607885 PENDING (Safe attribution unverified), 59605282 PENDING (Q3 v1 per user), 59560885 COMPLETE .531, 59491128 COMPLETE .531, 59489946 COMPLETE .516.
+- PREVT_SNAPSHOT_AVAILABLE=True. M76 v4 inventory has vt_lists.json and submission_before_vt.csv in both backtest_k0_frozen/k2_live_state and p2_capture. Verify unmodified Cell 35 merge parity before applying clean predictions.
+- NP234: 234 matched identities and 1097 timsTOF spectra. Adduct split, per-identity multiplicity median and exact val_split_v2 overlap are unverified because the log contains aggregates only. NP150 estimate ~3 h 03 min to Cell 48 plus 7-scorer work combined (2.3 h + 45 min); end-to-end remains unmeasured. FIORA-timsTOF v2 retired on ROI. Zero launches, pushes, or submissions.
+
+### EXEC 121 - NP234 and Cell 35 CPU replay
+- CPU v1 RUNNING at 20 s, verified remote offline CPU 1/1/2 mounts. https://www.kaggle.com/code/krishnaanchal/casmi26-prevt-analog-and-np234-cpu
+- PREVT_ANALOG_AST_PASS|undefined=0|explicit_rdkit=True|sha_pin=b47754cc|gate0_before_index=True. Local K2 V4 exact merge with original stratum matches 145/150. Five mismatches: m76_130, m76_131, m76_134, m76_138, m76_149. Archived K2 runs FIORA tail after VT. CPU executes NP234 first, then fails closed before indexing if the strict comparison reproduces the mismatch.
+- Overnight pending carry-forward: 59607885 Q3-Safe v1 and 59605282 Q3 v1, per supplied mapping. No new score check, GPU, or submission.
+
+### EXEC 122 - NP234, three CPU ceilings, K0 parity
+- 59607885 and 59605282 PENDING; 59560885 and 59491128 COMPLETE .531. Zero GPU and zero submissions.
+- V1 NP234: 234/234 holdout overlap; stopped before indexing at 145/150 vs K2. V2 offline CPU with 1/1/2 mounts, RUNNING after 15 s, then stopped at 146/150 vs K0 despite equal MRR. K2 VT arrays and K0 rankings are different branches.
+- CPU V7 completed with 0/2/2 mounts. Keep Arm E; no cross-formula or SimNP8 arm beat it. Blind proxy omits SimNP because blind scores are absent. Ten recoverable misses in pre-VT/VT, zero in NP123.
+
+~~~text
+,{"stream_name":"stdout","time":57.172887555,"data":"NP234_AUDIT|identities=234|spectra=1097|median_spec=4.0|mh_pos=198|m_neg=116|na_pos=57|nh4_pos=34|other_adduct=58|in_val_split_v2=234|outside_val_split_v2=0\n"}
+,{"stream_name":"stdout","time":57.174185196,"data":"NP234_POLARITY|positive_only=96|negative_only=14|mixed=124|other_only=0\n"}
+,{"stream_name":"stdout","time":269.296992453,"data":"CELL35_PARITY|matched_rows=145/150|exact_mrr=0.668901958|saved_mrr=0.668808718|diff=+0.000093240|row_diff=5|ids=['m76_130', 'm76_131', 'm76_134', 'm76_138', 'm76_149']\n"}
+,{"stream_name":"stdout","time":311.050372354,"data":"CELL35_PARITY|matched_rows=146/150|exact_mrr=0.668901958|saved_mrr=0.668901958|diff=+0.000000000|row_diff=4|ids=['m76_130', 'm76_131', 'm76_134', 'm76_149']\n"}
+PRETRUNC_RECALL_AUDIT|final_top25_hits=130|in_prevt_or_vtlists_hits=140|recoverable_misses_total=10|recoverable_misses_np123=0|vt_median_pool_size=50|np123_ids=|all_ids=m76_007,m76_009,m76_010,m76_011,m76_012,m76_014,m76_019,m76_023,m76_024,m76_027
+CROSS_FORM_AUDIT|ALL150|top25_hits=130|rank1_hits=89|rank2_25_same_formula=37|rank2_25_diff_formula=4|lt80_diff_formula=3|parquet_multi_formula_queries=72|scored_candidate_rows=3727
+CROSS_FORM_AUDIT|NP123|top25_hits=113|rank1_hits=82|rank2_25_same_formula=28|rank2_25_diff_formula=3|lt80_diff_formula=3|parquet_multi_formula_queries=56|scored_candidate_rows=3052
+SIMNP8_COVERAGE|n_mols=148|finite_mols=148|n_rows=3700|finite_rows=3700|finite_rate=1.000000000|simnp_matched_mass_blind=unavailable
+OOF_WEIGHTS|model=CROSS|c=0.01|groups=45|mean=0.371299601,0.416679399,0.679665300,-0.102975016,0.034965037,0.244601176,0.135592153|sd=0.056162236,0.035790400,0.066222611,0.080607939,0.054092979,0.048171221,0.036341489
+M117|CROSS_C0.01_SH0.8_A0.5_SWAP0|ALL150|MRR=0.681026|blind_n=64|E=-0.011556[-0.023199,-0.002135]/2/9/blind=+0.078965
+M117|CROSS_C0.01_SH0.8_A0.5_SWAP0|NP123|MRR=0.752190|blind_n=45|E=-0.014093[-0.028491,-0.003266]/2/9/blind=+0.112305
+M117|CROSS_C0.01_SH0.8_A0.5_SWAP1|ALL150|MRR=0.684359|blind_n=64|E=-0.008223[-0.016790,-0.000984]/2/8/blind=+0.055527
+M117|CROSS_C0.01_SH0.8_A0.5_SWAP1|NP123|MRR=0.756255|blind_n=45|E=-0.010028[-0.022961,-0.001389]/2/8/blind=+0.078972
+M117|CROSS_C0.01_SH0.8_A0.75_SWAP0|ALL150|MRR=0.687692|blind_n=64|E=-0.004889[-0.018430,+0.009455]/4/9/blind=+0.078965
+M117|CROSS_C0.01_SH0.8_A0.75_SWAP0|NP123|MRR=0.760320|blind_n=45|E=-0.005962[-0.023068,+0.011388]/4/9/blind=+0.112305
+M117|CROSS_C0.01_SH0.8_A0.75_SWAP1|ALL150|MRR=0.691026|blind_n=64|E=-0.001556[-0.013612,+0.011962]/4/8/blind=+0.055527
+M117|CROSS_C0.01_SH0.8_A0.75_SWAP1|NP123|MRR=0.764385|blind_n=45|E=-0.001897[-0.019000,+0.013422]/4/8/blind=+0.078972
+M117|CROSS_C0.01_SH0.8_A1_SWAP0|ALL150|MRR=0.687192|blind_n=64|E=-0.005389[-0.019181,+0.009450]/4/9/blind=+0.063340
+M117|CROSS_C0.01_SH0.8_A1_SWAP0|NP123|MRR=0.759710|blind_n=45|E=-0.006572[-0.023673,+0.010841]/4/9/blind=+0.090083
+M117|CROSS_C0.01_SH0.8_A1_SWAP1|ALL150|MRR=0.690526|blind_n=64|E=-0.002056[-0.014358,+0.011294]/4/8/blind=+0.039902
+M117|CROSS_C0.01_SH0.8_A1_SWAP1|NP123|MRR=0.763775|blind_n=45|E=-0.002507[-0.019000,+0.012555]/4/8/blind=+0.056750
+M117|CROSS_C0.01_SH0.7_A0.5_SWAP0|ALL150|MRR=0.681026|blind_n=64|E=-0.011556[-0.023199,-0.002135]/2/9/blind=+0.078965
+M117|CROSS_C0.01_SH0.7_A0.5_SWAP0|NP123|MRR=0.752190|blind_n=45|E=-0.014093[-0.028491,-0.003266]/2/9/blind=+0.112305
+M117|CROSS_C0.01_SH0.7_A0.5_SWAP1|ALL150|MRR=0.684359|blind_n=64|E=-0.008223[-0.016790,-0.000984]/2/8/blind=+0.055527
+M117|CROSS_C0.01_SH0.7_A0.5_SWAP1|NP123|MRR=0.756255|blind_n=45|E=-0.010028[-0.022961,-0.001389]/2/8/blind=+0.078972
+M117|CROSS_C0.01_SH0.7_A0.75_SWAP0|ALL150|MRR=0.687692|blind_n=64|E=-0.004889[-0.018430,+0.009455]/4/9/blind=+0.078965
+M117|CROSS_C0.01_SH0.7_A0.75_SWAP0|NP123|MRR=0.760320|blind_n=45|E=-0.005962[-0.023068,+0.011388]/4/9/blind=+0.112305
+M117|CROSS_C0.01_SH0.7_A0.75_SWAP1|ALL150|MRR=0.691026|blind_n=64|E=-0.001556[-0.013612,+0.011962]/4/8/blind=+0.055527
+M117|CROSS_C0.01_SH0.7_A0.75_SWAP1|NP123|MRR=0.764385|blind_n=45|E=-0.001897[-0.019000,+0.013422]/4/8/blind=+0.078972
+M117|CROSS_C0.01_SH0.7_A1_SWAP0|ALL150|MRR=0.687192|blind_n=64|E=-0.005389[-0.019181,+0.009450]/4/9/blind=+0.063340
+M117|CROSS_C0.01_SH0.7_A1_SWAP0|NP123|MRR=0.759710|blind_n=45|E=-0.006572[-0.023673,+0.010841]/4/9/blind=+0.090083
+M117|CROSS_C0.01_SH0.7_A1_SWAP1|ALL150|MRR=0.690526|blind_n=64|E=-0.002056[-0.014358,+0.011294]/4/8/blind=+0.039902
+M117|CROSS_C0.01_SH0.7_A1_SWAP1|NP123|MRR=0.763775|blind_n=45|E=-0.002507[-0.019000,+0.012555]/4/8/blind=+0.056750
+OOF_WEIGHTS|model=SIMNP8|c=0.01|groups=91|mean=0.257943142,0.567427710,0.445995784,0.156543380,0.097727497,0.279961845,0.094999833,0.750120656|sd=0.127182150,0.077533819,0.087278758,0.047619212,0.037825386,0.056038808,0.089382233,0.068333564
+M117|SIMNP8_BLIND7_C0.01_SH0.8_A0.75_SWAP0|ALL150|MRR=0.685141|blind_n=64|E=-0.007441[-0.017889,+0.000298]/3/5/blind=+0.072483
+M117|SIMNP8_BLIND7_C0.01_SH0.8_A0.75_SWAP0|NP123|MRR=0.757208|blind_n=45|E=-0.009074[-0.022089,+0.000426]/3/5/blind=+0.103086
+M117|SIMNP8_BLIND7_C0.01_SH0.8_A0.75_SWAP1|ALL150|MRR=0.691807|blind_n=64|E=-0.000774[-0.003636,+0.001436]/3/3/blind=+0.017423
+M117|SIMNP8_BLIND7_C0.01_SH0.8_A0.75_SWAP1|NP123|MRR=0.765339|blind_n=45|E=-0.000944[-0.004284,+0.001834]/3/3/blind=+0.024780
+M117|SIMNP8_BLIND7_C0.01_SH0.8_A1_SWAP0|ALL150|MRR=0.684085|blind_n=64|E=-0.008496[-0.019286,+0.000001]/3/5/blind=+0.047613
+M117|SIMNP8_BLIND7_C0.01_SH0.8_A1_SWAP0|NP123|MRR=0.755921|blind_n=45|E=-0.010361[-0.024237,-0.000013]/3/5/blind=+0.067716
+M117|SIMNP8_BLIND7_C0.01_SH0.8_A1_SWAP1|ALL150|MRR=0.690752|blind_n=64|E=-0.001830[-0.005985,+0.001242]/3/3/blind=+0.000521
+M117|SIMNP8_BLIND7_C0.01_SH0.8_A1_SWAP1|NP123|MRR=0.764051|blind_n=45|E=-0.002231[-0.007384,+0.001635]/3/3/blind=+0.000741
+OOF_WEIGHTS|model=SIMNP8|c=0.05|groups=91|mean=0.178991473,0.803943957,0.583387931,0.132638923,0.041914498,0.338894546,0.075918242,0.952575277|sd=0.269156115,0.198950316,0.155692790,0.085756711,0.046514596,0.080460632,0.194931762,0.112028308
+M117|SIMNP8_BLIND7_C0.05_SH0.8_A0.75_SWAP0|ALL150|MRR=0.683252|blind_n=64|E=-0.009330[-0.020000,-0.000697]/3/6/blind=+0.072222
+M117|SIMNP8_BLIND7_C0.05_SH0.8_A0.75_SWAP0|NP123|MRR=0.754905|blind_n=45|E=-0.011378[-0.025092,-0.000744]/3/6/blind=+0.102716
+M117|SIMNP8_BLIND7_C0.05_SH0.8_A0.75_SWAP1|ALL150|MRR=0.689918|blind_n=64|E=-0.002663[-0.007482,+0.000769]/3/4/blind=+0.017014
+M117|SIMNP8_BLIND7_C0.05_SH0.8_A0.75_SWAP1|NP123|MRR=0.763035|blind_n=45|E=-0.003248[-0.008616,+0.001375]/3/4/blind=+0.024198
+M117|SIMNP8_BLIND7_C0.05_SH0.8_A1_SWAP0|ALL150|MRR=0.682418|blind_n=64|E=-0.010163[-0.020902,-0.001111]/3/6/blind=+0.037196
+M117|SIMNP8_BLIND7_C0.05_SH0.8_A1_SWAP0|NP123|MRR=0.753889|blind_n=45|E=-0.012394[-0.026719,-0.001334]/3/6/blind=+0.052901
+M117|SIMNP8_BLIND7_C0.05_SH0.8_A1_SWAP1|ALL150|MRR=0.689085|blind_n=64|E=-0.003496[-0.009180,+0.000627]/3/4/blind=-0.009896
+M117|SIMNP8_BLIND7_C0.05_SH0.8_A1_SWAP1|NP123|MRR=0.762019|blind_n=45|E=-0.004264[-0.010722,+0.001157]/3/4/blind=-0.014074
+~~~
+
+### EXEC 123 - CPU V3 launch and NP234 GPU gate
+- CPU V3 RUNNING after 15 s, verified offline 1/1/2 mounts. https://www.kaggle.com/code/krishnaanchal/casmi26-prevt-analog-and-np234-cpu. V2 differences m76_130/131/134/149 all exclusively negative [M-H]-. V3 requires exact 0.668901958 MRR, at least 145/150 rows and zero positive/mixed differences, with every analog variant paired against the zero-bias replay of the same K2 VT arrays.
+- GPU HELD. Both Q3 smokes COMPLETE. Frozen K0 cell 26 sets LOTUS_W=0.5 and requires pc_lotus_refs.npy; its NP bonus includes LOTUS membership and its documentation/knowledge inputs also use LOTUS. Verbatim K0 / exact Q3 mounts conflict with zero LOTUS. No GPU push, no submission.
+- DROP Cross-Formula, SimNP8, and pre-truncation promotion per EXEC 122 (0 recoverable NP123 misses).
+
+### EXEC 123B - NP234 production-parity launch
+- 59607885 and 59605282 PENDING. 59560885 and 59491128 COMPLETE .531. Pre-VT Analog CPU V3 RUNNING at the single check.
+- Preserved byte-identical frozen K0 with inherited LOTUS. No added LOTUS or documentation overlay, analog_ranker3, or STRAT. Both Q3 GPU smokes COMPLETE at launch gate.
+- NP234_GPU_AST_PASS|undefined=0|k0_sha=PASS|k0_inherited_lotus_preserved=True|added_lotus=False|rdkit_first=True|stage1_ckpt=True|inc_parquet=True
+- NP234 GPU v1 RUNNING after 20 s, exact remote 1/21/2 mounts, NvidiaTeslaT4, Internet OFF, 27000 s guard. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-timstof-cache-gpu. Runtime preflight and calibration pending. Zero submissions.
+
+- Dec 10 NP234 GPU v1 failed at panel construction (~38 s), after RDKit and all checkpoint pins passed: train.parquet lacks spectrum_id. Local builder and notebook now preserve physical row order where that column is absent and synthesize spectrum_id only during test-schema projection. AST and both schema branches pass. No retry launched.
+
+### EXEC 123C - NP234 V2 and pre-VT Analog retirement
+- V1 failed at panel assembly after 38 s (train has no spectrum_id). V2 schema guard/AST passed; V2 RUNNING at 25 s, exact remote 1/21/2, T4 x2 offline. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-timstof-cache-gpu
+- CPU V3 COMPLETE. Confirmed m76_analog_v7_preds.parquet. RETIRE_ANALOG_PERMANENTLY for this replay: all arms gave zero MRR/recall or blind lift and zero rank-1 flips; zero donor overlap.
+- Latest four: 59607885 and 59605282 PENDING; 59560885 and 59491128 COMPLETE .531. Zero submissions.
+
+~~~text
+CELL35_PARITY|matched_rows=146/150|exact_mrr=0.668901958|saved_mrr=0.668901958|diff=+0.000000000|row_diff=4|ids=['m76_130', 'm76_131', 'm76_134', 'm76_149']
+CELL35_V3_GATE|positive_or_mixed_diff=0|negative_diff=4
+PREVT_ANALOG|ALL150|tau=-2.5|w=0.5|mrr=0.668901958|recall=0.866666667|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=67|blind_gain=+0.000000000|blind_n=62
+PREVT_ANALOG|NP123|tau=-2.5|w=0.5|mrr=0.755055875|recall=0.918699187|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=67|blind_gain=+0.000000000|blind_n=43
+PREVT_ANALOG|ALL150|tau=-2|w=0.5|mrr=0.668901958|recall=0.866666667|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=63|blind_gain=+0.000000000|blind_n=62
+PREVT_ANALOG|NP123|tau=-2|w=0.5|mrr=0.755055875|recall=0.918699187|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=63|blind_gain=+0.000000000|blind_n=43
+PREVT_ANALOG|ALL150|tau=-1.5|w=0.5|mrr=0.668901958|recall=0.866666667|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=63|blind_gain=+0.000000000|blind_n=62
+PREVT_ANALOG|NP123|tau=-1.5|w=0.5|mrr=0.755055875|recall=0.918699187|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=63|blind_gain=+0.000000000|blind_n=43
+PREVT_ANALOG|ALL150|tau=-1|w=0.5|mrr=0.668901958|recall=0.866666667|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=64|blind_gain=+0.000000000|blind_n=62
+PREVT_ANALOG|NP123|tau=-1|w=0.5|mrr=0.755055875|recall=0.918699187|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=64|blind_gain=+0.000000000|blind_n=43
+PREVT_ANALOG|ALL150|tau=-0.5|w=0.5|mrr=0.668901958|recall=0.866666667|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=55|blind_gain=+0.000000000|blind_n=62
+PREVT_ANALOG|NP123|tau=-0.5|w=0.5|mrr=0.755055875|recall=0.918699187|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=55|blind_gain=+0.000000000|blind_n=43
+PREVT_ANALOG|ALL150|tau=0|w=0.5|mrr=0.668901958|recall=0.866666667|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=41|blind_gain=+0.000000000|blind_n=62
+PREVT_ANALOG|NP123|tau=0|w=0.5|mrr=0.755055875|recall=0.918699187|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=41|blind_gain=+0.000000000|blind_n=43
+PREVT_ANALOG|ALL150|tau=-2.5|w=0.25|mrr=0.668901958|recall=0.866666667|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=72|blind_gain=+0.000000000|blind_n=62
+PREVT_ANALOG|NP123|tau=-2.5|w=0.25|mrr=0.755055875|recall=0.918699187|delta=+0.000000000|ci=+0.000000000,+0.000000000|rescues=0|damages=0|rank1_flips=0|new_top25_insertions=72|blind_gain=+0.000000000|blind_n=43
+~~~
+
+### EXEC 124B - Dec 10 read-only harvest
+- 59607885 (Q3-Safe v1) and 59605282 (Q3 v1) PENDING with no public score. 59560885 COMPLETE .531; 59491128 COMPLETE .531; 59489946 COMPLETE .516. No failed rows in snapshot.
+- NP234 GPU V2 RUNNING at one targeted check; log endpoint returned no stage/progress output. Panel, Parquet SHA/rows, calibration, and refit weights pending harvest. Zero pushes, GPU launches, or submissions.
+
+### EXEC 124B refresh - NP234 V2 COMPLETE
+- 59607885 Q3-Safe v1 COMPLETE .516; 59605282 Q3 v1 COMPLETE .517; 59560885 and 59491128 COMPLETE .531; 59489946 COMPLETE .516.
+- PARQUET|rows=114943|sha256=a1e246787f558fa4c34dfd3d358cd880c1225b588629393eb219c52792605052; WALL|secs=20164.378. Full verbatim sweep and fold weights: work/exec124b-np234-out/NP234_V2_RECEIPTS.txt. The logged paired comparisons are vs K0/K2/M1; no paired CI vs all-pol sparse emitted. Zero pushes, GPU launches, or submissions.
+
+### EXEC 125 - NP234 and M76 unlock lab
+- Q3 sim is processed candidate-evidence library_max grouped by string molecule id. Missing keys reach ranker as None, and swap/shield checks use 1.0; unknown rows fail closed. Public .531 six-way same-formula KEEP1 passes unscaled 1/(i+2) for the tail with ICE/GL/V10/V9/CP/V11 weights .25/.25/.22/.10/.10/.08. Q3 adds z(reciprocal rank)+z(MS-AGG) in formula groups.
+- Public .531 adds analog_ranker3 and VT agreement, formula documentation via pubchemlite_annotations.parquet in the popularity mount (lotus_refs and 1.10 documentation coefficient), STRAT and capped 4/4 no-ICE/GL swap. No standalone NLC. Q3 has separate all-active swap below .70.
+- NP234 strata >=.80/.70-.80/.50-.70/<.50: 45/34/67/88; Recall@25 1.0. C=.05 polarity fold mean weights are in work/exec124b-np234-out/NP234_V2_RECEIPTS.txt. Eight top variants tied .9010747 (formula .70/.80 by swap .20/.25/.30/.40).
+- Offline CPU v1 pushed with verified 0/2/3 mounts. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu. Streaming logs returned HTTP 500; non-streaming endpoint empty while RUNNING. Zero GPU and submissions.
+- M76 parity passed: ALL150 .692581420 / NP123 .766282671, max diff 4.20e-7. Stopped polling per user; NP234 parity and unlock results pending harvest.
+
+- Unlock lab COMPLETE. NP234 parity .898266370; M76 .692581420/.766282671. Pooled 357 rows / 309 canonical groups, 48 shared barred from NP234-to-M76 training. Best NP234 OOF sqrt prior alpha 2, shield .80, formula .30 gate .70 or .80, swap off: .92090407 (+.02263770 CI [.00491394,.04036295]); M76 transfer .77668542 (+.01040274 CI [-.01894782,.03797824]); pooled .91414956/.76912871, both CIs vs Q3 cross zero. Q4 HOLD. Exact sweep and pooled weights: work/exec125-lab-stream.log. Reverse-only transfer was not run.
+
+### EXEC 126 - Nonnegative Q4 gate
+- Q3 missing direct evidence is None in ranker and 1.0 in shield and scorer-request guards. Missing IDs are shielded; hidden coverage unverified. V1 sqrt alpha 2 w=0 .91449382/.77059936; with swap .30 below .70 .91449382/.77466440; w=.20 plus same swap .91663057/.77804043; w=.30 no swap .92090407/.77668542. V1 joint fit was never scored as an arm.
+- CPU V2 pushed with verified 0/2/3 offline CPU mounts. Grouped nonnegative joint/polarity fit and exact four-gate selection; no GPU launch until verified receipt. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu
+- CPU V2 complete; parity passed on both cohorts. Excluded 48 shared keys (186 NP rows remained for transfer). 17 arms passed all four gates. Winner joint C=.05, sqrt alpha=2, formula=.30, swap OFF. Tied swap arm on NP234; selected simpler no-swap. Weights: 1.41940899511397,1.38450154769195,1.07811307000206,0,0.278086646026737,0.493255609473902,0.366270916843601.
+- SUBQ4_PUSH_AST_PASS|undefined=0|k0_sha=PASS|nonneg_w=True|prior=inv_sqrt|alpha=2.0|form_w=0.3|swap=False|mode=joint_C0.05. GPU v1 RUNNING after 25 s, remote 1/21/2, T4 x2, Internet OFF. https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q4-timstof-sqrt-msagg. Zero submissions.
+
+~~~text
+UNLOCK|joint_C0.05|NP234|joint_C0.05_A2_F0.3_S0|MRR=0.92238793|blind_n=107|blind_Q3=-0.30185432|Q3=+0.02412156[+0.00636159,+0.04202517]/16/2|Sparse=+0.02936169[+0.00919299,+0.05012799]/19/4|M1=+0.03030354[+0.00959493,+0.05184712]/18/6
+UNLOCK|joint_C0.05|M76|joint_C0.05_A2_F0.3_S0|MRR=0.78086337|blind_n=45|blind_Q3=-0.21870661|Q3=+0.01458070[-0.01409563,+0.04175376]/9/6|Sparse=+0.02762292[-0.00203300,+0.06091374]/12/5|M1=+0.03066545[-0.00049398,+0.06568324]/12/7
+UNLOCK|joint_C0.05|NP234|joint_C0.05_A2_F0.3_S1|MRR=0.92238793|blind_n=107|blind_Q3=-0.30185432|Q3=+0.02412156[+0.00636159,+0.04202517]/16/2|Sparse=+0.02936169[+0.00919299,+0.05012799]/19/4|M1=+0.03030354[+0.00959493,+0.05184712]/18/6
+UNLOCK|joint_C0.05|M76|joint_C0.05_A2_F0.3_S1|MRR=0.78492841|blind_n=45|blind_Q3=-0.21870661|Q3=+0.01864574[-0.00676076,+0.04603307]/9/5|Sparse=+0.03168796[+0.00058859,+0.06697437]/13/5|M1=+0.03473049[+0.00249025,+0.07263668]/13/7
+UNLOCK|joint_C0.05|NP234|joint_C0.05_A2.5_F0.3_S0|MRR=0.92135882|blind_n=107|blind_Q3=-0.34407971|Q3=+0.02309245[+0.00537245,+0.04078959]/17/4|Sparse=+0.02833258[+0.00821028,+0.04940125]/19/5|M1=+0.02927443[+0.00840030,+0.05116724]/18/7
+UNLOCK|joint_C0.05|M76|joint_C0.05_A2.5_F0.3_S0|MRR=0.76266103|blind_n=45|blind_Q3=-0.25700920|Q3=-0.00362165[-0.03979369,+0.02966015]/9/11|Sparse=+0.00942057[-0.02708411,+0.04671394]/11/8|M1=+0.01246310[-0.02569650,+0.05120765]/12/10
+UNLOCK|polarity_C0.05|NP234|polarity_C0.05_A2_F0.3_S0|MRR=0.92126020|blind_n=107|blind_Q3=-0.30552184|Q3=+0.02299383[+0.00524662,+0.04063539]/16/4|Sparse=+0.02823396[+0.00841180,+0.04865431]/19/5|M1=+0.02917581[+0.00851813,+0.05047457]/18/7
+UNLOCK|polarity_C0.05|M76|polarity_C0.05_A2_F0.3_S0|MRR=0.77273329|blind_n=45|blind_Q3=-0.21759550|Q3=+0.00645062[-0.02267975,+0.03489328]/9/8|Sparse=+0.01949284[-0.01307085,+0.05262376]/12/7|M1=+0.02253537[-0.01163631,+0.05757756]/12/9
+UNLOCK|polarity_C0.05|NP234|polarity_C0.05_A1.5_F0.3_S0|MRR=0.91928455|blind_n=107|blind_Q3=-0.16817238|Q3=+0.02101818[+0.00697387,+0.03735246]/14/1|Sparse=+0.02625831[+0.01050976,+0.04517934]/17/3|M1=+0.02720016[+0.01043183,+0.04686351]/16/5
+UNLOCK|polarity_C0.05|M76|polarity_C0.05_A1.5_F0.3_S0|MRR=0.77626601|blind_n=45|blind_Q3=-0.15686125|Q3=+0.00998334[-0.01667744,+0.03571597]/8/7|Sparse=+0.02302555[-0.00670426,+0.05366736]/11/6|M1=+0.02606808[-0.00474785,+0.05883654]/11/8
+UNLOCK|polarity_C0.05|NP234|polarity_C0.05_A2.5_F0.3_S0|MRR=0.91922206|blind_n=107|blind_Q3=-0.34514039|Q3=+0.02095569[+0.00334835,+0.03950122]/17/5|Sparse=+0.02619582[+0.00601772,+0.04834055]/19/6|M1=+0.02713768[+0.00610620,+0.05010712]/18/8
+UNLOCK|polarity_C0.05|M76|polarity_C0.05_A2.5_F0.3_S0|MRR=0.76130601|blind_n=45|blind_Q3=-0.25715165|Q3=-0.00497666[-0.04210463,+0.02911371]/9/11|Sparse=+0.00806556[-0.02907492,+0.04618874]/11/8|M1=+0.01110809[-0.02707096,+0.05082884]/12/10
+~~~
+
+### EXEC 127 - Q4 direct similarity and CPU V3 sweep
+- MISSING_KEY_RISK=SAFE_ZERO_WRITTEN for normal processed zero-hit path. Frozen cell 39 initializes lib_max=0.0; evidence exporter emits finite(base[2]) or 0.0 for every processed row; Q4 builds its map from those rows. Q4 fails closed on missing/nonfinite input; do not map an evidence failure to confirmed no-hit. DIRECT_SIM_AUDIT|np234_nan=0|np234_zero=10|m76_nan=0|m76_zero=16 (saved artifacts).
+- Offline CPU V3 launched and remote 0/2/3 mounts verified. Sweep ranks by the smaller of the two cohort MRR lifts vs Q4, then combined MRR. Q4 v1 untouched. Zero GPU launches and submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu
+- CPU V3 complete; Q4 and Q4+swap parity max diff 4.59e-10. SHIP_Q4_V1_AS_IS: meanmax w=.30 remained strongest no-swap; no adaptive prior beat both. Swap tied NP234 and improved the M76 point estimate only. Full log work/exec127-lab.log.
+
+~~~text
+UNLOCK|joint_C0.05|NP234|Q4_SWAP|MRR=0.92238793|blind_n=107|blind_Q3=-0.30185432|blind_Q4=+0.00000000|Q3=+0.02412156[+0.00636159,+0.04202517]/16/2|Sparse=+0.02936169[+0.00919299,+0.05012799]/19/4|M1=+0.03030354[+0.00959493,+0.05184712]/18/6|Q4=+0.00000000[+0.00000000,+0.00000000]/0/0
+UNLOCK|joint_C0.05|M76|Q4_SWAP|MRR=0.78492841|blind_n=45|blind_Q3=-0.21870661|blind_Q4=+0.00000000|Q3=+0.01864574[-0.00676076,+0.04603307]/9/5|Sparse=+0.03168796[+0.00058859,+0.06697437]/13/5|M1=+0.03473049[+0.00249025,+0.07263668]/13/7|Q4=+0.00406504[+0.00000000,+0.01219512]/1/0
+Q4_TOP|Q4_SWAP|0.92238793|0.78492841|('sqrt', 2.0, 0.8, False, 0.3, 0.8, 'unanimous', 0.3, 0.7, False, 'meanmax', None)
+UNLOCK|joint_C0.05|NP234|A_meanmax_W0.3|MRR=0.92238793|blind_n=107|blind_Q3=-0.30185432|blind_Q4=+0.00000000|Q3=+0.02412156[+0.00636159,+0.04202517]/16/2|Sparse=+0.02936169[+0.00919299,+0.05012799]/19/4|M1=+0.03030354[+0.00959493,+0.05184712]/18/6|Q4=+0.00000000[+0.00000000,+0.00000000]/0/0
+UNLOCK|joint_C0.05|M76|A_meanmax_W0.3|MRR=0.78086337|blind_n=45|blind_Q3=-0.21870661|blind_Q4=+0.00000000|Q3=+0.01458070[-0.01409563,+0.04175376]/9/6|Sparse=+0.02762292[-0.00203300,+0.06091374]/12/5|M1=+0.03066545[-0.00049398,+0.06568324]/12/7|Q4=+0.00000000[+0.00000000,+0.00000000]/0/0
+Q4_TOP|A_meanmax_W0.3|0.92238793|0.78086337|('sqrt', 2.0, 0.8, False, 0.3, 0.8, 'none', 0.0, 0.7, False, 'meanmax', None)
+UNLOCK|joint_C0.05|NP234|Q4|MRR=0.92238793|blind_n=107|blind_Q3=-0.30185432|blind_Q4=+0.00000000|Q3=+0.02412156[+0.00636159,+0.04202517]/16/2|Sparse=+0.02936169[+0.00919299,+0.05012799]/19/4|M1=+0.03030354[+0.00959493,+0.05184712]/18/6|Q4=+0.00000000[+0.00000000,+0.00000000]/0/0
+UNLOCK|joint_C0.05|M76|Q4|MRR=0.78086337|blind_n=45|blind_Q3=-0.21870661|blind_Q4=+0.00000000|Q3=+0.01458070[-0.01409563,+0.04175376]/9/6|Sparse=+0.02762292[-0.00203300,+0.06091374]/12/5|M1=+0.03066545[-0.00049398,+0.06568324]/12/7|Q4=+0.00000000[+0.00000000,+0.00000000]/0/0
+Q4_TOP|Q4|0.92238793|0.78086337|('sqrt', 2.0, 0.8, False, 0.3, 0.8, 'none', 0.0, 0.7, False, 'meanmax', None)
+UNLOCK|joint_C0.05|NP234|A_max_W0.3|MRR=0.92238793|blind_n=107|blind_Q3=-0.30256234|blind_Q4=-0.00070801|Q3=+0.02412156[+0.00636159,+0.04202517]/16/2|Sparse=+0.02936169[+0.00919299,+0.05012799]/19/4|M1=+0.03030354[+0.00959493,+0.05184712]/18/6|Q4=+0.00000000[+0.00000000,+0.00000000]/0/0
+UNLOCK|joint_C0.05|M76|A_max_W0.3|MRR=0.78018587|blind_n=45|blind_Q3=-0.21725159|blind_Q4=+0.00145503|Q3=+0.01390320[-0.01489120,+0.04164767]/9/6|Sparse=+0.02694541[-0.00318613,+0.06085615]/12/5|M1=+0.02998794[-0.00161685,+0.06558758]/12/7|Q4=-0.00067751[-0.00203252,+0.00000000]/0/1
+Q4_TOP|A_max_W0.3|0.92238793|0.78018587|('sqrt', 2.0, 0.8, False, 0.3, 0.8, 'none', 0.0, 0.7, False, 'max', None)
+UNLOCK|joint_C0.05|NP234|A_top2_W0.3|MRR=0.92238793|blind_n=107|blind_Q3=-0.30237354|blind_Q4=-0.00051921|Q3=+0.02412156[+0.00636159,+0.04202517]/16/2|Sparse=+0.02936169[+0.00919299,+0.05012799]/19/4|M1=+0.03030354[+0.00959493,+0.05184712]/18/6|Q4=+0.00000000[+0.00000000,+0.00000000]/0/0
+UNLOCK|joint_C0.05|M76|A_top2_W0.3|MRR=0.78018587|blind_n=45|blind_Q3=-0.21558492|blind_Q4=+0.00312169|Q3=+0.01390320[-0.01489120,+0.04164767]/9/6|Sparse=+0.02694541[-0.00318613,+0.06085615]/12/5|M1=+0.02998794[-0.00161685,+0.06558758]/12/7|Q4=-0.00067751[-0.00203252,+0.00000000]/0/1
+Q4_TOP|A_top2_W0.3|0.92238793|0.78018587|('sqrt', 2.0, 0.8, False, 0.3, 0.8, 'none', 0.0, 0.7, False, 'top2', None)
+UNLOCK|joint_C0.05|NP234|A_lse_W0.3|MRR=0.92238793|blind_n=107|blind_Q3=-0.30207684|blind_Q4=-0.00022252|Q3=+0.02412156[+0.00636159,+0.04202517]/16/2|Sparse=+0.02936169[+0.00919299,+0.05012799]/19/4|M1=+0.03030354[+0.00959493,+0.05184712]/18/6|Q4=+0.00000000[+0.00000000,+0.00000000]/0/0
+UNLOCK|joint_C0.05|M76|A_lse_W0.3|MRR=0.77916961|blind_n=45|blind_Q3=-0.22095529|blind_Q4=-0.00224868|Q3=+0.01288694[-0.01599545,+0.04069886]/9/6|Sparse=+0.02592915[-0.00522276,+0.05999301]/12/5|M1=+0.02897168[-0.00360427,+0.06484311]/12/7|Q4=-0.00169377[-0.00508130,+0.00000000]/0/1
+Q4_TOP|A_lse_W0.3|0.92238793|0.77916961|('sqrt', 2.0, 0.8, False, 0.3, 0.8, 'none', 0.0, 0.7, False, 'lse', None)
+UNLOCK|joint_C0.05|NP234|A_max_W0.2|MRR=0.91811442|blind_n=107|blind_Q3=-0.29873906|blind_Q4=+0.00311526|Q3=+0.01984805[+0.00294278,+0.03627968]/15/2|Sparse=+0.02508818[+0.00603764,+0.04411167]/18/4|M1=+0.02603004[+0.00670541,+0.04635832]/17/6|Q4=-0.00427350[-0.01068376,+0.00000000]/0/2
+UNLOCK|joint_C0.05|M76|A_max_W0.2|MRR=0.77679833|blind_n=45|blind_Q3=-0.19410344|blind_Q4=+0.02460317|Q3=+0.01051566[-0.01589537,+0.03729822]/8/6|Sparse=+0.02355788[-0.00609804,+0.05486892]/11/5|M1=+0.02660041[-0.00450152,+0.05998000]/11/7|Q4=-0.00406504[-0.01219512,+0.00000000]/0/1
+Q4_TOP|A_max_W0.2|0.91811442|0.77679833|('sqrt', 2.0, 0.8, False, 0.2, 0.8, 'none', 0.0, 0.7, False, 'max', None)
+UNLOCK|joint_C0.05|NP234|A_top2_W0.2|MRR=0.91811442|blind_n=107|blind_Q3=-0.29873906|blind_Q4=+0.00311526|Q3=+0.01984805[+0.00294278,+0.03627968]/15/2|Sparse=+0.02508818[+0.00603764,+0.04411167]/18/4|M1=+0.02603004[+0.00670541,+0.04635832]/17/6|Q4=-0.00427350[-0.01068376,+0.00000000]/0/2
+UNLOCK|joint_C0.05|M76|A_top2_W0.2|MRR=0.77679833|blind_n=45|blind_Q3=-0.19336270|blind_Q4=+0.02534392|Q3=+0.01051566[-0.01589537,+0.03729822]/8/6|Sparse=+0.02355788[-0.00609804,+0.05486892]/11/5|M1=+0.02660041[-0.00450152,+0.05998000]/11/7|Q4=-0.00406504[-0.01219512,+0.00000000]/0/1
+Q4_TOP|A_top2_W0.2|0.91811442|0.77679833|('sqrt', 2.0, 0.8, False, 0.2, 0.8, 'none', 0.0, 0.7, False, 'top2', None)
+~~~
+
+### EXEC 128 - Q4 smoke and NP234 recall ceiling
+- Q4 v1 COMPLETE, SUBQ4_V1_READY_FOR_UI_SUBMIT. Verified remote K0 frozen SHA, 7/7 pins and Q4 self-test, zero fusion errors, 400 unique sample-ordered IDs. Smoke 2281.147 s, peak 8119 MiB. All 12 live preview molecules shielded; production reorder exercised by synthetic self-test on smoke.
+- Offline CPU V4 audit pushed with verified 0/2/3 mounts. No GPU launches or competition submissions.
+- CPU V4 completed. Q4 grouped OOF parity .922387927. All remaining NP234 gap is within-formula ranking (27 queries). No VT/pre-VT recoverable Top-25 misses.
+
+~~~text
+NP234_Q4_PARITY|mrr=0.922387927|expected=.922387927
+NP234_GAP_TAXONOMY|n=234|q4_rank1=207|q4_rank2_25_same_formula=27|q4_rank2_25_diff_formula=0|q4_outside_top25=0|recall25=1.000000000
+NP234_MRR_GAP|rank2_25_same_formula_mrr_gap=0.077612073|rank2_25_diff_formula_mrr_gap=0.000000000|outside_top25_mrr_gap=0.000000000
+NP234_VT_CEILING|vt_nonempty=233|median_vt_len=50|miss_in_vt_top50=0|miss_in_prevt_sub=0|truly_absent_from_both=0|rank2_25_in_vt_rank2_50=0|lt70_miss_in_vt=0
+NP234_VT_STRATUM|lt70|n=155|vt_nonempty=154|miss_in_vt_top50=0|miss_in_prevt_sub=0|truly_absent_from_both=0|rank2_25_in_vt_rank2_50=0
+NP234_VT_STRATUM|ge70|n=79|vt_nonempty=79|miss_in_vt_top50=0|miss_in_prevt_sub=0|truly_absent_from_both=0|rank2_25_in_vt_rank2_50=0
+~~~
+
+### EXEC 129 - NP234 miss autopsy and shield/shrink audit
+- Q4 v1 previously READY_FOR_UI_SUBMIT. NP234 Recall@25 1.000, VT recovery ceiling zero; do not disturb hidden rerun.
+- CPU V5 launched, exact remote 0/2/3 offline mounts. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu. No GPU launch or submission.
+- CPU V5 complete. Parity .922387927/.780863374; ALL150 .704537596. Zero Class-1 flips. See verbatim autopsy and comparison rows below.
+
+~~~text
+NP234_TRANSFER_GROUPS|excluded_np123=48|excluded_all150=49
+NP234_V5_PARITY|NP234=0.922387927|NP123=0.780863374|ALL150=0.704537596
+NP234_27MISS|np234_008|negative|sim=0.83994180|group=25|k0_rank=2|q4_rank=2|pure_msagg_rank=11
+NP234_27MISS|np234_045|negative/positive|sim=0.78661561|group=25|k0_rank=2|q4_rank=2|pure_msagg_rank=1
+NP234_27MISS|np234_089|negative/positive|sim=0.94155818|group=25|k0_rank=17|q4_rank=17|pure_msagg_rank=23
+NP234_27MISS|np234_099|negative/positive|sim=0.84095138|group=25|k0_rank=3|q4_rank=3|pure_msagg_rank=1
+NP234_27MISS|np234_110|negative/positive|sim=0.80704254|group=25|k0_rank=2|q4_rank=2|pure_msagg_rank=1
+NP234_27MISS|np234_118|negative/positive|sim=0.84424067|group=18|k0_rank=15|q4_rank=15|pure_msagg_rank=12
+NP234_27MISS|np234_140|positive|sim=0.82169485|group=25|k0_rank=3|q4_rank=20|pure_msagg_rank=13
+NP234_27MISS|np234_147|negative/positive|sim=0.86032850|group=23|k0_rank=2|q4_rank=2|pure_msagg_rank=7
+NP234_27MISS|np234_148|negative/positive|sim=0.94118106|group=25|k0_rank=14|q4_rank=14|pure_msagg_rank=1
+NP234_27MISS|np234_170|negative/positive|sim=0.85192382|group=25|k0_rank=19|q4_rank=19|pure_msagg_rank=16
+NP234_27MISS|np234_191|positive|sim=0.67682016|group=25|k0_rank=3|q4_rank=2|pure_msagg_rank=1
+NP234_27MISS|np234_202|positive|sim=0.91983342|group=19|k0_rank=11|q4_rank=4|pure_msagg_rank=2
+NP234_27MISS|np234_226|positive|sim=0.25131112|group=21|k0_rank=2|q4_rank=2|pure_msagg_rank=1
+NP234_27MISS_SUMMARY|total=27|sim_ge90=3|sim_80_90=7|sim_70_80=6|sim_lt70=11|q4_pure_linear_puts_truth_rank1=6|group_size_2_to_4=0|group_size_ge5=27
+NP234_V5|SHIELD_85|NP234|MRR=0.923224822|delta=+0.000836895|ci=-0.001424501,+0.003223825|rd=3/1|blind=-0.028235627|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHIELD_85|NP123|MRR=0.780902089|delta=+0.000038715|ci=+0.000000000,+0.000116144|rd=1/0|blind=-0.000224467|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHIELD_85|ALL150|MRR=0.704569342|delta=+0.000031746|ci=+0.000000000,+0.000095238|rd=1/0|blind=-0.000157828|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHIELD_90|NP234|MRR=0.923213576|delta=+0.000825649|ci=-0.001424501,+0.003212579|rd=3/2|blind=-0.053727511|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHIELD_90|NP123|MRR=0.783725823|delta=+0.002862449|ci=+0.000038715,+0.007530911|rd=4/0|blind=-0.032817059|blind_n=45|class1_ge90_flips=0|ge80_flips=1|ge80_rd=1/0
+NP234_V5|SHIELD_90|ALL150|MRR=0.706884805|delta=+0.002347208|ci=+0.000031746,+0.006303458|rd=4/0|blind=-0.023074495|blind_n=64|class1_ge90_flips=0|ge80_flips=1|ge80_rd=1/0
+NP234_V5|TIERED_ALPHA1|NP234|MRR=0.922491150|delta=+0.000103223|ci=-0.000042842,+0.000303061|rd=2/1|blind=-0.015331873|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|TIERED_ALPHA1|NP123|MRR=0.783470658|delta=+0.002607284|ci=+0.000038715,+0.007142857|rd=4/0|blind=-0.005731922|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|TIERED_ALPHA1|ALL150|MRR=0.706675569|delta=+0.002137973|ci=+0.000031746,+0.005932967|rd=4/0|blind=-0.004030258|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|TIERED_6OF6|NP234|MRR=0.926376531|delta=+0.003988604|ci=+0.000000000,+0.011965812|rd=1/0|blind=-0.023364486|blind_n=107|class1_ge90_flips=0|ge80_flips=1|ge80_rd=1/0
+NP234_V5|TIERED_6OF6|NP123|MRR=0.780863374|delta=+0.000000000|ci=+0.000000000,+0.000000000|rd=0/0|blind=-0.014814815|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|TIERED_6OF6|ALL150|MRR=0.704537596|delta=+0.000000000|ci=+0.000000000,+0.000000000|rd=0/0|blind=-0.010416667|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_Z_FIXED|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.014148494|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_Z_FIXED|NP123|MRR=0.776053076|delta=-0.004810298|ci=-0.016260163,+0.001829268|rd=1/1|blind=-0.009259259|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_Z_FIXED|ALL150|MRR=0.700593152|delta=-0.003944444|ci=-0.016777778,+0.001500000|rd=1/1|blind=-0.006510417|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_Z_REFIT|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.014148494|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_Z_REFIT|NP123|MRR=0.776053076|delta=-0.004810298|ci=-0.016260163,+0.001829268|rd=1/1|blind=-0.009259259|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_Z_REFIT|ALL150|MRR=0.700593152|delta=-0.003944444|ci=-0.016777778,+0.001500000|rd=1/1|blind=-0.006510417|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_BLEND_FIXED|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.008774663|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_BLEND_FIXED|NP123|MRR=0.775588500|delta=-0.005274874|ci=-0.016260163,+0.000435540|rd=1/1|blind=-0.030555556|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_BLEND_FIXED|ALL150|MRR=0.700212199|delta=-0.004325397|ci=-0.017539683,+0.000357143|rd=1/1|blind=-0.021484375|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_BLEND_REFIT|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.008774663|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_BLEND_REFIT|NP123|MRR=0.775588500|delta=-0.005274874|ci=-0.016260163,+0.000435540|rd=1/1|blind=-0.030555556|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.1_BLEND_REFIT|ALL150|MRR=0.700212199|delta=-0.004325397|ci=-0.017539683,+0.000357143|rd=1/1|blind=-0.021484375|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_Z_FIXED|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.014467101|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_Z_FIXED|NP123|MRR=0.780118116|delta=-0.000745257|ci=-0.016260163,+0.012195122|rd=2/1|blind=-0.012962963|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_Z_FIXED|ALL150|MRR=0.703926485|delta=-0.000611111|ci=-0.012833333,+0.010000000|rd=2/1|blind=-0.009114583|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_Z_REFIT|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.014467101|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_Z_REFIT|NP123|MRR=0.780118116|delta=-0.000745257|ci=-0.016260163,+0.012195122|rd=2/1|blind=-0.012962963|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_Z_REFIT|ALL150|MRR=0.703926485|delta=-0.000611111|ci=-0.012833333,+0.010000000|rd=2/1|blind=-0.009114583|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_BLEND_FIXED|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.007528557|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_BLEND_FIXED|NP123|MRR=0.775588500|delta=-0.005274874|ci=-0.016260163,+0.000435540|rd=1/1|blind=-0.030555556|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_BLEND_FIXED|ALL150|MRR=0.700212199|delta=-0.004325397|ci=-0.017539683,+0.000357143|rd=1/1|blind=-0.021484375|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_BLEND_REFIT|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.007528557|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_BLEND_REFIT|NP123|MRR=0.775588500|delta=-0.005274874|ci=-0.016260163,+0.000435540|rd=1/1|blind=-0.030555556|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.25_BLEND_REFIT|ALL150|MRR=0.700212199|delta=-0.004325397|ci=-0.017539683,+0.000357143|rd=1/1|blind=-0.021484375|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_Z_FIXED|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.014278297|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_Z_FIXED|NP123|MRR=0.780118116|delta=-0.000745257|ci=-0.016260163,+0.012195122|rd=2/1|blind=-0.012962963|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_Z_FIXED|ALL150|MRR=0.703926485|delta=-0.000611111|ci=-0.012833333,+0.010000000|rd=2/1|blind=-0.009114583|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_Z_REFIT|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.014278297|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_Z_REFIT|NP123|MRR=0.780118116|delta=-0.000745257|ci=-0.016260163,+0.012195122|rd=2/1|blind=-0.012962963|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_Z_REFIT|ALL150|MRR=0.703926485|delta=-0.000611111|ci=-0.012833333,+0.010000000|rd=2/1|blind=-0.009114583|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_BLEND_FIXED|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.009709242|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_BLEND_FIXED|NP123|MRR=0.775588500|delta=-0.005274874|ci=-0.016260163,+0.000435540|rd=1/1|blind=-0.030555556|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_BLEND_FIXED|ALL150|MRR=0.700212199|delta=-0.004325397|ci=-0.017539683,+0.000357143|rd=1/1|blind=-0.021484375|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_BLEND_REFIT|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.009709242|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_BLEND_REFIT|NP123|MRR=0.775588500|delta=-0.005274874|ci=-0.016260163,+0.000435540|rd=1/1|blind=-0.030555556|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.4_BLEND_REFIT|ALL150|MRR=0.700212199|delta=-0.004325397|ci=-0.017539683,+0.000357143|rd=1/1|blind=-0.021484375|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_Z_FIXED|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.014148494|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_Z_FIXED|NP123|MRR=0.780118116|delta=-0.000745257|ci=-0.016260163,+0.012195122|rd=2/1|blind=-0.012962963|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_Z_FIXED|ALL150|MRR=0.703926485|delta=-0.000611111|ci=-0.012833333,+0.010000000|rd=2/1|blind=-0.009114583|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_Z_REFIT|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.014148494|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_Z_REFIT|NP123|MRR=0.780118116|delta=-0.000745257|ci=-0.016260163,+0.012195122|rd=2/1|blind=-0.012962963|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_Z_REFIT|ALL150|MRR=0.703926485|delta=-0.000611111|ci=-0.012833333,+0.010000000|rd=2/1|blind=-0.009114583|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_BLEND_FIXED|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.009709242|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_BLEND_FIXED|NP123|MRR=0.775588500|delta=-0.005274874|ci=-0.016260163,+0.000435540|rd=1/1|blind=-0.030555556|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_BLEND_FIXED|ALL150|MRR=0.700212199|delta=-0.004325397|ci=-0.017539683,+0.000357143|rd=1/1|blind=-0.021484375|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_BLEND_REFIT|NP234|MRR=0.920251175|delta=-0.002136752|ci=-0.006410256,+0.000000000|rd=0/1|blind=-0.009709242|blind_n=107|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_BLEND_REFIT|NP123|MRR=0.775588500|delta=-0.005274874|ci=-0.016260163,+0.000435540|rd=1/1|blind=-0.030555556|blind_n=45|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+NP234_V5|SHRINK_0.6_BLEND_REFIT|ALL150|MRR=0.700212199|delta=-0.004325397|ci=-0.017539683,+0.000357143|rd=1/1|blind=-0.021484375|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
+~~~
+- HOLD_FOR_Q4_LB. SHIELD_90 improved NP123 and ALL150, but NP234 CI crossed zero. TIERED_6OF6 rescued one NP234 row and showed no transfer lift. All tested shrinkage and percentile blends lost on NP234 and both M76 cohorts. All incremental Class-1 top-1 flips were zero.
