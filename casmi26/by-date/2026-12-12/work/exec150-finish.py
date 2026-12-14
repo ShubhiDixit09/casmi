@@ -1,0 +1,18 @@
+from pathlib import Path
+p=Path('work/exec150-build.py')
+s=p.read_text(encoding='utf-8-sig')
+s=s.replace("nb=json.loads((src/'notebook.ipynb').read_text(encoding='utf8'))","nb=json.loads(Path('work/exec148-astra-remote/casmi26-astra-parity-audit-cpu.ipynb').read_text(encoding='utf8'))")
+p.write_text(s,encoding='utf8')
+p=Path('work/exec150-runtime-tail.py')
+s=p.read_text(encoding='utf8')
+s=s.replace("source=source.replace('        for qm",'''source=source.replace('ce_bucket(spectrum_ce(sp)),strong))',
+        "ce_bucket(spectrum_ce(sp)),strong,float(sp['prec'])))")
+    source=source.replace('for _, _, ad, ins, ceb, _ in plan:', 'for _, _, ad, ins, ceb, _, _ in plan:')
+    source=source.replace('        for qm''')
+s=s.replace('ceb, strong) in enumerate(plan)', 'ceb, strong, precursor) in enumerate(plan)')
+s=s.replace('str(ceb),qm.tolist()', 'str(ceb),precursor,qm.tolist()')
+s=s.replace('mid,sm,scan,ad,ce,om,op,pm,pp,score=json.loads(line)','mid,sm,scan,ad,ce,prec,om,op,pm,pp,score=json.loads(line)')
+s=s.replace('        if (mid,scan) in precursors:\n            peaks.setdefault((mid,scan),{})[sm]=(ad,ce,om,op,pm,pp,score)','        precursors[mid,scan]=prec\n        peaks.setdefault((mid,scan),{})[sm]=(ad,ce,om,op,pm,pp,score)')
+s=s.replace("device=f'cuda:{gpu}'","device='cuda'")
+s=s.replace("            runner='ice_runner.py'", "            os.environ['CUDA_VISIBLE_DEVICES']=str(gpu)\n            runner='ice_runner.py'")
+p.write_text(s,encoding='utf8')

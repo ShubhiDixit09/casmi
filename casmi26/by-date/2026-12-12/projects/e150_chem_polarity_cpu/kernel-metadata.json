@@ -1,0 +1,22 @@
+{
+  "id": "krishnaanchal/casmi26-e150-chem-polarity-cpu",
+  "title": "casmi26-e150-chem-polarity-cpu",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "competition_sources": [],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets"
+  ],
+  "kernel_sources": [
+    "krishnaanchal/casmi26-m76-live-k0-150-v3",
+    "krishnaanchal/casmi26-m76-q2-clean-ablation-gpu",
+    "krishnaanchal/casmi26-np234-timstof-cache-gpu"
+  ],
+  "model_sources": []
+}

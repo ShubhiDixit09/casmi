@@ -1,0 +1,25 @@
+{
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "metric/rdkit-2026-3-3-wheel",
+    "ahmedberatozer/casmi26-fiora-os-v1",
+    "krishnaanchal/casmi26-fiora-runtime-mount"
+  ],
+  "kernel_sources": [
+    "krishnaanchal/casmi26-m76-live-k0-150-v3",
+    "krishnaanchal/casmi26-m76-q2-clean-ablation-gpu",
+    "krishnaanchal/casmi26-np234-timstof-cache-gpu",
+    "krishnaanchal/casmi26-fiora-timstof-ft"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "id": "krishnaanchal/casmi26-fiora-pos-probe-gpu",
+  "title": "casmi26-fiora-pos-probe-gpu",
+  "code_file": "notebook.ipynb",
+  "enable_gpu": true
+}

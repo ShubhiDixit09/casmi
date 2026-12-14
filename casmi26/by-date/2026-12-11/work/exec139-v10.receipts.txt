@@ -1,0 +1,73 @@
+V10_SCHEMA|M76|columns=['query_id', 'blind', 'view', 'channel', 'smiles', 'spectrum_id', 'adduct', 'polarity', 'n_peaks_strong', 'native', 'cosine', 'entropy']|views={('all', 'v10'): 5327, ('all', 'v11'): 5327, ('all', 'v7_crossphys'): 5327, ('all', 'v9'): 5327, ('positive', 'v10'): 5177, ('positive', 'v11'): 5177, ('positive', 'v7_crossphys'): 5177, ('positive', 'v9'): 5177, ('spectrum', 'fiora'): 2633, ('spectrum', 'glacier'): 9889, ('spectrum', 'iceberg'): 10501}|test_metadata=['molecule_id', 'spectrum_id', 'ms2_mzs', 'ms2_normalized_intensities', 'base_peak_intensity', 'adduct', 'ionization_mode', 'instrument_type', 'precursor_mz', 'collision_energy_orig', 'collision_energy_ev', 'collision_energy_orig_units']
+Q2_NATIVE_SANITY|channel=iceberg|n=4916|mean_abs_delta=0.024298
+Q2_NATIVE_SANITY|channel=glacier|n=4948|mean_abs_delta=0.026696
+V10_JOIN|M76|source=panel_test_row_index|rows=23023|matched=23023|competition_train_has_no_spectrum_id=True
+V10_SPEC_BPI_HELD|M76|reason=absolute_BPI_missing_or_incomplete
+Q2_NATIVE_SANITY|channel=iceberg|n=4916|mean_abs_delta=0.024298
+Q2_NATIVE_SANITY|channel=glacier|n=4948|mean_abs_delta=0.026696
+Q2_NATIVE_SANITY|channel=iceberg|n=4916|mean_abs_delta=0.024298
+Q2_NATIVE_SANITY|channel=glacier|n=4948|mean_abs_delta=0.026696
+Q2_NATIVE_SANITY|channel=iceberg|n=4916|mean_abs_delta=0.024298
+Q2_NATIVE_SANITY|channel=glacier|n=4948|mean_abs_delta=0.026696
+Q2_NATIVE_SANITY|channel=iceberg|n=4916|mean_abs_delta=0.024298
+Q2_NATIVE_SANITY|channel=glacier|n=4948|mean_abs_delta=0.026696
+V10_SCHEMA|NP234|columns=['query_id', 'blind', 'view', 'channel', 'smiles', 'spectrum_id', 'adduct', 'polarity', 'n_peaks_strong', 'native', 'cosine', 'entropy']|views={('all', 'v10'): 8525, ('all', 'v11'): 8525, ('all', 'v7_crossphys'): 8525, ('all', 'v9'): 8525, ('positive', 'v10'): 8000, ('positive', 'v11'): 8000, ('positive', 'v7_crossphys'): 8000, ('positive', 'v9'): 8000, ('spectrum', 'fiora'): 5585, ('spectrum', 'glacier'): 20050, ('spectrum', 'iceberg'): 23208}|test_metadata=['molecule_id', 'spectrum_id', 'ms2_mzs', 'ms2_normalized_intensities', 'base_peak_intensity', 'adduct', 'ionization_mode', 'instrument_type', 'precursor_mz', 'collision_energy_orig', 'collision_energy_ev', 'collision_energy_orig_units']
+Q2_NATIVE_SANITY|channel=iceberg|n=7474|mean_abs_delta=0.036507
+Q2_NATIVE_SANITY|channel=glacier|n=7793|mean_abs_delta=0.042767
+V10_JOIN|NP234|source=panel_test_row_index|rows=48843|matched=48843|competition_train_has_no_spectrum_id=True
+Q2_NATIVE_SANITY|channel=iceberg|n=7474|mean_abs_delta=0.036507
+Q2_NATIVE_SANITY|channel=glacier|n=7793|mean_abs_delta=0.042767
+Q2_NATIVE_SANITY|channel=iceberg|n=7474|mean_abs_delta=0.036507
+Q2_NATIVE_SANITY|channel=glacier|n=7793|mean_abs_delta=0.042767
+Q2_NATIVE_SANITY|channel=iceberg|n=7474|mean_abs_delta=0.036507
+Q2_NATIVE_SANITY|channel=glacier|n=7793|mean_abs_delta=0.042767
+Q2_NATIVE_SANITY|channel=iceberg|n=7474|mean_abs_delta=0.036507
+Q2_NATIVE_SANITY|channel=glacier|n=7793|mean_abs_delta=0.042767
+Q2_NATIVE_SANITY|channel=iceberg|n=7474|mean_abs_delta=0.036507
+Q2_NATIVE_SANITY|channel=glacier|n=7793|mean_abs_delta=0.042767
+Q6_HISTORICAL_PARITY|NP234_V5_PARITY|NP234=0.922387927|NP123=0.780863374|ALL150=0.704537596
+Q6_PROTOCOL|fit_calls=0|frozen_deployed_weights=(1.4194089951139746, 1.3845015476919549, 1.0781130700020551, 0.0, 0.2780866460267366, 0.4932556094739015, 0.3662709168436014)|shared_panel_keys=49
+Q6_V9_PARITY|NP234|0.922845803
+Q6_V9_PARITY|NP123|0.778172704
+Q6_V9_PARITY|ALL150|0.702331247
+Q6_V9_TRANSFER|NP123|shared=48|fit_overlap=0
+Q6_V9_TRANSFER|ALL150|shared=49|fit_overlap=0
+V10_PAIR_PARITY|NP234|0.922387927
+V10_PAIR_PARITY|NP123|0.784928415
+V10_PAIR_PARITY|ALL150|0.707870930
+Q6_HISTORICAL_PARITY|NP234_V5_PARITY|NP234=0.922387927|NP123=0.780863374|ALL150=0.704537596
+Q6_PROTOCOL|fit_calls=0|frozen_deployed_weights=(1.4194089951139746, 1.3845015476919549, 1.0781130700020551, 0.0, 0.2780866460267366, 0.4932556094739015, 0.3662709168436014)|shared_panel_keys=49
+V10_SPEC|SPEC_ADDUCT|NP234|DEPLOYED|mrr=0.922845803|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=-0.004361371
+V10_SPEC|SPEC_ADDUCT|NP234|PAIR|mrr=0.922845803|delta=+0.000457875|ci=[+0.000000000,+0.001271876]|rd=2/0|blind=-0.002718102
+V10_SPEC|SPEC_ADDUCT|NP123|DEPLOYED|mrr=0.778172704|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_ADDUCT|NP123|PAIR|mrr=0.778172704|delta=-0.006755710|ci=[-0.020286973,+0.002729384]|rd=2/2|blind=-0.004973545
+V10_SPEC|SPEC_ADDUCT|ALL150|DEPLOYED|mrr=0.702331247|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_ADDUCT|ALL150|PAIR|mrr=0.702331247|delta=-0.005539683|ci=[-0.016650794,+0.002238095]|rd=2/2|blind=-0.003497024
+Q6_HISTORICAL_PARITY|NP234_V5_PARITY|NP234=0.922387927|NP123=0.780863374|ALL150=0.704537596
+Q6_PROTOCOL|fit_calls=0|frozen_deployed_weights=(1.4194089951139746, 1.3845015476919549, 1.0781130700020551, 0.0, 0.2780866460267366, 0.4932556094739015, 0.3662709168436014)|shared_panel_keys=49
+V10_SPEC|SPEC_PEAK_ENTROPY|NP234|DEPLOYED|mrr=0.922845803|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000311526
+V10_SPEC|SPEC_PEAK_ENTROPY|NP234|PAIR|mrr=0.922845803|delta=+0.000457875|ci=[+0.000000000,+0.001271876]|rd=2/0|blind=+0.001954795
+V10_SPEC|SPEC_PEAK_ENTROPY|NP123|DEPLOYED|mrr=0.778172704|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_PEAK_ENTROPY|NP123|PAIR|mrr=0.778172704|delta=-0.006755710|ci=[-0.020286973,+0.002729384]|rd=2/2|blind=-0.004973545
+V10_SPEC|SPEC_PEAK_ENTROPY|ALL150|DEPLOYED|mrr=0.702331247|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_PEAK_ENTROPY|ALL150|PAIR|mrr=0.702331247|delta=-0.005539683|ci=[-0.016650794,+0.002238095]|rd=2/2|blind=-0.003497024
+Q6_HISTORICAL_PARITY|NP234_V5_PARITY|NP234=0.922387927|NP123=0.780863374|ALL150=0.704537596
+Q6_PROTOCOL|fit_calls=0|frozen_deployed_weights=(1.4194089951139746, 1.3845015476919549, 1.0781130700020551, 0.0, 0.2780866460267366, 0.4932556094739015, 0.3662709168436014)|shared_panel_keys=49
+V10_SPEC|SPEC_ZSCORE_FIRST|NP234|DEPLOYED|mrr=0.922489677|delta=-0.000356125|ci=[-0.001068376,+0.000000000]|rd=0/1|blind=+0.006142093
+V10_SPEC|SPEC_ZSCORE_FIRST|NP234|PAIR|mrr=0.922489677|delta=+0.000101750|ci=[-0.000966626,+0.001068376]|rd=2/1|blind=+0.007785361
+V10_SPEC|SPEC_ZSCORE_FIRST|NP123|DEPLOYED|mrr=0.778172704|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_ZSCORE_FIRST|NP123|PAIR|mrr=0.778172704|delta=-0.006755710|ci=[-0.020286973,+0.002729384]|rd=2/2|blind=-0.004973545
+V10_SPEC|SPEC_ZSCORE_FIRST|ALL150|DEPLOYED|mrr=0.702331247|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_ZSCORE_FIRST|ALL150|PAIR|mrr=0.702331247|delta=-0.005539683|ci=[-0.016650794,+0.002238095]|rd=2/2|blind=-0.003497024
+Q6_HISTORICAL_PARITY|NP234_V5_PARITY|NP234=0.922387927|NP123=0.780863374|ALL150=0.704537596
+Q6_PROTOCOL|fit_calls=0|frozen_deployed_weights=(1.4194089951139746, 1.3845015476919549, 1.0781130700020551, 0.0, 0.2780866460267366, 0.4932556094739015, 0.3662709168436014)|shared_panel_keys=49
+V10_SPEC|SPEC_COMBO|NP234|DEPLOYED|mrr=0.922489677|delta=-0.000356125|ci=[-0.001068376,+0.000000000]|rd=0/1|blind=-0.001023016
+V10_SPEC|SPEC_COMBO|NP234|PAIR|mrr=0.922489677|delta=+0.000101750|ci=[-0.000966626,+0.001068376]|rd=2/1|blind=+0.000620252
+V10_SPEC|SPEC_COMBO|NP123|DEPLOYED|mrr=0.778172704|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_COMBO|NP123|PAIR|mrr=0.778172704|delta=-0.006755710|ci=[-0.020286973,+0.002729384]|rd=2/2|blind=-0.004973545
+V10_SPEC|SPEC_COMBO|ALL150|DEPLOYED|mrr=0.702331247|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_COMBO|ALL150|PAIR|mrr=0.702331247|delta=-0.005539683|ci=[-0.016650794,+0.002238095]|rd=2/2|blind=-0.003497024
+Q6_HISTORICAL_PARITY|NP234_V5_PARITY|NP234=0.922387927|NP123=0.780863374|ALL150=0.704537596
+Q6_PROTOCOL|fit_calls=0|frozen_deployed_weights=(1.4194089951139746, 1.3845015476919549, 1.0781130700020551, 0.0, 0.2780866460267366, 0.4932556094739015, 0.3662709168436014)|shared_panel_keys=49
+V10_SPEC|SPEC_BPI|NP234|DEPLOYED|mrr=0.922845803|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000311526
+V10_SPEC|SPEC_BPI|NP234|PAIR|mrr=0.922845803|delta=+0.000457875|ci=[+0.000000000,+0.001271876]|rd=2/0|blind=+0.001954795

@@ -1,0 +1,27 @@
+{
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "metric/rdkit-2026-3-3-wheel",
+    "senanuretin/casmi26-massbank-cc0-202603",
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+    "aryanawasthiteykik/casmi26-gnps-community-cc0"
+  ],
+  "kernel_sources": [
+    "krishnaanchal/casmi26-m76-live-k0-150-v3",
+    "krishnaanchal/casmi26-m76-q2-clean-ablation-gpu",
+    "krishnaanchal/casmi26-np234-timstof-cache-gpu"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "id": "krishnaanchal/casmi26-extlib-ms2-bench-cpu",
+  "title": "casmi26-extlib-ms2-bench-cpu",
+  "code_file": "notebook.ipynb",
+  "enable_gpu": false
+}
