@@ -1,0 +1,34 @@
+NEON_DEP|path=/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v2-pool/fp_bits.npy|sha256=c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677
+NEON_DEP|path=/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v4b-models/code/casmi/fpnet6.py|sha256=32542bb0039b2d24d9911030559f13221e630cef7df0d10c7d65f54424da2633
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/em_fpformer_v1.pt|sha256_prefix=45cf7364f12cf33b
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/specconv_fp_v1.pt|sha256_prefix=3b34de5925fa126c
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/cross_attn_v3.pt|sha256_prefix=7b190ca153ec72e9
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/isoset_crossattn_v2.pt|sha256_prefix=ac389eddc462ce4f
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/molgraph_2d_v2.pt|sha256_prefix=c4609a5462208b7e
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/atompeak_bridge_v1.pt|sha256_prefix=58ad01a1cb493a81
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/fragdiff_v2.pt|sha256_prefix=63f21731abffc077
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/fragdiff_bridge_v1.pt|sha256_prefix=5c59bce77ccaa45f
+NEON_PANEL|NP234|mols=234|spectra=836|raw=114943|sha256=a1e246787f558fa4c34dfd3d358cd880c1225b588629393eb219c52792605052
+NEON_PANEL|M76|mols=150|spectra=419|raw=65039|sha256=50cc5569e9b304d4863f1286d424b8c4e0d234bc99967bd95e736392b77fd959
+NEON_BATCH|worker=0|batch=0|mols=5|{'elapsed': 15.922851847999937, 'peak': 540.0}
+NEON_BATCH|worker=0|batch=0|mols=5|{'elapsed': 15.922851847999937, 'peak': 540.0}
+NEON_BATCH|worker=1|batch=1|mols=5|{'elapsed': 16.706669490999957, 'peak': 596.0}
+NEON_BATCH|worker=1|batch=1|mols=5|{'elapsed': 16.706669490999957, 'peak': 596.0}
+NEON_WARMUP|mols=10|elapsed_s=23.54|sec_per_mol=2.354|est_400mol_min=15.70|peak_vram_mib=596.0
+NEON_BATCH|worker=1|batch=3|mols=48|{'elapsed': 53.37854172599998, 'peak': 1658.0}
+NEON_BATCH|worker=1|batch=3|mols=48|{'elapsed': 53.37854172599998, 'peak': 1658.0}
+NEON_BATCH|worker=0|batch=2|mols=48|{'elapsed': 82.57031390199995, 'peak': 1668.0}
+NEON_BATCH|worker=0|batch=2|mols=48|{'elapsed': 82.57031390199995, 'peak': 1668.0}
+NEON_BATCH|worker=1|batch=5|mols=48|{'elapsed': 58.72808996599997, 'peak': 1658.0}
+NEON_BATCH|worker=1|batch=5|mols=48|{'elapsed': 58.72808996599997, 'peak': 1658.0}
+NEON_BATCH|worker=0|batch=4|mols=48|{'elapsed': 54.61432285600006, 'peak': 1668.0}
+NEON_BATCH|worker=0|batch=4|mols=48|{'elapsed': 54.61432285600006, 'peak': 1668.0}
+NEON_BATCH|worker=1|batch=7|mols=48|{'elapsed': 30.527911686999914, 'peak': 1658.0}
+NEON_BATCH|worker=1|batch=7|mols=48|{'elapsed': 30.527911686999914, 'peak': 1658.0}
+NEON_BATCH|worker=0|batch=6|mols=48|{'elapsed': 32.92421212600004, 'peak': 1668.0}
+NEON_BATCH|worker=0|batch=6|mols=48|{'elapsed': 32.92421212600004, 'peak': 1668.0}
+NEON_BATCH|worker=1|batch=9|mols=43|{'elapsed': 87.12413374300002, 'peak': 1658.0}
+NEON_BATCH|worker=1|batch=9|mols=43|{'elapsed': 87.12413374300002, 'peak': 1658.0}
+NEON_BATCH|worker=0|batch=8|mols=43|{'elapsed': 93.80946738399996, 'peak': 1668.0}
+NEON_BATCH|worker=0|batch=8|mols=43|{'elapsed': 93.80946738399996, 'peak': 1668.0}
+NEON_CACHE_DONE|rows=9577|np234_mols=234|m76_mols=150|finite_pct=100.00|wall_s=829.06|peak_vram_mib=1668.0|est_400mol_min=14.39

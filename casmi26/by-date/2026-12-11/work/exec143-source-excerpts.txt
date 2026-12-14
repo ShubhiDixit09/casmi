@@ -1,0 +1,27 @@
+32:12                          '/kaggle/working/eng_lists.json'], capture_output=True, text=True, timeout=4 * 3600, cwd=ENG_DIR, env={**os.environ, 'PYTHONHASHSEED': '0'})
+32:14     ENG = json.load(open('/kaggle/working/eng_lists.json'))
+34:12                          os.path.join(COMP, 'test.parquet'), '/kaggle/working/pc_lists.json', '4'],
+34:16     PC = json.load(open('/kaggle/working/pc_lists.json'))
+41:1318             order = ice_fuse.rerank(smis, keys, scs, forms, ice, lam=ICE_LAM, top_n=TOPN)
+41:1319             order = gl_rerank(order, smis, keys, scs, forms, ice, gl, TOPN)
+41:1326     BASE[m] = (smis[:25], keys[:25], lib_max)
+41:1330             o = ice_fuse.rerank(p['pc'], p['pc_keys'], p['pc_fz'], p['pc_form'], ice, lam=ICE_LAM, top_n=25)
+41:1331             o = gl_rerank(o, p['pc'], p['pc_keys'], p['pc_fz'], p['pc_form'], ice, gl, 25, 'pc_')
+43:82         # Only promotion uses candidate-specific evidence; interleaving slots retain channel rel.
+43:83         if new_promote:
+43:84             stats['promoted'] += 1
+43:85             final = promote(smis, keys, p['pc'], p['pc_keys'], slots)
+43:86         else:
+43:87             final = merge(smis, keys, p['pc'], p['pc_keys'], slots)
+43:88     if not final: final = ['CCO']
+43:89     rows.append((mid, ';'.join(final[:25])))
+VT merge 308-316:
+        if rule.get('fill'):                   # [first rank, n]: the first n new channel candidates not already above `first rank` take the ranks from there
+            f0, fn = rule['fill']; cut = f0 - 1
+            for x in L[:2]:                    # the pipeline's own ranks 1-2 (they carry almost all of its score) stay above the block
+                if x in out:
+                    cut = max(cut, out.index(x) + 1)
+            head = out[:cut]; hs = set(head)
+            block = [x for x, _ in new[:fn] if x not in hs]; bs = set(block)
+            out = (head + block + [x for x in out[cut:] + L if x not in bs and x not in hs])
+            seen = set(); out = [x for x in out if not (x in seen or seen.add(x))][:25]

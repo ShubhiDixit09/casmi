@@ -1,0 +1,27 @@
+{
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "metric/rdkit-2026-3-3-wheel",
+    "jnliang/casmi26-scorer-v7-crossphys",
+    "jnliang/casmi26-scorer-v7-xinst",
+    "jnliang/casmi26-scorer-v9-fwdfrag",
+    "jnliang/casmi26-scorer-v10-fwdfrag"
+  ],
+  "kernel_sources": [
+    "krishnaanchal/casmi-fpnet-v2-holdout"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "id": "krishnaanchal/casmi26-play2b-reserve-q6-gpu",
+  "title": "casmi26-play2b-reserve-q6-gpu",
+  "code_file": "notebook.ipynb",
+  "enable_gpu": true
+}

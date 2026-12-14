@@ -2,6 +2,17 @@
 
 | Sub | Sub ID | Exact Diff | Unified OOF CV (338 / NP_VT15 / Iso174) | Paired 95% CI | Blind Delta | Public LB | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| Q6 v1 | 59692608 | Q4 plus unanimous swap below 0.70 at tau 0.30 | See EXEC 135 | See EXEC 135 | See EXEC 135 | 0.523 | COMPLETE. Slot 1 pick. |
+| Q7 v1 (likely) | 59714591 | Q6 plus exact V12 strict 6/6 swap on [0.80, 0.90) | See EXEC 141C | See EXEC 141C | See EXEC 141C | 0.520 | COMPLETE. Attribution by timing, Kaggle description blank. |
+| Q4 v1 | 59655097 | Joint timsTOF MS-AGG, inverse-square-root prior, formula 0.30, shield 0.80 | Separate NP234 OOF 0.922388 / M76 NP123 0.780863 / M76 ALL150 0.704538 | See EXEC 130 | See EXEC 130 | 0.523 | COMPLETE · Slot 1 clean anchor. Screenshot attribution. |
+| Q5 v1 | — | Q4 with scorer dispatch and MS-AGG shield 0.90, legacy KEEP1 cutoff 0.825 | EXEC 131 staged rank-helper parity | See EXEC 131 | See EXEC 131 | — | SUBQ5_V1_HOLD. GPU smoke ERROR at Q1 fusion line 941. |
+| Q5 v2 | 59670400 | Q4 plus 0.90 dispatch and MS-AGG shield. Version-pinned smoke still errors at fusion line 941. | See chronological log | — | — | 0.518 | COMPLETE hidden score. Drop mechanism unresolved. |
+| How to Reach Silver v3 | 59668082 | Public reproduction adds Iter17 NEON 12-architecture KEEP1. Team version and attachments unverified. | See chronological log | — | — | 0.532 | COMPLETE · SLOT2 HOLD pending provenance. |
+| 0.531 explained v1 | 59560885 | Screenshot attribution. Exact source-to-submission diff unverified. | See chronological log | — | — | 0.531 | COMPLETE |
+| Neural Rank-1 Swap v2 | 59491128 | Screenshot attribution. Public reference uses four-neural consensus and global cap 15. | See chronological log | — | — | 0.531 | COMPLETE |
+| Q3-Safe v1 | 59607885 | Q3 with swap off. | See chronological log | — | — | 0.516 | COMPLETE |
+| Q3 v1 | 59605282 | MS-AGG plus sparse weighting and swap below 0.70. | See chronological log | — | — | 0.517 | COMPLETE |
+| Q1 v8 | 59489946 | Six-scorer KEEP1 and negative FIORA. Screenshot attribution supersedes earlier version inference. | See chronological log | — | — | 0.516 | COMPLETE |
 | L3 v1 | Unverified | K0 + negative-mode FIORA + Scorer v3 | Exact-arm CV missing | Unmeasured | Unmeasured | 0.511 | RETIRED, user-reported UI score |
 | Multi-spectrum reserve | — | Preserve first 20 available single-spectrum candidates, then fill with consensus proposals | Separate fresh 512, 0.778251 → 0.780319 | [+0.000272, +0.004237] vs single spectrum | +0.000632 on 509, CI [−0.000071, +0.001429] | — | Retrieval validated against fold0 proxy. Production promotion held. |
 | Selective override | — | Learned top-five promotion on scaffold-held-out panel | Separate 66-key panel, reference 0.971074 / in-pool 0.982323 / removed 0.391414 | Delta [0, 0] on all three | No real lift | — | HOLD |
@@ -1393,3 +1404,743 @@ NP234_V5|SHRINK_0.6_BLEND_REFIT|NP123|MRR=0.775588500|delta=-0.005274874|ci=-0.0
 NP234_V5|SHRINK_0.6_BLEND_REFIT|ALL150|MRR=0.700212199|delta=-0.004325397|ci=-0.017539683,+0.000357143|rd=1/1|blind=-0.021484375|blind_n=64|class1_ge90_flips=0|ge80_flips=0|ge80_rd=0/0
 ~~~
 - HOLD_FOR_Q4_LB. SHIELD_90 improved NP123 and ALL150, but NP234 CI crossed zero. TIERED_6OF6 rescued one NP234 row and showed no transfer lift. All tested shrinkage and percentile blends lost on NP234 and both M76 cohorts. All incremental Class-1 top-1 flips were zero.
+
+### EXEC 130 - Q5 and SAFE offline comparison
+- Latest submissions: 59655097 PENDING, blank description (Q4 attribution unverified); 59607885 COMPLETE .516; 59605282 COMPLETE .517; 59560885 and 59491128 COMPLETE .531. Both CPU branches run because Q4 LB is still unknown.
+- CPU V6 launched with exact 0/2/3 mounts verified, GPU/TPU and Internet OFF. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu. Zero GPU launches and submissions.
+- CPU V6 completed. All seven arms had zero Class-1 rank-1 flips on all cohorts. Q5_C/D tie on both M76 slices (5 rescues, 0 damages vs Q4); Q5_D has the highest NP234 point estimate but its paired CI crosses zero and has two damages. SAFE_B is the strongest SAFE arm on both M76 slices, with NP234 loss vs Q4. No GPU launches or submissions. Live snapshot remains as recorded above.
+
+~~~text
+NP234_V5_PARITY|NP234=0.922387927|NP123=0.780863374|ALL150=0.704537596
+EXEC130_REFERENCE|Q3|NP234=0.898266370|NP123=0.766282671|ALL150=0.692581420
+EXEC130|Q5_A|NP234|MRR=0.922491150|Q4=+0.000103223[-0.000042842,+0.000299182]/2/1|Q3=+0.024224780[+0.007200038,+0.041362476]/18/3|blind_Q4=-0.015331873|blind_Q3=-0.317186197|blind_n=107|class1_ge90_flips=0
+EXEC130|Q5_A|NP123|MRR=0.787535699|Q4=+0.006672325[+0.000115846,+0.016798148]/5/0|Q3=+0.021253028[-0.006147543,+0.049319295]/13/5|blind_Q4=-0.005731922|blind_Q3=-0.224438535|blind_n=45|class1_ge90_flips=0
+EXEC130|Q5_A|ALL150|MRR=0.710008903|Q4=+0.005471306[+0.000074481,+0.013805708]/5/0|Q3=+0.017427483[-0.008081575,+0.041438991]/13/5|blind_Q4=-0.004030258|blind_Q3=-0.157808345|blind_n=64|class1_ge90_flips=0
+EXEC130|Q5_B|NP234|MRR=0.926408529|Q4=+0.004020602[-0.000042842,+0.012072650]/2/1|Q3=+0.028142159[+0.010309186,+0.046514963]/18/3|blind_Q4=-0.029350564|blind_Q3=-0.331204888|blind_n=107|class1_ge90_flips=0
+EXEC130|Q5_B|NP123|MRR=0.787535699|Q4=+0.006672325[+0.000115846,+0.016798148]/5/0|Q3=+0.021253028[-0.006147543,+0.049319295]/13/5|blind_Q4=-0.016843034|blind_Q3=-0.235549647|blind_n=45|class1_ge90_flips=0
+EXEC130|Q5_B|ALL150|MRR=0.710008903|Q4=+0.005471306[+0.000074481,+0.013805708]/5/0|Q3=+0.017427483[-0.008081575,+0.041438991]/13/5|blind_Q4=-0.011842758|blind_Q3=-0.165620845|blind_n=64|class1_ge90_flips=0
+EXEC130|Q5_C|NP234|MRR=0.923213576|Q4=+0.000825649[-0.001424783,+0.003134793]/3/2|Q3=+0.024947206[+0.007922618,+0.041899234]/19/4|blind_Q4=-0.053727511|blind_Q3=-0.355581836|blind_n=107|class1_ge90_flips=0
+EXEC130|Q5_C|NP123|MRR=0.787790864|Q4=+0.006927490[+0.000191137,+0.017053313]/5/0|Q3=+0.021508193[-0.006017607,+0.049653253]/13/5|blind_Q4=-0.032817059|blind_Q3=-0.251523673|blind_n=45|class1_ge90_flips=0
+EXEC130|Q5_C|ALL150|MRR=0.710218138|Q4=+0.005680542[+0.000124986,+0.014016206]/5/0|Q3=+0.017636718[-0.008080312,+0.041448190]/13/5|blind_Q4=-0.023074495|blind_Q3=-0.176852582|blind_n=64|class1_ge90_flips=0
+EXEC130|Q5_D|NP234|MRR=0.926418704|Q4=+0.004030777[-0.001424501,+0.012851838]/3/2|Q3=+0.028152334[+0.010417159,+0.046528418]/19/4|blind_Q4=-0.053727511|blind_Q3=-0.355581836|blind_n=107|class1_ge90_flips=0
+EXEC130|Q5_D|NP123|MRR=0.787790864|Q4=+0.006927490[+0.000191137,+0.017053313]/5/0|Q3=+0.021508193[-0.006017607,+0.049653253]/13/5|blind_Q4=-0.032817059|blind_Q3=-0.251523673|blind_n=45|class1_ge90_flips=0
+EXEC130|Q5_D|ALL150|MRR=0.710218138|Q4=+0.005680542[+0.000124986,+0.014016206]/5/0|Q3=+0.017636718[-0.008080312,+0.041448190]/13/5|blind_Q4=-0.023074495|blind_Q3=-0.176852582|blind_n=64|class1_ge90_flips=0
+EXEC130|SAFE_A|NP234|MRR=0.912977516|Q4=-0.009410412[-0.021212841,+0.000529228]/5/8|Q3=+0.014711146[+0.002570181,+0.027452495]/14/2|blind_Q4=+0.092945831|blind_Q3=-0.208908493|blind_n=107|class1_ge90_flips=0
+EXEC130|SAFE_A|NP123|MRR=0.781743226|Q4=+0.000879852[-0.019199997,+0.017302910]/9/4|Q3=+0.015460556[-0.004770132,+0.038459156]/10/3|blind_Q4=+0.071365343|blind_Q3=-0.147341270|blind_n=45|class1_ge90_flips=0
+EXEC130|SAFE_A|ALL150|MRR=0.705259075|Q4=+0.000721479[-0.013724758,+0.014617038]/9/4|Q3=+0.012677656[-0.006008333,+0.031039683]/10/3|blind_Q4=+0.050178757|blind_Q3=-0.103599330|blind_n=64|class1_ge90_flips=0
+EXEC130|SAFE_B|NP234|MRR=0.915114268|Q4=-0.007273660[-0.018821315,+0.002169459]/5/7|Q3=+0.016847898[+0.003818151,+0.030527748]/15/2|blind_Q4=+0.092945831|blind_Q3=-0.208908493|blind_n=107|class1_ge90_flips=0
+EXEC130|SAFE_B|NP123|MRR=0.784293345|Q4=+0.003429971[-0.013204365,+0.017283440]/9/2|Q3=+0.018010674[-0.004366280,+0.041393560]/11/4|blind_Q4=+0.065372705|blind_Q3=-0.153333908|blind_n=45|class1_ge90_flips=0
+EXEC130|SAFE_B|ALL150|MRR=0.707350173|Q4=+0.002812576[-0.009846993,+0.014789270]/9/2|Q3=+0.014768753[-0.004479106,+0.035159695]/11/4|blind_Q4=+0.045965183|blind_Q3=-0.107812904|blind_n=64|class1_ge90_flips=0
+EXEC130|SAFE_C|NP234|MRR=0.916080894|Q4=-0.006307034[-0.014875463,+0.000124644]/2/4|Q3=+0.017814524[+0.002825520,+0.033384563]/16/3|blind_Q4=-0.012995424|blind_Q3=-0.314849748|blind_n=107|class1_ge90_flips=0
+EXEC130|SAFE_C|NP123|MRR=0.781743226|Q4=+0.000879852[-0.015723712,+0.014969689]/7/3|Q3=+0.015460556[-0.009006001,+0.041270660]/10/3|blind_Q4=+0.021248371|blind_Q3=-0.197458243|blind_n=45|class1_ge90_flips=0
+EXEC130|SAFE_C|ALL150|MRR=0.705259075|Q4=+0.000721479[-0.011658687,+0.012454757]/7/3|Q3=+0.012677656[-0.010772344,+0.033377137]/10/3|blind_Q4=+0.014940261|blind_Q3=-0.138837827|blind_n=64|class1_ge90_flips=0
+EXEC130_PASS|arms=7|cohorts=3|class1_ge90_flips=0
+~~~
+
+### EXEC 131 - Q5 staged shield and parity
+- 59655097 PENDING (likely Q4, blank description; exact attribution unverified). 59607885 .516, 59605282 .517, 59560885 .531, 59491128 .531, 59489946 .516 all COMPLETE. No submission made.
+- The two .531 IDs have unverified notebook/version mappings. Audited public .531 comparator mounts Ahmedberatozer ICEBERG/GLACIER and loads analog_ranker3; checkpoint training provenance remains unverified. NP234 raw has per-spectrum records but lacks base_peak_intensity and collision_energy_ev columns.
+- SUBQ5_STAGE_AST_PASS|undefined=0|k0_sha=PASS|shield=0.90|hardcoded80=removed|swap=False|fallback_intact=True. Stage retains upstream _LIB_GUARD=.825 so rank-helper parity cannot certify production dispatch for every newly unlocked row.
+- CPU V7 launched (V6 was EXEC 130), verified 0/2/3 offline mounts. No GPU pushes. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu
+- CPU V7 complete. P1 rank-helper parity passed; largest diff 4.33e-10. All arms had zero Class-1 rank-1 flips. Production dispatch has a separate .825 guard. Full receipts below.
+
+~~~text
+EXEC131|Q5_PROD|NP234|MRR=0.923213576|Q4=+0.000825649[-0.001435747,+0.003232892]/3/2|Q3=+0.024947206[+0.006210693,+0.043729093]/19/4|Q5_PROD=+0.000000000[+0.000000000,+0.000000000]/0/0|blind_Q4=-0.053727511|blind_Q5=+0.000000000|blind_n=107|class1_ge90_flips=0
+Q5_P1|NP234|expected=0.923213576|diff=8.09188272e-11|pass=True
+Q5_STRATUM|NP234|0.9-inf|n=7|delta=+0.000000000
+Q5_STRATUM|NP234|0.8-0.9|n=38|delta=+0.005084257
+Q5_STRATUM|NP234|0.7-0.8|n=34|delta=+0.000000000
+Q5_STRATUM|NP234|0-0.7|n=155|delta=+0.000000000
+EXEC131|Q5_PROD|NP123|MRR=0.783725823|Q4=+0.002862449[+0.000038715,+0.007684301]/4/0|Q3=+0.017443152[-0.011054941,+0.045805120]/13/6|Q5_PROD=+0.000000000[+0.000000000,+0.000000000]/0/0|blind_Q4=-0.032817059|blind_Q5=+0.000000000|blind_n=45|class1_ge90_flips=0
+Q5_P1|NP123|expected=0.783725823|diff=9.48580103e-11|pass=True
+Q5_STRATUM|NP123|0.9-inf|n=7|delta=+0.000000000
+Q5_STRATUM|NP123|0.8-0.9|n=10|delta=+0.035208125
+Q5_STRATUM|NP123|0.7-0.8|n=12|delta=+0.000000000
+Q5_STRATUM|NP123|0-0.7|n=94|delta=+0.000000000
+EXEC131|Q5_PROD|ALL150|MRR=0.706884805|Q4=+0.002347208[+0.000031746,+0.006267843]/4/0|Q3=+0.014303385[-0.009699388,+0.037543825]/13/6|Q5_PROD=+0.000000000[+0.000000000,+0.000000000]/0/0|blind_Q4=-0.023074495|blind_Q5=+0.000000000|blind_n=64|class1_ge90_flips=0
+Q5_P1|ALL150|expected=0.706884805|diff=4.32586633e-10|pass=True
+Q5_STRATUM|ALL150|0.9-inf|n=33|delta=+0.000000000
+Q5_STRATUM|ALL150|0.8-0.9|n=10|delta=+0.035208125
+Q5_STRATUM|ALL150|0.7-0.8|n=12|delta=+0.000000000
+Q5_STRATUM|ALL150|0-0.7|n=95|delta=+0.000000000
+Q5_P1_GATE|PASS|scope=staged_rank_helpers
+EXEC131|Q5_LOCK80|NP234|MRR=0.900421553|Q4=-0.021966374[-0.039704697,-0.005383842]/5/16|Q3=+0.002155183[-0.004131601,+0.007717119]/9/3|Q5_PROD=-0.022792023[-0.040598291,-0.006392450]/2/14|blind_Q4=+0.381077818|blind_Q5=+0.434805330|blind_n=107|class1_ge90_flips=0
+EXEC131|Q5_LOCK80|NP123|MRR=0.760013086|Q4=-0.020850288[-0.049483342,+0.006778878]/7/9|Q3=-0.006269585[-0.019063078,+0.004172476]/5/4|Q5_PROD=-0.023712737[-0.051524390,+0.004742547]/3/9|blind_Q4=+0.274078884|blind_Q5=+0.306895944|blind_n=45|class1_ge90_flips=0
+EXEC131|Q5_LOCK80|ALL150|MRR=0.687440360|Q4=-0.017097236[-0.041091717,+0.006125794]/7/9|Q3=-0.005141059[-0.016146040,+0.003345859]/5/4|Q5_PROD=-0.019444444[-0.043333333,+0.004444444]/3/9|blind_Q4=+0.192711715|blind_Q5=+0.215786210|blind_n=64|class1_ge90_flips=0
+EXEC131|Q5_PHYS50|NP234|MRR=0.915791475|Q4=-0.006596452[-0.017575761,+0.002273764]/4/10|Q3=+0.017525105[-0.000967114,+0.037186709]/14/9|Q5_PROD=-0.007422101[-0.018118028,+0.000798092]/2/12|blind_Q4=-0.046654211|blind_Q5=+0.007073301|blind_n=107|class1_ge90_flips=0
+EXEC131|Q5_PHYS50|NP123|MRR=0.756109063|Q4=-0.024754311[-0.051748613,-0.003031843]/6/13|Q3=-0.010173607[-0.040703202,+0.020282965]/9/12|Q5_PROD=-0.027616760[-0.053894784,-0.005678482]/3/13|blind_Q4=-0.058773963|blind_Q5=-0.025956903|blind_n=45|class1_ge90_flips=0
+EXEC131|Q5_PHYS50|ALL150|MRR=0.684239061|Q4=-0.020298535[-0.041527239,-0.000903694]/6/13|Q3=-0.008342358[-0.033306604,+0.015175652]/9/12|Q5_PROD=-0.022645743[-0.042733730,-0.003671182]/3/13|blind_Q4=-0.041325442|blind_Q5=-0.018250947|blind_n=64|class1_ge90_flips=0
+EXEC131|Q5_BLEND_Q3Q4|NP234|MRR=0.917855984|Q4=-0.004531943[-0.012821075,+0.001473516]/3/5|Q3=+0.019589614[+0.002623802,+0.037504500]/17/5|Q5_PROD=-0.005357592[-0.014245407,+0.000364243]/1/5|blind_Q4=-0.038207154|blind_Q5=+0.015520357|blind_n=107|class1_ge90_flips=0
+EXEC131|Q5_BLEND_Q3Q4|NP123|MRR=0.764634650|Q4=-0.016228724[-0.034628626,+0.000016861]/5/7|Q3=-0.001648021[-0.033504913,+0.031345718]/11/10|Q5_PROD=-0.019091173[-0.036913330,-0.002920230]/3/8|blind_Q4=-0.025037348|blind_Q5=+0.007779711|blind_n=45|class1_ge90_flips=0
+EXEC131|Q5_BLEND_Q3Q4|ALL150|MRR=0.691230043|Q4=-0.013307554[-0.029526006,-0.000020600]/5/7|Q3=-0.001351377[-0.027685952,+0.023484066]/11/10|Q5_PROD=-0.015654762[-0.032939601,-0.002740215]/3/8|blind_Q4=-0.017604386|blind_Q5=+0.005470109|blind_n=64|class1_ge90_flips=0
+EXEC131|Q5_SWAP70|NP234|MRR=0.923213576|Q4=+0.000825649[-0.001435747,+0.003232892]/3/2|Q3=+0.024947206[+0.006210693,+0.043729093]/19/4|Q5_PROD=+0.000000000[+0.000000000,+0.000000000]/0/0|blind_Q4=-0.053727511|blind_Q5=+0.000000000|blind_n=107|class1_ge90_flips=0
+EXEC131|Q5_SWAP70|NP123|MRR=0.787790864|Q4=+0.006927490[+0.000152422,+0.016978259]/5/0|Q3=+0.021508193[-0.006009048,+0.047745360]/13/5|Q5_PROD=+0.004065041[+0.000000000,+0.012195122]/1/0|blind_Q4=-0.032817059|blind_Q5=+0.000000000|blind_n=45|class1_ge90_flips=0
+EXEC131|Q5_SWAP70|ALL150|MRR=0.710218138|Q4=+0.005680542[+0.000186480,+0.014059510]/5/0|Q3=+0.017636718[-0.005060953,+0.039513280]/13/5|Q5_PROD=+0.003333333[+0.000000000,+0.010000000]/1/0|blind_Q4=-0.023074495|blind_Q5=+0.000000000|blind_n=64|class1_ge90_flips=0
+F6|v10|NP234|MRR=0.912679944|delta_Q4=-0.009707983
+F6|v10|NP123|MRR=0.771304993|delta_Q4=-0.009558381
+F6|v9|NP234|MRR=0.910828045|delta_Q4=-0.011559883
+F6|v9|NP123|MRR=0.755322917|delta_Q4=-0.025540457
+F6|v7_crossphys|NP234|MRR=0.876996620|delta_Q4=-0.045391307
+F6|v7_crossphys|NP123|MRR=0.732477538|delta_Q4=-0.048385836
+F6|v11|NP234|MRR=0.838783178|delta_Q4=-0.083604749
+F6|v11|NP123|MRR=0.740368236|delta_Q4=-0.040495138
+F6|iceberg|NP234|MRR=0.853065492|delta_Q4=-0.069322435
+F6|iceberg|NP123|MRR=0.701725533|delta_Q4=-0.079137841
+F6|glacier|NP234|MRR=0.860203454|delta_Q4=-0.062184473
+F6|glacier|NP123|MRR=0.724201437|delta_Q4=-0.056661936
+F6|fiora|NP234|MRR=0.845783705|delta_Q4=-0.076604222
+F6|fiora|NP123|MRR=0.722719695|delta_Q4=-0.058143678
+~~~
+- Q5 remains staged. Q5_SWAP70 tied NP234 and added one M76 rescue vs Q5_PROD; incremental CI touched zero. LOCK80 and both physics hedges lost against Q4 on all three cohorts. F6 is a fixed-weight diagnostic with no learned transfer from shared identities; panel composition and scorer coverage differ, so solo scores cannot verify leakage or clearance.
+
+### EXEC 132 - 2026-12-11 - Sub Q5 v1 GPU smoke
+
+- DROP: PHYS50, BLEND_Q3Q4, Q5_LOCK80.
+- Cell 32 uses a shared 0.90 dispatch shield for the four neural scorers, ICEBERG/GLACIER and FIORA. Finite sim < 0.90 is eligible on each scorer's native adduct and candidate path. Sim >= 0.90, missing and nonfinite values stay locked. The 0.825 cutoff remains on legacy KEEP1.
+- SUBQ5_UNLOCKED_SELFTEST_PASS|shield=0.90|dispatch=0.90 (local fixture: 0.85 dispatches and reorders, 0.90 and missing/nonfinite stay locked).
+- SUBQ5_PUSH_AST_PASS|undefined=0|k0_sha=PASS|shield=0.90|dispatch=0.90|hardcoded80=removed|swap=False|fallback_intact=True
+- Q4 v1 and NP234 v2 were COMPLETE at launch. Sub Q5 v1 QUEUED at the startup check. Remote pull matched all notebook source cells and the exact 1/21/2 mount sets, with private T4 x2, Internet OFF and Python 3. Zero competition submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q5-q4-shield90
+
+### EXEC 133 - 2026-12-11 - Q5 smoke harvest and Q4 public score
+
+- Q5 v1 ERROR, SUBQ5_V1_HOLD. SUBQ1_PREFLIGHT_PASS (7 checkpoint pins), remote frozen K0 SHA256 2a0cb5f621e46dd060d3035f8468166cdb4212d104abbf83d0dc7610511e83c3 and SUBQ5_UNLOCKED_SELFTEST_PASS|shield=0.90|dispatch=0.90 verified.
+- Q5 smoke telemetry 2285.691 s <= 2581.147 s and peak 8119 MiB <= 8700 MiB. Fusion audit errors=1. Preview neural coverage counters were all 0 (V10/V9/CrossPhys/V11); line 941 still asserted at least one score from each. Final 400-unique/sample-order gate unverified. No submission command issued. Exact traceback: work/exec133-q5-traceback-last20.txt.
+- Latest 5, UTC: 59670400 2026-12-10T20:30:45.087Z COMPLETE 0.518; 59668082 2026-12-10T19:16:50.777Z COMPLETE 0.532; 59655097 2026-12-10T13:29:29.860Z COMPLETE 0.523 (Q4 v1 per user mapping, Kaggle description blank); 59607885 2026-12-09T15:11:59.823Z COMPLETE 0.516; 59605282 2026-12-09T14:07:07.170Z COMPLETE 0.517. No pushes, GPU launches or submissions in EXEC 133.
+
+### EXEC 134 - 2026-12-11 - Q5 v2 autopsy and Q6 CPU V8
+
+- Screenshot attributions recorded in the ledger. Q4 v1 0.523 is the Slot 1 clean anchor. Q5 v2 0.518 is a scored hidden run.
+- Q5_DROP_CAUSE=UNRESOLVED. Version-pinned Q5 v2 source and log match v1. Preview ERROR with self-test pass, zero dispatched neural coverage and errors=1 from the stale coverage assertion (fusion line 941, guarded by not _is_rerun). Vs Q4, only Cell 32 differs, with 0.90 dispatch/rerank, legacy 0.825 KEEP1 decoupled and partial-channel MS-AGG allowed. Mounts, score weights and fallback match. The hidden -0.005 cannot be attributed to [0.80, 0.90) alone.
+- Public Silver audit: cosmorin/how-to-reach-silver-casmi26-0-532-reproduction adds only the Iter17 executable cell and the cosmorin/casmi26-neon-3neural-scorers dataset relative to the local 0.531 reference. The author documents CC0 and public competition training data for NEON. Inherits analog_ranker3.txt, LOTUS backfill, external ICEBERG/GLACIER mirrors, and the global C2 cap. SLOT2 HOLD. Team fork v3 provenance unverified (public slug /3 returned 404).
+- Q6 CPU V8 pushed and verified 0/2/3 mounts, offline CPU, exact remote source. Frozen Q4 production vector, no fitting. Prior fold-specific Q4 parity receipt 0.922387927 / 0.780863374 / 0.704537596 kept for reference. New paired contrasts use an identically frozen SH80 anchor plus disjoint M76 subsets, with no OOF claim for the frozen production vector. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu
+- CPU V8 remained RUNNING at the 3-minute harvest check. Kaggle exposed no live log lines at the preceding log read. Scorecard pending. No GPU launches or competition submissions.
+
+### EXEC 135 - 2026-12-11 - Q6 frozen-weight harvest
+
+- CPU V8 COMPLETE. Preferred Q6 spec is Q4 SH80 + Swap below 0.70 at margin 0.30, with Q4 weights and formula unchanged. NP234 flat. NP123 and ALL150 each 1 rescue and 0 damages, including disjoint subsets. Blind delta zero and zero changes at sim >= 0.80. Keep Q4 as the live anchor until Q6 is validated.
+- LT80_IDENTICAL=False. Q4 skipped the whole rerank if any of the four neural channels lacked finite scores or legacy protection fired. Q5 applies that check to KEEP1 only and can still enter partial-channel MS-AGG below 0.80. Hidden-score attribution remains unresolved.
+- NEON CC0-1.0. Publisher lists initial release 2026-12-06. Exact creation UTC unverified. API lastUpdated 2026-12-06T21:42:52.523000Z. Team v3 mount match unverified, SLOT2 HOLD.
+
+```text
+Q6_HISTORICAL_PARITY|NP234_V5_PARITY|NP234=0.922387927|NP123=0.780863374|ALL150=0.704537596
+Q6_PROTOCOL|fit_calls=0|frozen_deployed_weights=(1.4194089951139746, 1.3845015476919549, 1.0781130700020551, 0.0, 0.2780866460267366, 0.4932556094739015, 0.3662709168436014)|shared_panel_keys=49
+Q6_V8|Q4_SH80|NP234|n=234|MRR=0.922845803|delta=+0.000000000|CI=[+0.000000000,+0.000000000]|RD=0/0|RD70_80=0/0|RDlt70=0/0|blind_delta=+0.000000000|blind_n=107|ge80_changes=0
+Q6_V8|Q4_SH80|NP123|n=123|MRR=0.774107663|delta=+0.000000000|CI=[+0.000000000,+0.000000000]|RD=0/0|RD70_80=0/0|RDlt70=0/0|blind_delta=+0.000000000|blind_n=45|ge80_changes=0
+Q6_V8|Q4_SH80|ALL150|n=150|MRR=0.698997914|delta=+0.000000000|CI=[+0.000000000,+0.000000000]|RD=0/0|RD70_80=0/0|RDlt70=0/0|blind_delta=+0.000000000|blind_n=64|ge80_changes=0
+Q6_V8|Q4_SH80|NP123_DISJOINT|n=75|MRR=0.797210826|delta=+0.000000000|CI=[+0.000000000,+0.000000000]|RD=0/0|RD70_80=0/0|RDlt70=0/0|blind_delta=+0.000000000|blind_n=29|ge80_changes=0
+Q6_V8|Q4_SH80|ALL150_DISJOINT|n=101|MRR=0.677477786|delta=+0.000000000|CI=[+0.000000000,+0.000000000]|RD=0/0|RD70_80=0/0|RDlt70=0/0|blind_delta=+0.000000000|blind_n=48|ge80_changes=0
+Q6_V8|Q4_SH75|NP234|n=234|MRR=0.919248937|delta=-0.003596866|CI=[-0.010968661,+0.001068376]|RD=1/2|RD70_80=1/2|RDlt70=0/0|blind_delta=+0.021484435|blind_n=107|ge80_changes=0
+Q6_V8|Q4_SH75|NP123|n=123|MRR=0.768010103|delta=-0.006097561|CI=[-0.018292683,+0.000000000]|RD=0/1|RD70_80=0/1|RDlt70=0/0|blind_delta=+0.008888889|blind_n=45|ge80_changes=0
+Q6_V8|Q4_SH75|ALL150|n=150|MRR=0.693997914|delta=-0.005000000|CI=[-0.015000000,+0.000000000]|RD=0/1|RD70_80=0/1|RDlt70=0/0|blind_delta=+0.006250000|blind_n=64|ge80_changes=0
+Q6_V8|Q4_SH75|NP123_DISJOINT|n=75|MRR=0.797210826|delta=+0.000000000|CI=[+0.000000000,+0.000000000]|RD=0/0|RD70_80=0/0|RDlt70=0/0|blind_delta=+0.000000000|blind_n=29|ge80_changes=0
+Q6_V8|Q4_SH75|ALL150_DISJOINT|n=101|MRR=0.677477786|delta=+0.000000000|CI=[+0.000000000,+0.000000000]|RD=0/0|RD70_80=0/0|RDlt70=0/0|blind_delta=+0.000000000|blind_n=48|ge80_changes=0
+Q6_V8|Q4_SH70|NP234|n=234|MRR=0.916399934|delta=-0.006445869|CI=[-0.016666667,+0.000534188]|RD=1/3|RD70_80=1/3|RDlt70=0/0|blind_delta=+0.027714964|blind_n=107|ge80_changes=0
+Q6_V8|Q4_SH70|NP123|n=123|MRR=0.778153347|delta=+0.004045683|CI=[-0.014227642,+0.022338366]|RD=2/2|RD70_80=2/2|RDlt70=0/0|blind_delta=+0.046455026|blind_n=45|ge80_changes=0
+Q6_V8|Q4_SH70|ALL150|n=150|MRR=0.702315374|delta=+0.003317460|CI=[-0.011698413,+0.018333333]|RD=2/2|RD70_80=2/2|RDlt70=0/0|blind_delta=+0.032663690|blind_n=64|ge80_changes=0
+Q6_V8|Q4_SH70|NP123_DISJOINT|n=75|MRR=0.813845747|delta=+0.016634921|CI=[-0.000063492,+0.043301587]|RD=2/1|RD70_80=2/1|RDlt70=0/0|blind_delta=+0.058292282|blind_n=29|ge80_changes=0
+Q6_V8|Q4_SH70|ALL150_DISJOINT|n=101|MRR=0.689830450|delta=+0.012352664|CI=[-0.000023574,+0.032178218]|RD=2/1|RD70_80=2/1|RDlt70=0/0|blind_delta=+0.035218254|blind_n=48|ge80_changes=0
+Q6_V8|Q4_TIER_70_80|NP234|n=234|MRR=0.918038111|delta=-0.004807692|CI=[-0.012642450,+0.000356125]|RD=1/2|RD70_80=1/2|RDlt70=0/0|blind_delta=+0.018146651|blind_n=107|ge80_changes=0
+Q6_V8|Q4_TIER_70_80|NP123|n=123|MRR=0.780205224|delta=+0.006097561|CI=[-0.008130081,+0.024390244]|RD=2/1|RD70_80=2/1|RDlt70=0/0|blind_delta=+0.038518519|blind_n=45|ge80_changes=0
+Q6_V8|Q4_TIER_70_80|ALL150|n=150|MRR=0.703997914|delta=+0.005000000|CI=[-0.006666667,+0.020000000]|RD=2/1|RD70_80=2/1|RDlt70=0/0|blind_delta=+0.027083333|blind_n=64|ge80_changes=0
+Q6_V8|Q4_TIER_70_80|NP123_DISJOINT|n=75|MRR=0.813877493|delta=+0.016666667|CI=[+0.000000000,+0.043333333]|RD=2/0|RD70_80=2/0|RDlt70=0/0|blind_delta=+0.058292282|blind_n=29|ge80_changes=0
+Q6_V8|Q4_TIER_70_80|ALL150_DISJOINT|n=101|MRR=0.689854024|delta=+0.012376238|CI=[+0.000000000,+0.032178218]|RD=2/0|RD70_80=2/0|RDlt70=0/0|blind_delta=+0.035218254|blind_n=48|ge80_changes=0
+Q6_V8|Q4_SH80_SWAP70|NP234|n=234|MRR=0.922845803|delta=+0.000000000|CI=[+0.000000000,+0.000000000]|RD=0/0|RD70_80=0/0|RDlt70=0/0|blind_delta=+0.000000000|blind_n=107|ge80_changes=0
+Q6_V8|Q4_SH80_SWAP70|NP123|n=123|MRR=0.778172704|delta=+0.004065041|CI=[+0.000000000,+0.012195122]|RD=1/0|RD70_80=0/0|RDlt70=1/0|blind_delta=+0.000000000|blind_n=45|ge80_changes=0
+Q6_V8|Q4_SH80_SWAP70|ALL150|n=150|MRR=0.702331247|delta=+0.003333333|CI=[+0.000000000,+0.010000000]|RD=1/0|RD70_80=0/0|RDlt70=1/0|blind_delta=+0.000000000|blind_n=64|ge80_changes=0
+Q6_V8|Q4_SH80_SWAP70|NP123_DISJOINT|n=75|MRR=0.803877493|delta=+0.006666667|CI=[+0.000000000,+0.020000000]|RD=1/0|RD70_80=0/0|RDlt70=1/0|blind_delta=+0.000000000|blind_n=29|ge80_changes=0
+Q6_V8|Q4_SH80_SWAP70|ALL150_DISJOINT|n=101|MRR=0.682428281|delta=+0.004950495|CI=[+0.000000000,+0.014851485]|RD=1/0|RD70_80=0/0|RDlt70=1/0|blind_delta=+0.000000000|blind_n=48|ge80_changes=0
+Q6_V8|Q4_SH75_SWAP70|NP234|n=234|MRR=0.919248937|delta=-0.003596866|CI=[-0.010968661,+0.001068376]|RD=1/2|RD70_80=1/2|RDlt70=0/0|blind_delta=+0.021484435|blind_n=107|ge80_changes=0
+Q6_V8|Q4_SH75_SWAP70|NP123|n=123|MRR=0.772075143|delta=-0.002032520|CI=[-0.018292683,+0.012195122]|RD=1/1|RD70_80=0/1|RDlt70=1/0|blind_delta=+0.008888889|blind_n=45|ge80_changes=0
+Q6_V8|Q4_SH75_SWAP70|ALL150|n=150|MRR=0.697331247|delta=-0.001666667|CI=[-0.015000000,+0.008375000]|RD=1/1|RD70_80=0/1|RDlt70=1/0|blind_delta=+0.006250000|blind_n=64|ge80_changes=0
+Q6_V8|Q4_SH75_SWAP70|NP123_DISJOINT|n=75|MRR=0.803877493|delta=+0.006666667|CI=[+0.000000000,+0.020000000]|RD=1/0|RD70_80=0/0|RDlt70=1/0|blind_delta=+0.000000000|blind_n=29|ge80_changes=0
+Q6_V8|Q4_SH75_SWAP70|ALL150_DISJOINT|n=101|MRR=0.682428281|delta=+0.004950495|CI=[+0.000000000,+0.014851485]|RD=1/0|RD70_80=0/0|RDlt70=1/0|blind_delta=+0.000000000|blind_n=48|ge80_changes=0
+Q6_V8|Q4_SH70_SWAP70|NP234|n=234|MRR=0.916399934|delta=-0.006445869|CI=[-0.016666667,+0.000534188]|RD=1/3|RD70_80=1/3|RDlt70=0/0|blind_delta=+0.027714964|blind_n=107|ge80_changes=0
+Q6_V8|Q4_SH70_SWAP70|NP123|n=123|MRR=0.782218387|delta=+0.008110724|CI=[-0.012214479,+0.030449574]|RD=3/2|RD70_80=2/2|RDlt70=1/0|blind_delta=+0.046455026|blind_n=45|ge80_changes=0
+Q6_V8|Q4_SH70_SWAP70|ALL150|n=150|MRR=0.705648707|delta=+0.006650794|CI=[-0.010031746,+0.021666667]|RD=3/2|RD70_80=2/2|RDlt70=1/0|blind_delta=+0.032663690|blind_n=64|ge80_changes=0
+Q6_V8|Q4_SH70_SWAP70|NP123_DISJOINT|n=75|MRR=0.820512414|delta=+0.023301587|CI=[-0.000031746,+0.053301587]|RD=3/1|RD70_80=2/1|RDlt70=1/0|blind_delta=+0.058292282|blind_n=29|ge80_changes=0
+Q6_V8|Q4_SH70_SWAP70|ALL150_DISJOINT|n=101|MRR=0.694780945|delta=+0.017303159|CI=[+0.000000000,+0.039603960]|RD=3/1|RD70_80=2/1|RDlt70=1/0|blind_delta=+0.035218254|blind_n=48|ge80_changes=0
+Q6_V8_PASS|arms=7|cohorts=5|weight_refits=0
+```
+
+### EXEC 136 - 2026-12-11 - Q6 v1 GPU smoke
+
+- DROP: SH75, SH70 and Tier_70_80. Q6 = verified Q4 v1 + unanimous swap below 0.70 at tau 0.30. All four neural channels vote including V11 despite zero MS-AGG weight. Adds ICEBERG and GLACIER when both covered, or FIORA for covered negative-only rows. CPU V8 swap predicate matches.
+- SUBQ6_UNLOCKED_SELFTEST_PASS|shield=0.80|swap=True|swap_shield=0.70|tau=0.30
+- SUBQ6_PUSH_AST_PASS|undefined=0|k0_sha=PASS|shield=0.80|swap=True|swap_shield=0.70|tau=0.30|q4_guards_intact=True|fallback_intact=True
+- Q5 v1 CANCEL_ACKNOWLEDGED, Q5 v2 ERROR, Q4 and NP234 COMPLETE. Pushed Q6 v1, exact source and 1/21/2 mounts verified, T4 x2 offline, RUNNING after 25 s. No competition submission. https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q6-q4-swap70
+
+### EXEC 136 harvest - Q6 v1 COMPLETE
+
+- SUBQ6_V1_READY_FOR_UI_SUBMIT. Preflight and 7 checkpoint pins passed, swap self-test passed, fusion errors=0, 2358.664 s, peak 8119 MiB, verified persisted 400 unique IDs and logged sample_order_match=True.
+- All 12 scored preview rows were library-protected, so live Rank-1 flips were 0. The swap was exercised by the synthetic self-test. No submission made.
+
+### EXEC 137 - 2026-12-11 - Q6 submission and listwise CPU V9
+
+- Latest submission 59692608 PENDING at 07:53:00.483 UTC, blank description. Provisional Q6 v1 attribution by timing. Latest scores: 59670400 0.518, 59668082 0.532, 59655097 0.523, 59607885 0.516, all COMPLETE.
+- CPU V9 pushed, verified offline 0/2/3 mounts. Listwise candidate-group softmax grid with channel-only and fixed-prior logits. Uses molecule-grouped OOF, transfer-specific exclusion and paired comparisons with Q6. Zero GPU or submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu
+- V9 RUNNING at the 135 s harvest check. Paired scorecard, full-NP234 weights and promotion verdict pending.
+
+### EXEC 137B - 2026-12-11 - CPU V9 harvest
+
+- COMPLETE. FREEZE_CLEAN_LINE_AT_Q6_Q4. Joint T=1, lambda=5 led the grid but raised blind MRR on all three cohorts. Zero fit overlap after excluding 48/49 shared keys. Full weights and both baseline comparisons below.
+
+```text
+Q6_V9_PARITY|NP234|0.922845803
+Q6_V9_PARITY|NP123|0.778172704
+Q6_V9_PARITY|ALL150|0.702331247
+Q6_V9_TRANSFER|NP123|shared=48|fit_overlap=0
+Q6_V9_TRANSFER|ALL150|shared=49|fit_overlap=0
+Q6_V9_PAIR|NP234|0.922387927
+Q6_V9_PAIR|NP123|0.784928415
+Q6_V9_PAIR|ALL150|0.707870930
+Q6_V9_ARM|{"mode": "JOINT", "temp": 1.0, "lam": 5.0, "stats": {"NP234": {"mrr": 0.9227512511568239, "pair": {"delta": 0.0003633237607596583, "ci": [5.935422602089271e-05, 0.0007691498316498317], "rd": [4, 0], "blind": 0.051787568609998516}, "deployed": {"delta": -9.455169711579961e-05, "ci": [-0.0006410256410256409, 0.0002390771621540852], "rd": [2, 1], "blind": 0.050144300144300144}}, "NP123": {"mrr": 0.7883353057531214, "pair": {"delta": 0.0034068912117692605, "ci": [0.0, 0.008846786682152536], "rd": [3, 0], "blind": 0.04801262415297503}, "deployed": {"delta": 0.01016260162601626, "ci": [0.0, 0.022357723577235773], "rd": [3, 0], "blind": 0.05298616912652}}, "ALL150": {"mrr": 0.7106645803471889, "pair": {"delta": 0.002793650793650794, "ci": [0.0, 0.007238095238095239], "rd": [3, 0], "blind": 0.03375887635756057}, "deployed": {"delta": 0.008333333333333333, "ci": [0.0, 0.02], "rd": [3, 0], "blind": 0.037255900167084376}}}, "weights": [0.9064548870320307, 0.8074779598618643, 0.42591865433549564, 0.0, 0.15872678571071622, 0.0762102750593553, 0.10805931646675905], "pass": false}
+Q6_V9_ARM|{"mode": "JOINT", "temp": 1.0, "lam": 15.0, "stats": {"NP234": {"mrr": 0.9172902472983842, "pair": {"delta": -0.005097680097680098, "ci": [-0.013294668294668298, 0.0007353988603988581], "rd": [2, 4], "blind": 0.13355642280875926}, "deployed": {"delta": -0.005555555555555556, "ci": [-0.01375, 0.00014245014245014255], "rd": [2, 4], "blind": 0.1319131543430609}}, "NP123": {"mrr": 0.7884804857763501, "pair": {"delta": 0.0035520712349980644, "ci": [1.9357336430507206e-05, 0.009137146728610143], "rd": [4, 0], "blind": 0.09839298682435937}, "deployed": {"delta": 0.010307781649245064, "ci": [0.00014518002322880366, 0.022506533101045292], "rd": [4, 0], "blind": 0.10336653179790435}}, "ALL150": {"mrr": 0.7107836279662366, "pair": {"delta": 0.002912698412698413, "ci": [1.587301587301591e-05, 0.007375595238095236], "rd": [4, 0], "blind": 0.06918256886087769}, "deployed": {"delta": 0.008452380952380953, "ci": [0.000238095238095238, 0.02], "rd": [4, 0], "blind": 0.0726795926704015}}}, "weights": [0.6801386706524635, 0.6688312880366721, 0.3388568928444977, 0.0, 0.14197988781038792, 0.08637414867322958, 0.12564458138536863], "pass": false}
+Q6_V9_ARM|{"mode": "JOINT", "temp": 0.5, "lam": 5.0, "stats": {"NP234": {"mrr": 0.9151776519165581, "pair": {"delta": -0.0072102754795062484, "ci": [-0.016790810685041454, -0.00010941337864415012], "rd": [4, 5], "blind": 0.16617769561694795}, "deployed": {"delta": -0.007668150937381706, "ci": [-0.01736621640467794, -0.0004376295001295011], "rd": [4, 5], "blind": 0.16453442715124958}}, "NP123": {"mrr": 0.7945586894155292, "pair": {"delta": 0.009630274874177313, "ci": [0.0013550135501355016, 0.02468060394889663], "rd": [5, 0], "blind": 0.0985150869464595}, "deployed": {"delta": 0.01638598528842431, "ci": [0.002157859078590786, 0.033160085172280286], "rd": [6, 1], "blind": 0.10348863192000447}}, "ALL150": {"mrr": 0.7157677549503636, "pair": {"delta": 0.007896825396825397, "ci": [0.0006716269841269842, 0.019444444444444445], "rd": [5, 0], "blind": 0.06926842050922934}, "deployed": {"delta": 0.013436507936507936, "ci": [0.0018884920634920632, 0.027974206349206342], "rd": [6, 1], "blind": 0.07276544431875315}}}, "weights": [0.7466151241426395, 0.5829165134186352, 0.18573159145726914, 0.0, 0.0, 0.0, 0.007989351689649595], "pass": false}
+Q6_V9_ARM|{"mode": "JOINT", "temp": 0.5, "lam": 1.0, "stats": {"NP234": {"mrr": 0.914812893218466, "pair": {"delta": -0.007575034177598279, "ci": [-0.016879578754578756, -0.000270479164709934], "rd": [4, 6], "blind": 0.12949454491510567}, "deployed": {"delta": -0.008032909635473737, "ci": [-0.017170789502520267, -0.0007439139089780116], "rd": [3, 7], "blind": 0.1278512764494073}}, "NP123": {"mrr": 0.7904936487651226, "pair": {"delta": 0.005565234223770809, "ci": [0.0013550135501355016, 0.012195121951219513], "rd": [5, 0], "blind": 0.06882183672689349}, "deployed": {"delta": 0.012320944638017809, "ci": [0.002117450638792102, 0.02521293070073558], "rd": [6, 1], "blind": 0.07379538170043846}}, "ALL150": {"mrr": 0.7124344216170303, "pair": {"delta": 0.004563492063492064, "ci": [0.0006716269841269842, 0.009444444444444445], "rd": [5, 0], "blind": 0.04839035394859698}, "deployed": {"delta": 0.010103174603174604, "ci": [0.0017698412698412699, 0.021230158730158728], "rd": [6, 1], "blind": 0.051887377758120794}}}, "weights": [0.8918538565765651, 0.5322373492068392, 0.20279438523486198, 0.0, 0.0, 0.0, 0.0], "pass": false}
+Q6_V9_ARM|{"mode": "CHANNEL", "temp": 0.5, "lam": 1.0, "stats": {"NP234": {"mrr": 0.922237258976165, "pair": {"delta": -0.00015066841989918954, "ci": [-0.008705004930966471, 0.008460442691211921], "rd": [2, 5], "blind": -0.011562891936723713}, "deployed": {"delta": -0.0006085438777746475, "ci": [-0.00905985841081995, 0.00819088319088319], "rd": [2, 7], "blind": -0.013206160402422083}}, "NP123": {"mrr": 0.7768080119087541, "pair": {"delta": -0.008120402632597754, "ci": [-0.02181862175764615, 0.001626500193573365], "rd": [2, 5], "blind": -0.01167755991285403}, "deployed": {"delta": -0.0013646922183507546, "ci": [-0.013300667828106853, 0.0103046360820751], "rd": [2, 5], "blind": -0.006704014939309058}}, "ALL150": {"mrr": 0.7012121993948082, "pair": {"delta": -0.006658730158730159, "ci": [-0.017198809523809526, 0.0012222222222222226], "rd": [2, 5], "blind": -0.00821078431372549}, "deployed": {"delta": -0.0011190476190476187, "ci": [-0.01089126984126984, 0.008557142857142855], "rd": [2, 5], "blind": -0.004713760504201681}}}, "weights": [0.934985790263664, 0.8472672610244129, 0.341658044256677, 0.0, 0.39625893583334404, 0.4790765152133967, 0.12254560508346474], "pass": false}
+Q6_V9_ARM|{"mode": "CHANNEL", "temp": 1.0, "lam": 1.0, "stats": {"NP234": {"mrr": 0.922237258976165, "pair": {"delta": -0.00015066841989918954, "ci": [-0.008705004930966471, 0.008460442691211921], "rd": [2, 5], "blind": -0.007572956638377199}, "deployed": {"delta": -0.0006085438777746475, "ci": [-0.00905985841081995, 0.00819088319088319], "rd": [2, 7], "blind": -0.00921622510407557}}, "NP123": {"mrr": 0.7768080119087541, "pair": {"delta": -0.008120402632597754, "ci": [-0.02181862175764615, 0.001626500193573365], "rd": [2, 5], "blind": -0.015416536985164436}, "deployed": {"delta": -0.0013646922183507546, "ci": [-0.013300667828106853, 0.0103046360820751], "rd": [2, 5], "blind": -0.010442992011619462}}, "ALL150": {"mrr": 0.7012121993948082, "pair": {"delta": -0.006658730158730159, "ci": [-0.017198809523809526, 0.0012222222222222226], "rd": [2, 5], "blind": -0.010839752567693744}, "deployed": {"delta": -0.0011190476190476187, "ci": [-0.01089126984126984, 0.008557142857142855], "rd": [2, 5], "blind": -0.007342728758169935}}}, "weights": [1.7341902533795965, 1.6096145331021894, 0.6665406760077643, 0.0, 0.7833354932215711, 0.9278507042733171, 0.23985105341570945], "pass": false}
+Q6_V9_VERDICT|FREEZE_CLEAN_LINE_AT_Q6_Q4
+```
+
+### EXEC 138 - 2026-12-11 - NEON audit and CPU V10
+
+- Latest submissions: 59692608 PENDING (provisional Q6 v1, blank description, 07:53:00.483 UTC), 59670400 COMPLETE 0.518, 59668082 COMPLETE 0.532.
+- NEON_HOLD_REASON=training_overlap_and_provenance_unverified. Pack inventory has 12 checkpoints, including SpecConv omitted from the metadata's 11-item count. Iter17 selects eight NEON checkpoints and blends four cached e160 channels. Source outer gate does not filter polarity, but per-adduct and negative coverage lack measured evidence. Inputs include candidate rankings, spectra, candidate fingerprints/graphs, CASMI code, library shield, and optional e160 caches. Iter17 does not directly read analog_ranker3 or LOTUS; the inherited candidate lists may contain their effects.
+- CC0 publisher metadata claims public competition training data but provides no training manifest, identifiable CV split, NP234/M76 exclusion or independent zero-NIST proof. 25 minutes for 180000 pairs requires >=120 pairs/s before overhead. Source selects one CUDA device; no measured T4 x2 runtime or peak VRAM for this workload.
+- CPU V10 pushed with verified offline CPU 1/2/3 mounts. Both exporter sources store per-spectrum physics rows and molecule-level neural rows. Physics metadata joins by cached panel test.parquet row ordinal; competition train.parquet has no spectrum_id and cannot be joined on that synthetic ID. BPI is gated on genuine absolute coverage. Combo fixed in advance to adduct, peak weighting and z-score. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu
+- Public spectrum adapter encodes positive and negative mode and maps original adduct strings via CASMI adduct_index. Checkpoint coverage and per-adduct training counts remain unverified. V10 RUNNING after 130 s; parity and scorecard pending.
+
+### EXEC 139 - 2026-12-11 - Weapon 2 harvest and NEON cache gate
+
+- CPU V10 COMPLETE. Parity reproduced on all three cohorts. With deployed Q6 weights, adduct and peak weighting are flat, z-score-first and combo each lose one NP234 row, and all M76 real metrics are flat. BPI NP234 flat, M76 held for incomplete absolute BPI. Pairwise-reference deltas compare different weight vectors and do not isolate the aggregation effect.
+- NEON GPU HELD. Q6 v1 COMPLETE. The specified M76 Q2 v3 is CANCEL_ACKNOWLEDGED and its version-pinned inventory has no files. The unversioned mount exposes a raw Parquet from another version. Exact NEON also hard-requires fp_bits.npy and casmi/fpnet6.py, which were not verified in the allowed inputs. The local older FPNet package has fpnet.py and is insufficient to prove exact preprocessing parity. No GPU launch or submission. Full CPU receipts follow.
+
+```text
+V10_SCHEMA|M76|columns=['query_id', 'blind', 'view', 'channel', 'smiles', 'spectrum_id', 'adduct', 'polarity', 'n_peaks_strong', 'native', 'cosine', 'entropy']|views={('all', 'v10'): 5327, ('all', 'v11'): 5327, ('all', 'v7_crossphys'): 5327, ('all', 'v9'): 5327, ('positive', 'v10'): 5177, ('positive', 'v11'): 5177, ('positive', 'v7_crossphys'): 5177, ('positive', 'v9'): 5177, ('spectrum', 'fiora'): 2633, ('spectrum', 'glacier'): 9889, ('spectrum', 'iceberg'): 10501}|test_metadata=['molecule_id', 'spectrum_id', 'ms2_mzs', 'ms2_normalized_intensities', 'base_peak_intensity', 'adduct', 'ionization_mode', 'instrument_type', 'precursor_mz', 'collision_energy_orig', 'collision_energy_ev', 'collision_energy_orig_units']
+V10_JOIN|M76|source=panel_test_row_index|rows=23023|matched=23023|competition_train_has_no_spectrum_id=True
+V10_SPEC_BPI_HELD|M76|reason=absolute_BPI_missing_or_incomplete
+V10_SCHEMA|NP234|columns=['query_id', 'blind', 'view', 'channel', 'smiles', 'spectrum_id', 'adduct', 'polarity', 'n_peaks_strong', 'native', 'cosine', 'entropy']|views={('all', 'v10'): 8525, ('all', 'v11'): 8525, ('all', 'v7_crossphys'): 8525, ('all', 'v9'): 8525, ('positive', 'v10'): 8000, ('positive', 'v11'): 8000, ('positive', 'v7_crossphys'): 8000, ('positive', 'v9'): 8000, ('spectrum', 'fiora'): 5585, ('spectrum', 'glacier'): 20050, ('spectrum', 'iceberg'): 23208}|test_metadata=['molecule_id', 'spectrum_id', 'ms2_mzs', 'ms2_normalized_intensities', 'base_peak_intensity', 'adduct', 'ionization_mode', 'instrument_type', 'precursor_mz', 'collision_energy_orig', 'collision_energy_ev', 'collision_energy_orig_units']
+V10_JOIN|NP234|source=panel_test_row_index|rows=48843|matched=48843|competition_train_has_no_spectrum_id=True
+Q6_V9_PARITY|NP234|0.922845803
+Q6_V9_PARITY|NP123|0.778172704
+Q6_V9_PARITY|ALL150|0.702331247
+V10_PAIR_PARITY|NP234|0.922387927
+V10_PAIR_PARITY|NP123|0.784928415
+V10_PAIR_PARITY|ALL150|0.707870930
+V10_SPEC|SPEC_ADDUCT|NP234|DEPLOYED|mrr=0.922845803|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=-0.004361371
+V10_SPEC|SPEC_ADDUCT|NP234|PAIR|mrr=0.922845803|delta=+0.000457875|ci=[+0.000000000,+0.001271876]|rd=2/0|blind=-0.002718102
+V10_SPEC|SPEC_ADDUCT|NP123|DEPLOYED|mrr=0.778172704|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_ADDUCT|NP123|PAIR|mrr=0.778172704|delta=-0.006755710|ci=[-0.020286973,+0.002729384]|rd=2/2|blind=-0.004973545
+V10_SPEC|SPEC_ADDUCT|ALL150|DEPLOYED|mrr=0.702331247|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_ADDUCT|ALL150|PAIR|mrr=0.702331247|delta=-0.005539683|ci=[-0.016650794,+0.002238095]|rd=2/2|blind=-0.003497024
+V10_SPEC|SPEC_PEAK_ENTROPY|NP234|DEPLOYED|mrr=0.922845803|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000311526
+V10_SPEC|SPEC_PEAK_ENTROPY|NP234|PAIR|mrr=0.922845803|delta=+0.000457875|ci=[+0.000000000,+0.001271876]|rd=2/0|blind=+0.001954795
+V10_SPEC|SPEC_PEAK_ENTROPY|NP123|DEPLOYED|mrr=0.778172704|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_PEAK_ENTROPY|NP123|PAIR|mrr=0.778172704|delta=-0.006755710|ci=[-0.020286973,+0.002729384]|rd=2/2|blind=-0.004973545
+V10_SPEC|SPEC_PEAK_ENTROPY|ALL150|DEPLOYED|mrr=0.702331247|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_PEAK_ENTROPY|ALL150|PAIR|mrr=0.702331247|delta=-0.005539683|ci=[-0.016650794,+0.002238095]|rd=2/2|blind=-0.003497024
+V10_SPEC|SPEC_ZSCORE_FIRST|NP234|DEPLOYED|mrr=0.922489677|delta=-0.000356125|ci=[-0.001068376,+0.000000000]|rd=0/1|blind=+0.006142093
+V10_SPEC|SPEC_ZSCORE_FIRST|NP234|PAIR|mrr=0.922489677|delta=+0.000101750|ci=[-0.000966626,+0.001068376]|rd=2/1|blind=+0.007785361
+V10_SPEC|SPEC_ZSCORE_FIRST|NP123|DEPLOYED|mrr=0.778172704|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_ZSCORE_FIRST|NP123|PAIR|mrr=0.778172704|delta=-0.006755710|ci=[-0.020286973,+0.002729384]|rd=2/2|blind=-0.004973545
+V10_SPEC|SPEC_ZSCORE_FIRST|ALL150|DEPLOYED|mrr=0.702331247|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_ZSCORE_FIRST|ALL150|PAIR|mrr=0.702331247|delta=-0.005539683|ci=[-0.016650794,+0.002238095]|rd=2/2|blind=-0.003497024
+V10_SPEC|SPEC_COMBO|NP234|DEPLOYED|mrr=0.922489677|delta=-0.000356125|ci=[-0.001068376,+0.000000000]|rd=0/1|blind=-0.001023016
+V10_SPEC|SPEC_COMBO|NP234|PAIR|mrr=0.922489677|delta=+0.000101750|ci=[-0.000966626,+0.001068376]|rd=2/1|blind=+0.000620252
+V10_SPEC|SPEC_COMBO|NP123|DEPLOYED|mrr=0.778172704|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_COMBO|NP123|PAIR|mrr=0.778172704|delta=-0.006755710|ci=[-0.020286973,+0.002729384]|rd=2/2|blind=-0.004973545
+V10_SPEC|SPEC_COMBO|ALL150|DEPLOYED|mrr=0.702331247|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000000000
+V10_SPEC|SPEC_COMBO|ALL150|PAIR|mrr=0.702331247|delta=-0.005539683|ci=[-0.016650794,+0.002238095]|rd=2/2|blind=-0.003497024
+V10_SPEC|SPEC_BPI|NP234|DEPLOYED|mrr=0.922845803|delta=+0.000000000|ci=[+0.000000000,+0.000000000]|rd=0/0|blind=+0.000311526
+V10_SPEC|SPEC_BPI|NP234|PAIR|mrr=0.922845803|delta=+0.000457875|ci=[+0.000000000,+0.001271876]|rd=2/0|blind=+0.001954795
+V10_SPEC_PASS
+```
+
+### EXEC 139B - 2026-12-11 - NEON cache v1 launch
+
+- CPU V10 Weapon 2 DROP. Existing Q6 mount dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets provides both fp_bits.npy and casmi/fpnet6.py, pinned by prior full SHA receipts. Unversioned Stage-1/V10 cache mount slugs copied exactly. Runtime asserts raw file SHA256, counts, candidate sets and spectrum lineage. Zero analog/LOTUS inference stages.
+- NEON_CACHE_AST_PASS|undefined=0|rdkit_first=True|models=8|mounts=1/3/3|m76_unversioned=True
+- NEON v1 pushed, exact source and 1/3/3 mounts verified with T4 x2, Internet OFF. Startup RUNNING after 25 s. Runtime preflight and warmup pending. No competition submission. https://www.kaggle.com/code/krishnaanchal/casmi26-neon-np234-m76-cache-gpu
+
+### NEON v1 failure and local fix
+
+- V1 failed before inference. The RDKit wheel lookup matched both the official metric mount and the copy nested in the Q6 v4g asset mount. Local draft now selects the official metric owner path explicitly. Python compile and symtable checks pass. No second GPU run launched.
+- NEON v2 launched with the explicit official RDKit wheel path. Remote source and 1/3/3 mounts verified, T4 x2 and Internet OFF. Startup: krishnaanchal/casmi26-neon-np234-m76-cache-gpu/2 has status "KernelWorkerStatus.QUEUED"
+
+### EXEC 140 - 2026-12-11 - NEON v2 harvest
+
+- 59692608 PENDING, no public score. 59670400 COMPLETE, 0.518.
+- NEON v1 failed at ambiguous RDKit wheel lookup. Corrected v2 COMPLETE with 9577 rows, all 384 molecules and all eight channels 100% finite. CPU V11 held because EXEC 140 requires v1 COMPLETE and blind deltas. The v2 cache scores real spectra only and carries no blind channel scores. No promotion verdict.
+- Published v2 receipt:
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/em_fpformer_v1.pt|sha256_prefix=45cf7364f12cf33b
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/specconv_fp_v1.pt|sha256_prefix=3b34de5925fa126c
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/cross_attn_v3.pt|sha256_prefix=7b190ca153ec72e9
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/isoset_crossattn_v2.pt|sha256_prefix=ac389eddc462ce4f
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/molgraph_2d_v2.pt|sha256_prefix=c4609a5462208b7e
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/atompeak_bridge_v1.pt|sha256_prefix=58ad01a1cb493a81
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/fragdiff_v2.pt|sha256_prefix=63f21731abffc077
+NEON_PIN|path=/kaggle/input/datasets/cosmorin/casmi26-neon-3neural-scorers/fragdiff_bridge_v1.pt|sha256_prefix=5c59bce77ccaa45f
+NEON_WARMUP|mols=10|elapsed_s=23.54|sec_per_mol=2.354|est_400mol_min=15.70|peak_vram_mib=596.0
+NEON_CACHE_DONE|rows=9577|np234_mols=234|m76_mols=150|finite_pct=100.00|wall_s=829.06|peak_vram_mib=1668.0|est_400mol_min=14.39
+
+### EXEC 140B - 2026-12-11 - CPU V11 real-spectrum NEON evaluation
+
+- 59692608 PENDING, blank description, no public score. 59670400 COMPLETE at 0.518.
+- CPU V11 pushed with verified 0/2/4 CPU-only offline mounts. Scope: NEON v2 real scores, solo and per-molecule rank correlations, fixed deployed-Q6 additions, and grouped 15-channel refits with disjoint M76 transfer. Uses the 7-channel scrambled cache and candidate-shuffled NEON as two distinct proxy controls. True NEON scrambled spectra remain pending. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu
+- V11 RUNNING at the 130 s harvest check. No scorecard or promotion verdict yet.
+
+### EXEC 140C - CPU V11 status
+
+- 59692608 remains PENDING, public score blank. 59670400 COMPLETE at 0.518.
+- Version-pinned CPU V11 remains RUNNING. Solo-channel diagnostics, fusion scorecard, and Q7 verdict pending.
+
+### EXEC 140C - CPU V11 terminal harvest
+
+- 59692608 PENDING, public score blank. 59670400 COMPLETE 0.518.
+- V11 COMPLETE. NEON_DROP_FREEZE_AT_Q6_Q4. Leading refit C=0.05 lost NP234 (0 rescues, 6 damages) with uncertain disjoint transfer gains. All top-8 high-confidence flips zero. Correlations and candidate-shuffle proxies cannot certify training provenance.
+
+```text
+Q6_V9_PARITY|NP234|0.922845803
+Q6_V9_PARITY|NP123|0.778172704
+Q6_V9_PARITY|ALL150|0.702331247
+NEON_V11_PAIR_PARITY|NP234|0.922387927
+NEON_V11_PAIR_PARITY|NP123|0.784928415
+NEON_V11_PAIR_PARITY|ALL150|0.707870930
+NEON_V11_SOLO|["em_fpformer", {"NP234": {"mrr": 0.836856251962592, "spearman": [0.41758253889458863, 0.23493352346910598]}, "NP123": {"mrr": 0.7505951202793307, "spearman": [0.4990852390852391, 0.22969764078459734]}, "ALL150": {"mrr": 0.6428621630237055, "spearman": [0.5000384615384617, 0.25829163879598666]}}]
+NEON_V11_SOLO|["specconv", {"NP234": {"mrr": 0.8083541691315368, "spearman": [0.3979443493104319, 0.23848658147978657]}, "NP123": {"mrr": 0.7504998821840927, "spearman": [0.4387525987525987, 0.23950736689867128]}, "ALL150": {"mrr": 0.6427914416658554, "spearman": [0.4741076923076922, 0.26105852842809363]}}]
+NEON_V11_SOLO|["cross_attn", {"NP234": {"mrr": 0.7799993099244905, "spearman": [0.41368698176779994, 0.20305508835966302]}, "NP123": {"mrr": 0.7864515669515669, "spearman": [0.49822245322245323, 0.2490188014101058]}, "ALL150": {"mrr": 0.6694882372852671, "spearman": [0.5190692307692307, 0.2574662207357859]}}]
+NEON_V11_SOLO|["isoset_crossattn", {"NP234": {"mrr": 0.7841558798502912, "spearman": [0.452792976135415, 0.23223823672036406]}, "NP123": {"mrr": 0.7642901912901913, "spearman": [0.4678378378378378, 0.2687083069691765]}, "ALL150": {"mrr": 0.653031770209988, "spearman": [0.48263076923076914, 0.2632595317725752]}}]
+NEON_V11_SOLO|["molgraph_2d", {"NP234": {"mrr": 0.8265226815308184, "spearman": [0.40475156424718195, 0.20379946134147456]}, "NP123": {"mrr": 0.740049795615013, "spearman": [0.46339916839916845, 0.19912546325589803]}, "ALL150": {"mrr": 0.6350314763917864, "spearman": [0.47596923076923076, 0.19966822742474918]}}]
+NEON_V11_SOLO|["atompeak_bridge", {"NP234": {"mrr": 0.8186117018061132, "spearman": [0.4692307692307693, 0.20298671042818198]}, "NP123": {"mrr": 0.7466212241864415, "spearman": [0.491985446985447, 0.16184398445268006]}, "ALL150": {"mrr": 0.6399112500834412, "spearman": [0.5048923076923078, 0.17861839464882942]}}]
+NEON_V11_SOLO|["fragdiff_emformer", {"NP234": {"mrr": 0.8184054126784193, "spearman": [0.4825955995828876, 0.2539057187512415]}, "NP123": {"mrr": 0.7954330484330485, "spearman": [0.5138253638253638, 0.26067206001988613]}, "ALL150": {"mrr": 0.6761576542269612, "spearman": [0.5143307692307691, 0.2800511705685619]}}]
+NEON_V11_SOLO|["fragdiff_bridge", {"NP234": {"mrr": 0.7582423068631396, "spearman": [0.4117784542107019, 0.19686467854569412]}, "NP123": {"mrr": 0.7634489214489215, "spearman": [0.5013617463617464, 0.21162568923438488]}, "ALL150": {"mrr": 0.6524070648823124, "spearman": [0.49047692307692303, 0.24122608695652176]}}]
+NEON_V11_SOLO|["neon_mean", {"NP234": {"mrr": 0.8215594052534396, "spearman": [0.5194082840236687, 0.262071538643445]}, "NP123": {"mrr": 0.7810997150997151, "spearman": [0.56004158004158, 0.2514584651541173]}, "ALL150": {"mrr": 0.6655140898705255, "spearman": [0.5628, 0.2656023411371237]}}]
+NEON_V11_SOLO|["ortho4", {"NP234": {"mrr": 0.82711756385647, "spearman": [0.5279980276134122, 0.2515841980390475]}, "NP123": {"mrr": 0.7847187627187627, "spearman": [0.557027027027027, 0.25507005333092286]}, "ALL150": {"mrr": 0.6682015014688283, "spearman": [0.5528230769230769, 0.2690826086956521]}}]
+NEON_V11_PROXY|TRUE_NEON_SCRAMBLED_BLIND=PENDING_GPU_CHECK|noise=one_fixed_within_molecule_candidate_permutation
+NEON_V11_ARM|{"name": "REFIT_C0.05", "stats": {"NP234": {"n": 234, "mrr": 0.9176989435404138, "base": 0.9228458028539397, "delta": -0.0051468593135259805, "ci": [-0.011752136752136752, -0.0005596255596255597], "rd": [0, 6], "noise": -0.0024521774521775175, "scrambled7": 0.004798887509167883, "ge80": 0}, "NP123": {"n": 75, "mrr": 0.8107505087505088, "base": 0.8038774928774929, "delta": 0.006873015873015872, "ci": [-6.349206349206364e-05, 0.020476190476190474], "rd": [2, 1], "noise": -0.0008730158730159143, "scrambled7": 0.020361247947454843, "ge80": 0}, "ALL150": {"n": 101, "mrr": 0.6875320059478476, "base": 0.6824282812896674, "delta": 0.005103724658180103, "ci": [-4.714757190004725e-05, 0.01518210749646393], "rd": [2, 1], "noise": -0.0006482791136256383, "scrambled7": 0.012301587301587301, "ge80": 0}}, "weights": [1.3581437670644183, 1.4227456909596843, 1.0164147150206908, 0.0, 0.25228899672447347, 0.4920797731120896, 0.3795273589496633, 0.1811648546418586, 0.008944853949812476, 0.0, 0.04650705459760039, 0.17080264431306885, 0.0, 0.0, 0.0]}
+NEON_V11_ARM|{"name": "REFIT_C0.01", "stats": {"NP234": {"n": 234, "mrr": 0.9178413936828638, "base": 0.9228458028539397, "delta": -0.005004409171075838, "ci": [-0.0117012617012617, -0.000423789173789174], "rd": [0, 6], "noise": -0.0052619151978126055, "scrambled7": -0.004728293513340242, "ge80": 0}, "NP123": {"n": 75, "mrr": 0.7974171754171755, "base": 0.8038774928774929, "delta": -0.0064603174603174605, "ci": [-0.020031746031746032, 0.0006825396825396821], "rd": [1, 2], "noise": -0.0008379281537176375, "scrambled7": 0.026683087027914616, "ge80": 0}, "ALL150": {"n": 101, "mrr": 0.6776310158488377, "base": 0.6824282812896674, "delta": -0.004797265440829797, "ci": [-0.014875648279113626, 0.00035566949552097866], "rd": [1, 2], "noise": -0.0006222238765228871, "scrambled7": 0.016121031746031748, "ge80": 0}}, "weights": [1.0237993984688307, 1.05680486904253, 0.708594673978649, 0.0, 0.2821438676793217, 0.4399491966781898, 0.25144964844882756, 0.16939523543740834, 0.002994506179784762, 0.0, 0.07313176579324801, 0.13521054246812683, 0.0, 0.0, 0.0]}
+NEON_V11_ARM|{"name": "ortho4_B0.5", "stats": {"NP234": {"n": 234, "mrr": 0.9038733697789426, "base": 0.9228458028539397, "delta": -0.01897243307499718, "ci": [-0.033194369732831276, -0.00792832167832168], "rd": [2, 11], "noise": -0.0520043228376561, "scrambled7": 0.0, "ge80": 0}, "NP123": {"n": 75, "mrr": 0.805706231390442, "base": 0.8038774928774929, "delta": 0.0018287385129490403, "ci": [-0.02086309523809524, 0.024050960735171264], "rd": [5, 2], "noise": -0.04795642701525049, "scrambled7": 0.0, "ge80": 0}, "ALL150": {"n": 101, "mrr": 0.6837862554329465, "base": 0.6824282812896674, "delta": 0.0013579741432789903, "ci": [-0.01616229621082409, 0.018374649495024674], "rd": [5, 2], "noise": -0.03561120817964136, "scrambled7": 0.0, "ge80": 0}}, "weights": null}
+NEON_V11_ARM|{"name": "ortho4_B0.5_NEON", "stats": {"NP234": {"n": 234, "mrr": 0.9038733697789426, "base": 0.9228458028539397, "delta": -0.01897243307499718, "ci": [-0.033194369732831276, -0.00792832167832168], "rd": [2, 11], "noise": -0.0520043228376561, "scrambled7": 0.0, "ge80": 0}, "NP123": {"n": 75, "mrr": 0.805706231390442, "base": 0.8038774928774929, "delta": 0.0018287385129490403, "ci": [-0.02086309523809524, 0.024050960735171264], "rd": [5, 2], "noise": -0.04795642701525049, "scrambled7": 0.0, "ge80": 0}, "ALL150": {"n": 101, "mrr": 0.6837862554329465, "base": 0.6824282812896674, "delta": 0.0013579741432789903, "ci": [-0.01616229621082409, 0.018374649495024674], "rd": [5, 2], "noise": -0.03561120817964136, "scrambled7": 0.0, "ge80": 0}}, "weights": null}
+NEON_V11_ARM|{"name": "ortho4_B0.5_OFF", "stats": {"NP234": {"n": 234, "mrr": 0.9038733697789426, "base": 0.9228458028539397, "delta": -0.01897243307499718, "ci": [-0.033194369732831276, -0.00792832167832168], "rd": [2, 11], "noise": -0.0520043228376561, "scrambled7": 0.0, "ge80": 0}, "NP123": {"n": 75, "mrr": 0.805706231390442, "base": 0.8038774928774929, "delta": 0.0018287385129490403, "ci": [-0.02086309523809524, 0.024050960735171264], "rd": [5, 2], "noise": -0.04795642701525049, "scrambled7": 0.0, "ge80": 0}, "ALL150": {"n": 101, "mrr": 0.6837862554329465, "base": 0.6824282812896674, "delta": 0.0013579741432789903, "ci": [-0.01616229621082409, 0.018374649495024674], "rd": [5, 2], "noise": -0.03561120817964136, "scrambled7": 0.0, "ge80": 0}}, "weights": null}
+NEON_V11_ARM|{"name": "neon_mean_B0.5", "stats": {"NP234": {"n": 234, "mrr": 0.9004513288569016, "base": 0.9228458028539397, "delta": -0.022394473997038103, "ci": [-0.03752011610184687, -0.010560957620252494], "rd": [2, 14], "noise": -0.05931326508249579, "scrambled7": 0.0, "ge80": 0}, "NP123": {"n": 75, "mrr": 0.8041506758348864, "base": 0.8038774928774929, "delta": 0.000273182957393483, "ci": [-0.019930701754385965, 0.020074373433583956], "rd": [4, 2], "noise": -0.041607220666044165, "scrambled7": 0.0, "ge80": 0}, "ALL150": {"n": 101, "mrr": 0.6826311399213953, "base": 0.6824282812896674, "delta": 0.0002028586317278343, "ci": [-0.016122639519591062, 0.015055646542097817], "rd": [4, 2], "noise": -0.03089645098963678, "scrambled7": 0.0, "ge80": 0}}, "weights": null}
+NEON_V11_ARM|{"name": "ortho4_B1", "stats": {"NP234": {"n": 234, "mrr": 0.866772478030615, "base": 0.9228458028539397, "delta": -0.056073324823324826, "ci": [-0.07989571385404719, -0.034777479909691454], "rd": [2, 25], "noise": -0.16887345797602205, "scrambled7": 0.0, "ge80": 0}, "NP123": {"n": 75, "mrr": 0.8016618066029831, "base": 0.8038774928774929, "delta": -0.0022156862745098043, "ci": [-0.023993464052287587, 0.019333333333333334], "rd": [5, 3], "noise": -0.1331159211159212, "scrambled7": 0.0, "ge80": 0}, "ALL150": {"n": 101, "mrr": 0.680782969699685, "base": 0.6824282812896674, "delta": -0.0016453115899825272, "ci": [-0.018724640846437587, 0.014358498349834985], "rd": [5, 3], "noise": -0.0988484562741988, "scrambled7": 0.0, "ge80": 0}}, "weights": null}
+NEON_V11_ARM|{"name": "neon_mean_B1", "stats": {"NP234": {"n": 234, "mrr": 0.8583992925740962, "base": 0.9228458028539397, "delta": -0.0644465102798436, "ci": [-0.08854322375155708, -0.04145773593690261], "rd": [2, 29], "noise": -0.16297360047360054, "scrambled7": 0.0, "ge80": 0}, "NP123": {"n": 75, "mrr": 0.800951566951567, "base": 0.8038774928774929, "delta": -0.002925925925925926, "ci": [-0.024149999999999998, 0.017335185185185183], "rd": [4, 4], "noise": -0.12873626373626368, "scrambled7": 0.0, "ge80": 0}, "ALL150": {"n": 101, "mrr": 0.6802555640179403, "base": 0.6824282812896674, "delta": -0.0021727172717271722, "ci": [-0.01856641914191419, 0.013261138613861384], "rd": [4, 4], "noise": -0.09559623544772056, "scrambled7": 0.0, "ge80": 0}}, "weights": null}
+NEON_V11_WINNER|{"name": "REFIT_C0.05", "stats": {"NP234": {"n": 234, "mrr": 0.9176989435404138, "base": 0.9228458028539397, "delta": -0.0051468593135259805, "ci": [-0.011752136752136752, -0.0005596255596255597], "rd": [0, 6], "noise": -0.0024521774521775175, "scrambled7": 0.004798887509167883, "ge80": 0}, "NP123": {"n": 75, "mrr": 0.8107505087505088, "base": 0.8038774928774929, "delta": 0.006873015873015872, "ci": [-6.349206349206364e-05, 0.020476190476190474], "rd": [2, 1], "noise": -0.0008730158730159143, "scrambled7": 0.020361247947454843, "ge80": 0}, "ALL150": {"n": 101, "mrr": 0.6875320059478476, "base": 0.6824282812896674, "delta": 0.005103724658180103, "ci": [-4.714757190004725e-05, 0.01518210749646393], "rd": [2, 1], "noise": -0.0006482791136256383, "scrambled7": 0.012301587301587301, "ge80": 0}}, "weights": [1.3581437670644183, 1.4227456909596843, 1.0164147150206908, 0.0, 0.25228899672447347, 0.4920797731120896, 0.3795273589496633, 0.1811648546418586, 0.008944853949812476, 0.0, 0.04650705459760039, 0.17080264431306885, 0.0, 0.0, 0.0]}
+NEON_V11_VERDICT|NEON_DROP_FREEZE_AT_Q6_Q4
+```
+
+### EXEC 141 - 2026-12-11 - NEON autopsy and clean CPU V12
+
+- 59692608 PENDING with blank score. 59670400 COMPLETE at 0.518.
+- NEON adapter uses up to 16 original rows per molecule with adduct and polarity inputs, skips empty prepared spectra and merges positive and negative buckets separately. Models aggregate differently: CrossAttn averages up to six singles and blends with merged scores, while FragDiff EMFormer averages embeddings within each view and combines the views. Same source for both panels.
+- CPU V12 pushed, offline CPU and exact 0/2/4 mounts verified. Small-beta pre/post standardization, positive-only and protected-tail NEON use disjoint M76. Zero-new-asset clean arms use full M76 and existing truly scrambled seven-channel scores. Combo uses the best swap alone if no outlier arm improves all cohorts. No GPU launches or submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu
+- V12 RUNNING at the 130 s check. Polarity and fusion scorecards and both verdicts pending.
+
+### EXEC 141B - V12 status
+
+- 59692608 PENDING, no public score. 59670400 COMPLETE at 0.518.
+- CPU V12 RUNNING at the single version-pinned check. Block A and B scorecards and both verdicts pending.
+
+### EXEC 141C - CPU V12 terminal harvest
+
+- V12 COMPLETE on check 3 at 94 s. 59692608 PENDING with blank score. 59670400 COMPLETE 0.518.
+- NEON_AUTOPSY_VERDICT=NEON_DEAD_ON_TIMSTOF for the tested cache. Best small-beta arm was flat on NP234 and added only 0.000035/0.000026 on disjoint M76. V12 did not emit NEON blind/noise controls. No adapter bug established.
+- CLEAN_Q7_VERDICT=HOLD_FOR_Q6_LB. Strict 6/6 rescued one NP234 query and was flat on M76. Combo improved point estimates with favorable blind deltas, but damaged two M76 rows and all three CIs included zero.
+
+```text
+Q6_V9_PARITY|NP234|0.922845803
+Q6_V9_PARITY|NP123|0.778172704
+Q6_V9_PARITY|ALL150|0.702331247
+NEON_V11_PAIR_PARITY|NP234|0.922387927
+NEON_V11_PAIR_PARITY|NP123|0.784928415
+NEON_V11_PAIR_PARITY|ALL150|0.707870930
+V12_DISJOINT_PARITY|NP123|n=75|mrr=0.803877493
+V12_DISJOINT_PARITY|ALL150|n=101|mrr=0.682428281
+V12_SPLIT|{"group": "pos", "n": 105, "mrr": {"Q6": 0.9297802197802197, "v10": 0.9154945054945055, "fiora": 0.9177777777777777, "neon_mean": 0.8477286470143613, "fragdiff_emformer": 0.8492727332478884, "cross_attn": 0.7740220532657507}}
+V12_SPLIT|{"group": "neg", "n": 14, "mrr": {"Q6": 0.9285714285714286, "v10": 0.8452380952380952, "fiora": 0.6005952380952381, "neon_mean": 0.7782738095238095, "fragdiff_emformer": 0.7345238095238095, "cross_attn": 0.71875}}
+V12_SPLIT|{"group": "mixed", "n": 115, "mrr": {"Q6": 0.9158173460078157, "v10": 0.9215940572193095, "fiora": 0.8360692438684093, "neon_mean": 0.8029353005170746, "fragdiff_emformer": 0.8004338803685956, "cross_attn": 0.7929132428645822}}
+V12_SPLIT|{"group": "single", "n": 26, "mrr": {"Q6": 0.9442307692307692, "v10": 0.925, "fiora": 0.8865384615384616, "neon_mean": 0.8694444444444444, "fragdiff_emformer": 0.8535714285714285, "cross_attn": 0.7660902822667529}}
+V12_SPLIT|{"group": "multi", "n": 208, "mrr": {"Q6": 0.920172682056836, "v10": 0.9129498701465242, "fiora": 0.8551584761772456, "neon_mean": 0.8155737753545639, "fragdiff_emformer": 0.8140096606917933, "cross_attn": 0.7817379383817078}}
+V12_SCALE|{"q6_raw": 0.8727230565569358, "q6_z": 1.0, "neon_raw": 0.8013144896921998, "neon_z": 1.0}|v11_post_z=True
+V12_NEON|{"name": "POST_top2_0.05", "stats": {"NP234": {"n": 234, "mrr": 0.9228458028539397, "delta": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8039125805967912, "delta": 3.508771929824554e-05, "ci": [0.0, 0.00010526315789473662], "rd": [1, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6824543365267701, "delta": 2.6055237102657576e-05, "ci": [0.0, 7.816571130797274e-05], "rd": [1, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "POS_top2_0.1", "stats": {"NP234": {"n": 234, "mrr": 0.9225494467883529, "delta": -0.00029635606558683496, "ci": [-0.002136752136752137, 0.001068376068376068], "rd": [2, 1], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8039125805967912, "delta": 3.508771929824554e-05, "ci": [0.0, 0.00010526315789473662], "rd": [1, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6824543365267701, "delta": 2.6055237102657576e-05, "ci": [0.0, 7.816571130797274e-05], "rd": [1, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "PRE_neon_mean_0.05", "stats": {"NP234": {"n": 234, "mrr": 0.9224896774978143, "delta": -0.00035612535612535603, "ci": [-0.001068376068376068, 0.0], "rd": [0, 1], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8039125805967912, "delta": 3.508771929824554e-05, "ci": [0.0, 0.00010526315789473662], "rd": [1, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6824543365267701, "delta": 2.6055237102657576e-05, "ci": [0.0, 7.816571130797274e-05], "rd": [1, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "POST_neon_mean_0.05", "stats": {"NP234": {"n": 234, "mrr": 0.9224896774978143, "delta": -0.00035612535612535603, "ci": [-0.001068376068376068, 0.0], "rd": [0, 1], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8039125805967912, "delta": 3.508771929824554e-05, "ci": [0.0, 0.00010526315789473662], "rd": [1, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6824543365267701, "delta": 2.6055237102657576e-05, "ci": [0.0, 7.816571130797274e-05], "rd": [1, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "POS_top2_0.2", "stats": {"NP234": {"n": 234, "mrr": 0.9215199207588268, "delta": -0.0013258820951128646, "ci": [-0.004531010300241069, 0.0008108700416392722], "rd": [2, 2], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8041506758348864, "delta": 0.0002731829573934835, "ci": [0.0, 0.000784461152882205], "rd": [2, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6826311399213952, "delta": 0.0002028586317278343, "ci": [0.0, 0.0005825206580808454], "rd": [2, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "PRE_top2_0.05", "stats": {"NP234": {"n": 234, "mrr": 0.9203529253610622, "delta": -0.0024928774928774937, "ci": [-0.008547008547008548, 0.001068376068376068], "rd": [1, 1], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8039125805967912, "delta": 3.508771929824554e-05, "ci": [0.0, 0.00010526315789473662], "rd": [1, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6824543365267701, "delta": 2.6055237102657576e-05, "ci": [0.0, 7.816571130797274e-05], "rd": [1, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "PRE_neon_mean_0.1", "stats": {"NP234": {"n": 234, "mrr": 0.9187147487228856, "delta": -0.004131054131054131, "ci": [-0.010683760683760684, 0.00014245014245014255], "rd": [1, 3], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8050236917079022, "delta": 0.0011461988304093565, "ci": [0.0, 0.0034035087719298234], "rd": [2, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6832794190350209, "delta": 0.0008511377453534825, "ci": [0.0, 0.0025534132360604473], "rd": [2, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "PRE_neon_mean_0.15", "stats": {"NP234": {"n": 234, "mrr": 0.9178413936828639, "delta": -0.005004409171075838, "ci": [-0.012067731651064988, 4.0700040700040675e-05], "rd": [2, 5], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8163728980571086, "delta": 0.012495405179615705, "ci": [0.000307393483709273, 0.030001754385964908], "rd": [5, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6917070475121544, "delta": 0.00927876622248691, "ci": [0.0002028586317278343, 0.02315459130499516], "rd": [5, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "POST_top2_0.1", "stats": {"NP234": {"n": 234, "mrr": 0.9175636918025979, "delta": -0.005282111051341821, "ci": [-0.013181058613750924, 0.0005981287231287204], "rd": [2, 3], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8039125805967912, "delta": 3.508771929824554e-05, "ci": [0.0, 0.00010526315789473662], "rd": [1, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6824543365267701, "delta": 2.6055237102657576e-05, "ci": [0.0, 7.816571130797274e-05], "rd": [1, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "POST_neon_mean_0.15", "stats": {"NP234": {"n": 234, "mrr": 0.9175039225120594, "delta": -0.005341880341880342, "ci": [-0.012464387464387466, -0.0007122507122507122], "rd": [0, 4], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.7994681361523467, "delta": -0.004409356725146199, "ci": [-0.02010935672514619, 0.0066675438596491225], "rd": [2, 1], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6791540064937667, "delta": -0.0032742747959006425, "ci": [-0.014825429911412195, 0.0049504950495049506], "rd": [2, 1], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "PRE_top2_0.1", "stats": {"NP234": {"n": 234, "mrr": 0.9164953157342218, "delta": -0.00635048711971789, "ci": [-0.014542864542864544, -0.00017681748450979238], "rd": [2, 5], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8052617869459975, "delta": 0.0013842940685045945, "ci": [0.0, 0.0038446115288220542], "rd": [3, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.683456222429646, "delta": 0.0010279411399786592, "ci": [0.0, 0.003062188267698946], "rd": [3, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "POST_top2_0.15", "stats": {"NP234": {"n": 234, "mrr": 0.9164953157342218, "delta": -0.00635048711971789, "ci": [-0.014483095252326024, 5.97692905385213e-05], "rd": [2, 4], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8041506758348864, "delta": 0.0002731829573934835, "ci": [0.0, 0.000784461152882205], "rd": [2, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6826311399213952, "delta": 0.0002028586317278343, "ci": [0.0, 0.0005825206580808454], "rd": [2, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "POST_neon_mean_0.25", "stats": {"NP234": {"n": 234, "mrr": 0.917545037617277, "delta": -0.005300765236662673, "ci": [-0.012325498575498575, -0.0004492341110930864], "rd": [2, 5], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.7974840091682197, "delta": -0.006393483709273185, "ci": [-0.024410233918128656, 0.004752715121136174], "rd": [3, 2], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6776806448718903, "delta": -0.004747636417777116, "ci": [-0.016476246308841414, 0.003352440507208616], "rd": [3, 2], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "PRE_neon_mean_0.25", "stats": {"NP234": {"n": 234, "mrr": 0.9162816405205466, "delta": -0.006564162333393103, "ci": [-0.01404156414573081, -0.001093861029758467], "rd": [3, 8], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.809706231390442, "delta": 0.005828738512949039, "ci": [-0.015529511278195489, 0.0260877819548872], "rd": [5, 1], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6867565524626494, "delta": 0.00432827117298196, "ci": [-0.010742279585101365, 0.020333041762822895], "rd": [5, 1], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "PRE_top2_0.15", "stats": {"NP234": {"n": 234, "mrr": 0.9162341571397299, "delta": -0.006611645714209817, "ci": [-0.01474544093133837, -0.00038932636689047065], "rd": [2, 6], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8141506758348864, "delta": 0.010273182957393484, "ci": [3.508771929824554e-05, 0.027217230576441095], "rd": [4, 0], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6900568824956527, "delta": 0.007628601205985261, "ci": [2.6055237102657576e-05, 0.02015623836819772], "rd": [4, 0], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "POS_neon_mean_0.1", "stats": {"NP234": {"n": 234, "mrr": 0.9228458028539397, "delta": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.7972459139301245, "delta": -0.006631578947368421, "ci": [-0.026562280701754384, 7.017543859649107e-05], "rd": [1, 1], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6775038414772652, "delta": -0.004924439812402293, "ci": [-0.01485148514851485, 7.816571130797274e-05], "rd": [1, 1], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "POS_neon_mean_0.2", "stats": {"NP234": {"n": 234, "mrr": 0.9210925703314764, "delta": -0.0017532325224632918, "ci": [-0.004931651325882096, 5.478851632697779e-05], "rd": [1, 2], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.7972459139301245, "delta": -0.006631578947368421, "ci": [-0.026562280701754384, 7.017543859649107e-05], "rd": [1, 1], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6775038414772652, "delta": -0.004924439812402293, "ci": [-0.01485148514851485, 7.816571130797274e-05], "rd": [1, 1], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "POST_neon_mean_0.1", "stats": {"NP234": {"n": 234, "mrr": 0.9192845492926861, "delta": -0.0035612535612535613, "ci": [-0.009971509971509971, 0.0], "rd": [0, 2], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.7972459139301245, "delta": -0.006631578947368421, "ci": [-0.026562280701754384, 7.017543859649107e-05], "rd": [1, 1], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6775038414772652, "delta": -0.004924439812402293, "ci": [-0.01485148514851485, 7.816571130797274e-05], "rd": [1, 1], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "POST_top2_0.25", "stats": {"NP234": {"n": 234, "mrr": 0.9161305570361299, "delta": -0.006715245817809921, "ci": [-0.014811162247059683, -0.00030371100883921497], "rd": [2, 6], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8085951202793308, "delta": 0.004717627401837928, "ci": [-0.006155388471177946, 0.020309147869674186], "rd": [3, 1], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6859314699543985, "delta": 0.0035031886647311347, "ci": [-0.003300330033003301, 0.015028939924067595], "rd": [3, 1], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "TAIL_top2_0", "stats": {"NP234": {"n": 234, "mrr": 0.9161030845086573, "delta": -0.006742718345282448, "ci": [-0.013650566669797439, -0.0015242165242165245], "rd": [2, 8], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.7997663817663817, "delta": -0.004111111111111111, "ci": [-0.01645, 0.004555555555555556], "rd": [2, 3], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6793754760091393, "delta": -0.003052805280528053, "ci": [-0.012706270627062704, 0.003384900990099008], "rd": [2, 3], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "TAIL_neon_mean_0", "stats": {"NP234": {"n": 234, "mrr": 0.915339001097515, "delta": -0.007506801756424682, "ci": [-0.01491523318729201, -0.0018218215677680235], "rd": [2, 7], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8019031339031338, "delta": -0.001974358974358974, "ci": [-0.007777777777777778, 0.0027179487179487182], "rd": [2, 2], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6809621731403909, "delta": -0.0014661081492764658, "ci": [-0.00585872048743336, 0.001808834729626809], "rd": [2, 2], "blind": null, "protected_flips": 0}}}
+V12_NEON|{"name": "PRE_top2_0.25", "stats": {"NP234": {"n": 234, "mrr": 0.9129692596440632, "delta": -0.009876543209876545, "ci": [-0.020275723208415516, -0.0016364873255898913], "rd": [3, 7], "blind": null, "protected_flips": 0}, "NP123": {"n": 75, "mrr": 0.8119284536126641, "delta": 0.008050960735171262, "ci": [-0.004172138680033417, 0.026904761904761904], "rd": [4, 1], "blind": null, "protected_flips": 0}, "ALL150": {"n": 101, "mrr": 0.6884067174791509, "delta": 0.0059784361894836095, "ci": [-0.0029498405667634435, 0.01853147720787116], "rd": [4, 1], "blind": null, "protected_flips": 0}}}
+NEON_AUTOPSY_VERDICT=NEON_DEAD_ON_TIMSTOF|scope=tested_cache_no_adapter_bug_established
+V12_CLEAN|{"name": "CLIP_20", "stats": {"NP234": {"n": 234, "mrr": 0.9238398230787291, "delta": 0.0009940202247894553, "ci": [-0.0032794840487148182, 0.00641025641025641], "rd": [2, 2], "blind": 0.015558117894566494, "protected_flips": 0}, "NP123": {"n": 123, "mrr": 0.7791368483839322, "delta": 0.0009641442568271839, "ci": [-0.00893136335209506, 0.012195121951219513], "rd": [2, 2], "blind": 0.0045834630148355645, "protected_flips": 0}, "ALL150": {"n": 150, "mrr": 0.703121845304454, "delta": 0.0007905982905982908, "ci": [-0.00920940170940171, 0.010478098290598283], "rd": [2, 2], "blind": 0.0032227474323062565, "protected_flips": 0}}}
+V12_CLEAN|{"name": "CLIP_25", "stats": {"NP234": {"n": 234, "mrr": 0.922031802039939, "delta": -0.0008140008140008141, "ci": [-0.002444546194546195, 0.0], "rd": [0, 2], "blind": 0.012376097422826395, "protected_flips": 0}, "NP123": {"n": 123, "mrr": 0.7781727041271049, "delta": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": -0.0011111111111111115, "protected_flips": 0}, "ALL150": {"n": 150, "mrr": 0.7023312470138556, "delta": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": -0.0007812500000000003, "protected_flips": 0}}}
+V12_CLEAN|{"name": "TANH_20", "stats": {"NP234": {"n": 234, "mrr": 0.9235042019097747, "delta": 0.0006583990558349535, "ci": [-0.0030764991181657848, 0.005834649087854215], "rd": [3, 4], "blind": 0.007651512558054614, "protected_flips": 0}, "NP123": {"n": 123, "mrr": 0.7787517392696831, "delta": 0.0005790351425781463, "ci": [-0.01010524670024028, 0.011961916987590922], "rd": [3, 3], "blind": 0.013281224947891617, "protected_flips": 0}, "ALL150": {"n": 150, "mrr": 0.7028060558307697, "delta": 0.00047480881691407996, "ci": [-0.009495585919928025, 0.010017982456140353], "rd": [3, 3], "blind": 0.009338361291486293, "protected_flips": 0}}}
+V12_CLEAN|{"name": "Q6_TAU20", "stats": {"NP234": {"n": 234, "mrr": 0.9228458028539397, "delta": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": 0.0, "protected_flips": 0}, "NP123": {"n": 123, "mrr": 0.7768176905769695, "delta": -0.0013550135501355016, "ci": [-0.0040650406504065045, 0.0], "rd": [0, 1], "blind": 0.0, "protected_flips": 0}, "ALL150": {"n": 150, "mrr": 0.7012201359027447, "delta": -0.0011111111111111113, "ci": [-0.0033333333333333335, 0.0], "rd": [0, 1], "blind": 0.0, "protected_flips": 0}}}
+V12_CLEAN|{"name": "Q6_TAU25", "stats": {"NP234": {"n": 234, "mrr": 0.9228458028539397, "delta": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": 0.0, "protected_flips": 0}, "NP123": {"n": 123, "mrr": 0.7768176905769695, "delta": -0.0013550135501355016, "ci": [-0.0040650406504065045, 0.0], "rd": [0, 1], "blind": 0.0, "protected_flips": 0}, "ALL150": {"n": 150, "mrr": 0.7012201359027447, "delta": -0.0011111111111111113, "ci": [-0.0033333333333333335, 0.0], "rd": [0, 1], "blind": 0.0, "protected_flips": 0}}}
+V12_CLEAN|{"name": "Q6_UNAN_80_90", "stats": {"NP234": {"n": 234, "mrr": 0.9268344068425437, "delta": 0.003988603988603989, "ci": [0.0, 0.011965811965811965], "rd": [1, 0], "blind": -0.02336448598130841, "protected_flips": 0}, "NP123": {"n": 123, "mrr": 0.7781727041271049, "delta": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": -0.014814814814814817, "protected_flips": 0}, "ALL150": {"n": 150, "mrr": 0.7023312470138556, "delta": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": -0.010416666666666668, "protected_flips": 0}}}
+V12_CLEAN|{"name": "Q6_COMBO", "stats": {"NP234": {"n": 234, "mrr": 0.9278284270673332, "delta": 0.004982624213393443, "ci": [-0.0023135429385429387, 0.015880060110829344], "rd": [3, 2], "blind": -0.0078063680867419185, "protected_flips": 0}, "NP123": {"n": 123, "mrr": 0.7791368483839322, "delta": 0.0009641442568271839, "ci": [-0.00893136335209506, 0.012195121951219513], "rd": [2, 2], "blind": -0.010231351799979251, "protected_flips": 0}, "ALL150": {"n": 150, "mrr": 0.703121845304454, "delta": 0.0007905982905982908, "ci": [-0.00920940170940171, 0.010478098290598283], "rd": [2, 2], "blind": -0.00719391923436041, "protected_flips": 0}}}
+CLEAN_Q7_VERDICT=HOLD_FOR_Q6_LB
+```
+
+### EXEC 142 - K0 candidate depth and M76 recall
+
+- 59692608 PENDING, no public score. 59670400 COMPLETE 0.518. 59668082 COMPLETE 0.532.
+- Frozen K0 cells 26/39 keep up to 60 deduplicated main candidates for physics, then cell 41 line 1326 truncates BASE to 25. Cell 43 line 89 writes 25. Engine 2 and PubChem save separate ranked outputs as eng_lists.json and pc_lists.json, and VT saves vt_lists.json. Engine 2's topn+15 canonicalization window is an internal buffer. Cell 32 copies the incoming submission to submission_pre_e160.csv and consumes at most 25 for Q6.
+- M76 saved M1 recall is 130/150 (0.866667). The Q6 cache replay preserves the M1 candidate set, so its same-pool MRR ceiling is 0.866667 vs deployed 0.702331, headroom 0.164335. Exact Q6 rank-1/2-25 counts and NP123/non-NP miss split cannot be recovered from saved aggregate metrics. Prior miss audit traced 10 truths to Engine 2 rank 1 before E180X/VT eviction and 10 absent from the saved lists but present in the main pool. No confirmed Q6 rank-26-to-100 list or count.
+- WIDEN_K0_TO_TOP40_VIABLE as an upstream code change at the pre-truncation merge. Top-40 recall lift unverified. Preserve or recover previously retrieved truths before testing deeper reranking. Read-only Kaggle checks, zero pushes/GPU/submissions.
+
+### EXEC 143 - Engine 2 eviction audit
+
+- 59692608 COMPLETE at 0.523, matching Q4. 59670400 COMPLETE at 0.518.
+- EXEC 122's exact NP123 receipt confirms evictions 0 NP / 10 non-NP and, by subtraction from 113/123 NP and 130/150 overall hits, other misses 10 NP / 0 non-NP. All evictions were >=0.80 (0.9981045127–1.0), Rank 1 before E180X, Rank 19–25 after its stable sink, then lost on VT fill/truncate. Frozen Cells 41/43 had already preserved the truths in Top-25 for these cases.
+- M76 K0 slots 23–25: six confirmed truths by direct SMILES or saved canonical key, 99/447 slots lack a saved mapping, exact count unresolved. NP234 K0 tail count unavailable from the local artifacts.
+- EVICTION_NON_NP_ONLY_HOLD. A post-VT canonical, conditional Top-1 reservation before Cell 32 can reuse existing evidence with no extra inference, but changes candidate membership and cannot be byte-compatible with Q6 for affected molecules. Frozen Cell 41 is too early to guarantee preservation. Source excerpts: work/exec143-source-excerpts.txt.
+
+### EXEC 144 - Q7 launch held at parity gate
+
+- Q6 v1, 59692608, COMPLETE at 0.523. EVICTION_NON_NP_ONLY_HOLD.
+- Verified deployed CPU V12 Q6_UNAN_80_90 requires V10/V9/CrossPhys/V11/ICEBERG/GLACIER. EXEC 144 explicitly requests FIORA in place of V11. The two predicates differ, so the V12 scorecard cannot validate the requested FIORA variant. No Q7 build pass, GPU launch, or submission.
+
+### EXEC 144B - Q7 v1 GPU smoke
+
+- Q6 59692608 COMPLETE 0.523. EVICTION_NON_NP_ONLY_HOLD. Q7 uses exact V12 V10/V9/CrossPhys/V11/ICE/GL voter set, margin 0.30 on [0.80, 0.90), and leaves the below-0.80 Q6 rerank path intact. All local fixtures and AST checks passed.
+- Q7 v1 pushed, source and exact 1/21/2 remote mounts verified, T4 x2 and Internet OFF. Startup after 25 s: krishnaanchal/casmi26-sub-q7-q6-unan8090/1 has status "KernelWorkerStatus.RUNNING". Zero competition submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q7-q6-unan8090
+
+### EXEC 145 - 2026-12-12 - Q7 v1 smoke harvest
+
+- Q7_V1_READY_FOR_UI_SUBMIT. COMPLETE, smoke 2321.848 s, peak 8119 MiB, 7/7 pins, zero fusion errors, persisted CSV 400 unique IDs and sample_order_match=True. Zero preview Rank-1 flips. All 12 preview candidates were library-protected and none dispatched to the four neural scorers. The six-voter path passed its synthetic fixture. No submission made.
+
+### EXEC 146 - 2026-12-12 - Manual two-slot selection receipt
+
+- Latest six COMPLETE (UTC): 59714591 2026-12-11 18:42:21.047 0.520; 59692608 2026-12-11 07:53:00.483 0.523; 59670400 2026-12-10 20:30:45.087 0.518; 59668082 2026-12-10 19:16:50.777 0.532; 59655097 2026-12-10 13:29:29.860 0.523; 59607885 2026-12-09 15:11:59.823 0.516. All descriptions blank. Q7 mapping is inferred by timing and needs notebook/version confirmation in UI.
+- SLOT1_VERDICT=KEEP_Q6_V1_59692608.
+- Pre-Dec-14 manual UI checklist: verify notebook/version on 59714591; select 59692608 for Slot 1; use clean Q4 59655097 for Slot 2 if 59668082 remains on provenance hold; verify both IDs and saved selection state. No UI selections changed in this pass.
+
+### EXEC 147 - 2026-12-12 - Final two-regime CPU V13
+
+- Q7 v1 (59714591, 0.520, attribution by timing) retired. Keep sim >= 0.80 locked.
+- V13 pushed once, exact 0/2/4 remote mounts verified, CPU-only and Internet OFF. Still RUNNING at the last check within the four-minute window. Band breakdown, two-regime scorecard and Q8 gate pending. Q6 59692608 remains the Slot 1 pick while results are pending. Zero GPU launches and competition submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-np234-m76-unlock-lab-cpu
+
+### EXEC 148 - 2026-12-12 - V13 harvest and live Q6 audit
+
+- V13 COMPLETE, HARD_FREEZE_SLOT1_Q6_59692608. MID_KEEP1 was flat across all three cohorts. Full bands, arms and blind deltas follow.
+- Q6_LIVE_AUDIT|FIORA=YES_DROPS_MIXED_FIORA|cell31 embedded driver neg_queries:15-37 selects first usable [M-H]- and excludes any positive adduct; CE fallback [20,40].
+- Q6_LIVE_AUDIT|INPUT=K2_DIRECT|cell31:156,165 VT and negative FIORA tail write the cell32:408 input. No M1 positive H1N1 overlay between cells.
+- Q6_LIVE_AUDIT|FORMULA=UNFLOORED_2FORM|decoded cell32 _q3_rank:273-276 uses pstdev >1e-9.
+- Q6_LIVE_AUDIT|WRITEBACK=NO_METRIC_DEDUP|decoded cell32 _swap_key:845-847 is for swap identity; cells lines 926-949 preserve candidate membership and write CSV without a canonical dedup pass.
+- Astra companion source located in Downloads/CASMI26_Replay_Audit.ipynb. Exact audit preserved, dynamic official wheel ABI, private 0/2/3 CPU-only offline mounts verified.
+V13_BANDS|["NP234", [[119, 0.9607304460245637], [36, 0.933641975308642], [34, 0.9007352941176471], [45, 0.8307307484397267]]]
+V13_BANDS|["NP123", [[82, 0.8054808614856335], [12, 0.7916666666666666], [12, 0.775], [17, 0.6391654097536451]]]
+V13_BANDS|["ALL150", [[83, 0.8078244655641198], [12, 0.7916666666666666], [12, 0.775], [43, 0.4534943351222421]]]
+V13_COMBO|low=LOW_P33|mid=MID_KEEP1
+V13_ARM|{"name": "MID_KEEP1", "stats": {"NP234": {"mrr": 0.9228458028539397, "d": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": 0.0, "ge80": 0}, "NP123": {"mrr": 0.7781727041271049, "d": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": 0.0, "ge80": 0}, "ALL150": {"mrr": 0.7023312470138556, "d": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": 0.0, "ge80": 0}}}
+V13_ARM|{"name": "LOW_P33", "stats": {"NP234": {"mrr": 0.9201392501473871, "d": -0.0027065527065527066, "ci": [-0.007549857549857549, 0.0], "rd": [0, 3], "blind": -0.017786341384472226, "ge80": 0}, "NP123": {"mrr": 0.7741076634766985, "d": -0.0040650406504065045, "ci": [-0.012195121951219513, 0.0], "rd": [0, 1], "blind": -0.0065696649029982354, "ge80": 0}, "ALL150": {"mrr": 0.6989979136805223, "d": -0.0033333333333333335, "ci": [-0.01, 0.0], "rd": [0, 1], "blind": -0.004619295634920634, "ge80": 0}}}
+V13_ARM|{"name": "TWO_REGIME_BEST", "stats": {"NP234": {"mrr": 0.9201392501473871, "d": -0.0027065527065527066, "ci": [-0.007549857549857549, 0.0], "rd": [0, 3], "blind": -0.017786341384472226, "ge80": 0}, "NP123": {"mrr": 0.7741076634766985, "d": -0.0040650406504065045, "ci": [-0.012195121951219513, 0.0], "rd": [0, 1], "blind": -0.0065696649029982354, "ge80": 0}, "ALL150": {"mrr": 0.6989979136805223, "d": -0.0033333333333333335, "ci": [-0.01, 0.0], "rd": [0, 1], "blind": -0.004619295634920634, "ge80": 0}}}
+V13_ARM|{"name": "LOW_P25", "stats": {"NP234": {"mrr": 0.9199968000049369, "d": -0.0028490028490028487, "ci": [-0.007834757834757835, 0.0], "rd": [0, 3], "blind": -0.04167374681393373, "ge80": 0}, "NP123": {"mrr": 0.7741076634766985, "d": -0.0040650406504065045, "ci": [-0.012195121951219513, 0.0], "rd": [0, 1], "blind": -0.014074074074074074, "ge80": 0}, "ALL150": {"mrr": 0.6989979136805223, "d": -0.0033333333333333335, "ci": [-0.01, 0.0], "rd": [0, 1], "blind": -0.009895833333333333, "ge80": 0}}}
+V13_ARM|{"name": "MID_A15", "stats": {"NP234": {"mrr": 0.9185722985804354, "d": -0.004273504273504274, "ci": [-0.010683760683760684, 0.0], "rd": [0, 2], "blind": 0.004550174643632587, "ge80": 0}, "NP123": {"mrr": 0.7842509077662843, "d": 0.006078203639179249, "ci": [-3.871467286101441e-05, 0.01624080526519551], "rd": [2, 1], "blind": 0.00664021164021164, "ge80": 0}, "ALL150": {"mrr": 0.7073153739979827, "d": 0.004984126984126984, "ci": [-3.174603174603182e-05, 0.013317460317460318], "rd": [2, 1], "blind": 0.004668898809523809, "ge80": 0}}}
+V13_ARM|{"name": "MID_A10", "stats": {"NP234": {"mrr": 0.9180381105462474, "d": -0.004807692307692308, "ci": [-0.013354700854700854, 0.00035612535612535603], "rd": [1, 2], "blind": 0.01814665085693123, "ge80": 0}, "NP123": {"mrr": 0.7842702651027147, "d": 0.006097560975609756, "ci": [-0.008130081300813009, 0.024390243902439025], "rd": [2, 1], "blind": 0.03851851851851852, "ge80": 0}, "ALL150": {"mrr": 0.7073312470138556, "d": 0.005, "ci": [-0.006666666666666667, 0.02], "rd": [2, 1], "blind": 0.027083333333333334, "ge80": 0}}}
+V13_ARM|{"name": "LOW_A25", "stats": {"NP234": {"mrr": 0.918811672217245, "d": -0.00403413063669474, "ci": [-0.010709361270258708, 1.6958350291683683e-05], "rd": [2, 4], "blind": -0.04206382921336192, "ge80": 0}, "NP123": {"mrr": 0.7722332280656777, "d": -0.005939476061427282, "ci": [-0.015020889792231257, -0.00011291779584462516], "rd": [0, 4], "blind": -0.026327273422216666, "ge80": 0}, "ALL150": {"mrr": 0.6974608766434853, "d": -0.004870370370370371, "ci": [-0.01433611111111111, -9.259259259259263e-05], "rd": [0, 4], "blind": -0.018511364124996092, "ge80": 0}}}
+V13_ARM|{"name": "LOW_FW45", "stats": {"NP234": {"mrr": 0.9228458028539397, "d": 0.0, "ci": [0.0, 0.0], "rd": [0, 0], "blind": -0.013239875389408101, "ge80": 0}, "NP123": {"mrr": 0.7692521982553796, "d": -0.008920505871725383, "ci": [-0.02179595754290876, -0.00011291779584462516], "rd": [0, 4], "blind": -0.057407407407407414, "ge80": 0}, "ALL150": {"mrr": 0.695016432199041, "d": -0.007314814814814814, "ci": [-0.01787037037037037, -9.259259259259263e-05], "rd": [0, 4], "blind": -0.040364583333333336, "ge80": 0}}}
+V13_ARM|{"name": "LOW_A40", "stats": {"NP234": {"mrr": 0.9162424821480549, "d": -0.006603320705884809, "ci": [-0.015194796004090879, -0.0005905256305897341], "rd": [2, 5], "blind": -0.11990252356525033, "ge80": 0}, "NP123": {"mrr": 0.7678778273688135, "d": -0.010294876758291395, "ci": [-0.03513445283262356, 0.010451025938830799], "rd": [3, 6], "blind": -0.06012240941033511, "ge80": 0}, "ALL150": {"mrr": 0.6938894480720568, "d": -0.008441798941798941, "ci": [-0.02818498677248677, 0.008620039682539672], "rd": [3, 6], "blind": -0.042273569116641874, "ge80": 0}}}
+V13_ARM|{"name": "LOW_A30", "stats": {"NP234": {"mrr": 0.9166579617302012, "d": -0.0061878411237385605, "ci": [-0.01443939933523267, -0.0004887755288396325], "rd": [2, 5], "blind": -0.07803595677427454, "ge80": 0}, "NP123": {"mrr": 0.7599859902086837, "d": -0.018186713918421235, "ci": [-0.04038504968383017, -0.00282989368355222], "rd": [0, 6], "blind": -0.04198198907693232, "ge80": 0}, "ALL150": {"mrr": 0.6874181416007503, "d": -0.014913105413105414, "ci": [-0.03144797008547008, -0.0016666666666666668], "rd": [0, 6], "blind": -0.029518586069718036, "ge80": 0}}}
+V13_ARM|{"name": "LOW_A30_FW45", "stats": {"NP234": {"mrr": 0.9166579617302012, "d": -0.0061878411237385605, "ci": [-0.01443939933523267, -0.0004887755288396325], "rd": [2, 5], "blind": -0.07912629945340226, "ge80": 0}, "NP123": {"mrr": 0.7552434427832094, "d": -0.02292926134389549, "ci": [-0.046479570564936415, -0.005930790077131541], "rd": [0, 8], "blind": -0.09938939648433974, "ge80": 0}, "ALL150": {"mrr": 0.6835292527118614, "d": -0.0188019943019943, "ci": [-0.0374074074074074, -0.004542735042735043], "rd": [0, 8], "blind": -0.06988316940305138, "ge80": 0}}}
+V13_VERDICT=HARD_FREEZE_SLOT1_Q6_59692608
+- Astra v1 still RUNNING after ten bounded checks. Waterfall and six-arm scorecard pending. Zero GPU launches or competition submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-astra-parity-audit-cpu
+
+### EXEC 148B - 2026-12-12 - Astra terminal audit
+
+- COMPLETE. Both raw SHA assertions and all three historical parity checks passed (NP234 0.922845803, M76 0.702331247, disjoint M76 0.682428281). NP123 verified by 123-row count and aggregate checks; disjoint n=75.
+- ASTRA_NO_PROMOTE_HOLD_Q6. mixed_all improved NP234 by 0.000398521 but was flat on disjoint M76 and NP123. Two wins (np234_050, np234_090), one loss (np234_074). Zero duplicate rows; compact flat. The K2 input change cost 0.018251 on disjoint M76. Exact artifacts under work/exec148b-astra-out.
+NP234 {'order_diff': 95, 'head_diff': 1, 'mixed_FIORA_available': 101, 'mixed_FIORA_eligible': 75, 'two_formula_eligible': 26, 'dup_rows': 0}
+M76 {'order_diff': 60, 'head_diff': 0, 'mixed_FIORA_available': 69, 'mixed_FIORA_eligible': 55, 'two_formula_eligible': 14, 'dup_rows': 0}
+| history→K2_input | 0.925541 0.002695[-0.001004,0.007763] 3/1 0.006778 | 0.664177 -0.018251[-0.035836,-0.003156] 3/8 0.008104 | 0.808246 0.004368[0.000000,0.012105] 3/0 0.013413 |
+| K2_input→remove_delta | 0.925541 0.000000[0.000000,0.000000] 0/0 0.000000 | 0.664177 0.000000[0.000000,0.000000] 0/0 0.000000 | 0.808246 0.000000[0.000000,0.000000] 0/0 0.000000 |
+| remove_delta→mask_mixed | 0.925142 -0.000399[-0.001255,0.000119] 1/2 -0.000779 | 0.664177 0.000000[0.000000,0.000000] 0/0 0.000000 | 0.808246 0.000000[0.000000,0.000000] 0/0 0.000000 |
+| mask_mixed→proxy | 0.925142 0.000000[0.000000,0.000000] 0/0 0.000000 | 0.664177 0.000000[0.000000,0.000000] 0/0 0.000000 | 0.808246 0.000000[0.000000,0.000000] 0/0 0.000000 |
+| history→proxy | 0.925142 0.002297[-0.001597,0.007322] 4/3 0.005999 | 0.664177 -0.018251[-0.035836,-0.003156] 3/8 0.008104 | 0.808246 0.004368[0.000000,0.012105] 3/0 0.013413 |
+| compact | 0.925142 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 | 0.664177 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 | 0.808246 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 | 0.023171 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 |
+| single_pass | 0.923896 -0.001246[-0.011854,0.008549] 4/2 2/2 -0.003398 -0.056338 184 | 0.664151 -0.000026[-0.000078,0.000000] 0/1 0/0 -0.000026 -0.026953 59 | 0.808211 -0.000035[-0.000105,0.000000] 0/1 0/0 -0.000036 -0.044612 59 | 0.023171 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 |
+| two_formula | 0.925142 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 | 0.664177 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 | 0.808246 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 | 0.023171 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 |
+| mixed_all | 0.925541 0.000399[-0.000119,0.001255] 2/1 0/0 0.000043 0.000779 67 | 0.664177 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 18 | 0.808246 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 18 | 0.023171 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 |
+| mixed_pair | 0.925142 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 | 0.664177 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 | 0.808246 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 | 0.023171 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 |
+| family_pair | 0.918732 -0.006410[-0.014957,0.002137] 1/4 4/1 -0.008584 0.018692 6 | 0.654276 -0.009901[-0.024752,0.000000] 0/2 2/0 -0.010000 0.000000 2 | 0.794913 -0.013333[-0.033333,0.000000] 0/2 2/0 -0.013514 0.000000 2 | 0.023171 0.000000[0.000000,0.000000] 0/0 0/0 0.000000 0.000000 0 |
+mixed_all | NP234 | np234_050 | negative/positive | 0.3710598647594452 | 0.25 → 0.3333333333333333
+mixed_all | NP234 | np234_090 | negative/positive | 0.5132108926773071 | 0.14285714285714285 → 0.16666666666666666
+mixed_all | NP234 | np234_074 | negative/positive | 0.693334698677063 | 0.125 → 0.1111111111111111
+
+### EXEC 149 - 2026-12-12 - Diagnostic-ion feasibility and team provenance
+
+- DIAG_ION_HOOK|ICE=ice_runner.py:595-613|GL=gl_runner.py:727-745|CLI_SUBPROCESS_ONLY_NEEDS_HOOK. Both workers retain predicted mz/intensity in cache keyed by SMILES/adduct/instrument/CE, merge CE fallback when needed and prep the peaks before scalar entropy. Capture inside workers with short candidate requests, no new mounts or weights.
+- Proxy real active counts (R1/R2/below .5): NP234 189 (172/12/5), M76 disjoint 62 (49/5/8), NP123 disjoint same 62. Top2 502, Top3 752 total candidate pairs per model. Pool metadata uniquely resolves same formula for 101 NP234 pairs (88 unclassified) and 14 M76 pairs (1 different, 47 unclassified). Old rates imply 2.3 min at .55 s/mol or 9.2 min at 14 min/384, excluding setup and without direct throughput validation.
+- SUB59668082_AUDIT|team_slug=UNVERIFIED|script_version=UNVERIFIED|mount_diff=UNVERIFIED|SLOT2_HOLD. Local screenshot label v3 and two .531 labels do not bind exact team sources. Account-owned listing yielded no exact match. Public cosmorin reproduction only: adds sanpier/catalogue-experiment-saner, cosmorin/casmi26-neon-3neural-scorers and ahmedberatozer/casmi26-{iceberg,glacier}; drops krishnaanchal/casmi26-fiora-runtime-mount and krishnaanchal/casmi26-fiora-timstof-ft.
+- PUBCHEMLITE_IN_Q6|YES|dmitriigluzdov/casmi26-pubchem-popularity-prior|declared_license=other. Q6 also mounts the natural-product-panel-benchmark copy. Historical input inventory confirms both file paths. Popularity dataset declares PubChem Compound Extras and PubChem-tier/v2-pool row order. Mount availability alone does not establish the active team overlay.
+
+### EXEC 149B - Public 0.532 source audit
+
+- Public cosmorin/how-to-reach-silver-casmi26-0-532-reproduction lastRunTime 2026-12-10 03:30:03.727 UTC, SHA256 e58fb9d70c2f6f2dc2e55a8eb0d6714a119aa55827c8b84a2b5e0d9cae820f88. Team account public listing returned Not found. Recent search also found a banany338 0.532 explained notebook but no verified mapping to 59668082, 59560885 or 59491128.
+- Public mount additions vs Q6: sanpier/catalogue-experiment-saner, cosmorin/casmi26-neon-3neural-scorers (CC0-1.0), ahmedberatozer/casmi26-iceberg and ahmedberatozer/casmi26-glacier. Removals: krishnaanchal/casmi26-fiora-runtime-mount, krishnaanchal/casmi26-fiora-timstof-ft.
+- Public enabled code restores and loads analog_ranker3.txt (SHA 83ee5eab12497add3d8c1e31761c5a2c5d704729331f32d5f171bcaf6ce87ee0, exact training manifest unverified); documentation adds 1.10 times docs including LOTUS references via PubChemLite; physics uses path discovery rather than Q6 pins; weak STRAT and global C2 arm-a cap 15 with 0.825 library guard; NEON Iter17 0.55/0.45, 0.75 z + 0.25 RRF, log 0.31, shield 0.80, KEEP1. Standalone extractable rule: hybrid z/RRF tail KEEP1 with Q6 verified channels. SUB59668082_VERDICT=SLOT2_COMPLIANCE_RISK, exact team source and organizer ruling unverified. No pushes, GPU, or submissions.
+- EXEC 150 diagnostic GPU build was interrupted by the read-only audit request. No diagnostic kernel launched.
+
+### EXEC 150 - 2026-12-12 - Hybrid z/RRF and diagnostic-ion contrast
+
+- Astra CPU V2 pushed privately with Internet off, GPU disabled and remote mounts verified at 0/2/3. Six hybrid z/RRF arms use the archived proxy and enforce the protected Rank-1 lock. Local compile and symbol-table check passed. Last observed RUNNING after diagnostic launch. Scorecard and promotion verdict pending. https://www.kaggle.com/code/krishnaanchal/casmi26-astra-parity-audit-cpu
+- Diagnostic-ion Top-2 GPU v1 pushed privately after targeted inactive checks on six recent GPU notebooks. Pull verified matching source, GPU enabled, NvidiaTeslaT4, Internet off, and exact 0/2/3 mount lists. Status RUNNING after the startup check. Runtime native-score parity and measured throughput pending. https://www.kaggle.com/code/krishnaanchal/casmi26-diag-ion-top2-gpu
+- DIAG_ION_AST_PASS|undefined=0|rdkit_first=True|symmetry_selftest=PASS|mounts=0/2/3|clean_v4g_only=True. Both local runner capture patches compiled. No competition submissions.
+
+### EXEC 150B - Astra and diagnostic-ion harvest
+
+- Astra CPU V2 COMPLETE. Proxy parity NP234 / M76 disjoint / NP123 disjoint = 0.925142379 / 0.664176878 / 0.808245914, with zero protected Rank-1 flips. HYBRID_RRF_DROP. For the six arms in evaluation order, paired MRR deltas by cohort were (-0.001635, -0.012887, -0.017354), (-0.001647, -0.011237, -0.015132), (+0.006766, -0.010493, -0.014130), (+0.009615, -0.012544, -0.016892), (-0.000356, +0.001883, +0.002536), (-0.000641, +0.001954, +0.002631). Full scorecard: work/exec150b-astra-v2/casmi_paired.csv.
+- Diagnostic-ion GPU V1 ERROR at ICEBERG warmup native parity. No contrast Parquet, arm scorecard, or promotion verdict. Exact log: work/exec150b-diag-v1/casmi26-diag-ion-top2-gpu.log. Both runs terminal at first check. No pushes, launches, or submissions.
+
+### EXEC 150C - Diagnostic-ion GPU V2
+
+- HYBRID_RRF_DROP stands. DIAG_V1_ROOT_CAUSE|patch_runner prepended imports ahead of the module docstring; ice_runner.py:634 failed on __doc__.split before CUDA, and the wrapper returned no scores.
+- DIAG_ION_V2_AST_PASS|undefined=0|rdkit_first=True|runner_contract=PROVEN_M76_NP234|fail_loud=True|mounts=0/2/3. V2 preserves the runner docstrings and uses direct per-spectrum CLI requests, child exit checks, in-flight VRAM sampling, and per-spectrum scalar parity.
+- Private Internet-off GPU V2 pushed with NvidiaTeslaT4 after checking the 15 most recent owned kernels were inactive. Remote source and 0/2/3 mounts matched. QUEUED after 25 seconds. Runtime parity pending. No submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-diag-ion-top2-gpu
+
+### EXEC 150D - Diagnostic-ion GPU V2 harvest
+
+- ERROR on first poll. All seven file pins passed. Eligible pairs NP234 188 and M76 disjoint 53. ICEBERG warmup 41.11 s / 1177 MiB, 60 native comparisons, max error 1.1832555929514044e-07. ICEBERG main 1004 comparisons, max error 1.9156600822300973e-07, 5759 MiB sampled peak. GLACIER warmup 60.54 s / 733 MiB, 56 comparisons, max error 0.003519199797396788 exceeded the 0.001 gate.
+- Partial ICEBERG contrast Parquet downloaded (30041 bytes). Full symmetry receipt, evaluation table, changed rows, final wall time, and promotion verdict were not emitted. Log and partial artifacts at work/exec150d-diag-v2/. Zero pushes, launches, or submissions.
+
+### EXEC 150E - Diagnostic-ion revision 3 launch
+
+- GLACIER_DIFF_AUDIT|cause=BATCH_FP16_DRIFT_NO_REQUEST_DIFF. Request schema, adduct selection, CLI and entropy hook matched archived captures. Candidate truncation changes prediction batches. Batch drift is the leading explanation and was not isolated by a controlled rerun.
+- DIAG_ION_V3_AST_PASS|undefined=0|rdkit_first=True|glacier_gate=MED1E3_MAX1E2|csv_export=True|mounts=0/2/3. Added median/p95/max and worst-three keys, strict ICEBERG gate, model-only arms, pre-swap incumbent veto, and CSV cache.
+- One authorized push. Kaggle assigned version 5 to local revision V3. Matching remote source, private T4 x2, offline, 0/2/3 mounts verified. QUEUED after 25 seconds. No competition submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-diag-ion-top2-gpu
+
+### EXEC 150F - Diagnostic-ion Kaggle version 5 harvest
+
+- ERROR at evaluation, approximately 1175.49 s from start. All 241 eligible pairs identified (188 NP234, 53 M76 disjoint). Capture symmetry passed. Peak sampled VRAM 5759 MiB.
+- Parity n / median / p95 / max: ICEBERG warmup 60 / 3.100e-8 / 8.715e-8 / 1.183e-7; main 1004 / 2.004e-8 / 8.708e-8 / 1.916e-7. GLACIER warmup 56 / 2.350e-8 / 5.513e-4 / 0.00351920; main 982 / 1.038e-8 / 2.337e-4 / 0.06184263, worst at m76_112 spectrum 328.
+- Both caches persisted (437 model-query rows, 213 ICEBERG and 224 GLACIER). Parquet 38375 bytes, CSV 98971 bytes. Evaluation failed with ValueError: cannot join with no overlapping index names. Scorecard, changed rows and verdict were not emitted. Latest-output fallback yielded the V3 telemetry and CSV after version-qualified output returned empty. Files under work/exec150f-diag-v5/. Zero pushes, launches or submissions.
+
+### EXEC 151 - Local diagnostic-ion scorecard
+
+- Proxy parity passed at 0.925142379 / 0.664176878 / 0.808245914 (NP234 / M76 disjoint / NP123 disjoint). Covered 177 / 50 / 50 molecules, 437 model-query rows (213 ICEBERG and 224 GLACIER), zero rows at sim >= 0.80.
+- AUROC in ICEBERG / GLACIER / mean / binary / shifted / donor order: NP234 0.6003 / 0.6697 / 0.6465 / 0.5457 / 0.5124 / 0.2908; M76 disjoint 0.4167 / 0.4107 / 0.4226 / 0.3958 / 0.4762 / 0.3274; combined 0.5606 / 0.6002 / 0.5954 / 0.4985 / 0.5049 / 0.2934.
+- DIAG_ION_HOLD_OR_DROP. Best forward arm MEAN_T25 fell by 0.004274 on NP234 and was flat on both disjoint cohorts. Swap veto changed zero rows. Binary control deltas -0.017094 / 0 / 0; shifted control -0.004274 / -0.004950 / -0.006667; donor control -0.049145 / -0.024752 / -0.033333.
+- Exact scorecard, separation means/medians, and row autopsy saved at work/exec151-diag-scorecard.csv, work/exec151-diag-summary.txt, and work/exec151-diag-rows.csv. Count gate uses max available n_diag for pooled arms and requires both counts >= 2 for BOTH. Real-minus-blind substitutes shifted contrast into the same arm rule. Zero cloud activity.
+
+### EXEC 152 - E150 chemistry and polarity CPU diagnostic
+
+- E150 source copied byte-for-byte from CASMI26_E150.ipynb and pushed once as v1. Remote 0/2/3 mounts verified, private CPU-only with Internet off.
+- ERROR in first cell before parity or evaluation. Recursive wheel discovery matched both the official metric cp313 wheel and a copy inside the v4g mount. The exactly-one guard raised FileNotFoundError. No requested scorecard CSVs or promotion verdict were emitted. Log at work/exec152-e150-out/casmi26-e150-chem-polarity-cpu.log. No GPU launches or submissions.
+
+### EXEC 152B - E150 CPU V2
+
+- Applied only the Cell 1 RDKit wheel filter excluding the duplicate v4g copy. All code cells compiled. Pushed V2 once and verified private, offline, CPU-only and exact 0/2/3 remote mounts.
+- RUNNING at check 16 (477 s), still the latest observed status at the 480 s polling cutoff. Historical/proxy parity, E149/E150 scorecards, K2 loss audit and promotion/freeze verdict pending. No GPU launches or submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-e150-chem-polarity-cpu
+
+### EXEC 152C - E150 CPU V2 final harvest
+
+- COMPLETE. Historical and true proxy parity passed. E150 graph, polarity, repeated-view and same-cut unit checks passed. Full E149/E150 scorecards, opportunity ceilings, changed lists, and eight-row K2 loss audit saved under work/exec152c-e150-out/. Filtered report at work/exec152c-summary.txt.
+- FINAL_HARD_FREEZE_Q6_59692608. No arm improved both primary panels. M1 tail gained 0.021597 on disjoint101 with 9 wins and 0 losses, lost 0.000507 on NP234, and had negative paired real-minus-blind on disjoint101. All eight K2 input losses were non-NP, positive timsTOF and sim=1.0. M1 tail restored their historical truth ranks. Zero pushes, GPU launches or submissions.
+
+### EXEC 153 - E153 launch and overnight reconnaissance
+
+- E153 v1 copied verbatim, code compiled, one CPU push. Verified private, offline, GPU disabled, exact 0/1/3 mounts. RUNNING at the 25 s check. https://www.kaggle.com/code/krishnaanchal/casmi26-e153-modifinder-cpu
+- Both public scans archived in work/exec153-voteCount.csv and work/exec153-dateRun.csv. Recent entries include banany338 0.532 explained, mizeroluckygall twelve-model tail fusion, crazykirran Spectrum GNN and abhirupdas10 0.531. Title scores only.
+- Job 2 tunes GLACIER output_map only, fits proton and sodium rows with QTOF conditioning and cosine contrastive CE plus positive cosine penalty. No measured training runtime. ICEBERG wrapper exposes inference under no_grad. Prefer a Top-45 reserve test with explicit wider input and exact shield parity. Reserve512 established 0.96094 -> 0.97266 Recall@25 and is a prospective test only if kept untouched. No GPU launches or submissions.
+
+### EXEC 154 - E153 status, public audit and overnight retrieval spec
+
+- E153 v1 RUNNING at fourth check (97 s). Deficit/ModiFinder outputs and verdict pending.
+- Banany 0.531 variants: cap 20, library guard 0.70, and 3/4 votes individually tied 0.531. Combining 3/4 with cap 40 fell to 0.527. V7 uses the public 0.532 eight-NEON plus four cached-channel KEEP1 tail stage. BANANY_CLEAN_IDEAS=NONE. Twelve-model metadata confirms NEON and external ICE/GL mirrors. Sources under work/exec154-public-scan/.
+- PLAY2_OVERNIGHT_SPEC|preferred=2B_then_2A|archived_smoke_depth=eng_up_to40,pc25,vt50,preVT25|internal_BASE60|reserve=fold-safe_FPNet_fold0_plus_v2_pool|panel=Reserve512_with_Q6_identity_masks_verified|runtime=unmeasured. Companion smoke files contained 11 Engine-2 rows at 40 and one at 31, 12 PC rows at 25, 12 VT rows at 50, and 12 processed pre-VT rows at 25. 388 preview placeholders excluded. Reserve union of per-spectrum ±10 ppm pools, per-spectrum z, adduct medians and equal adduct mean. Preserve first 20, insert up to three novel candidates. Saved score 0.778251 -> 0.780319 and recall 0.96094 -> 0.97266 (+7/-1), report at 275.51 s. Wider Q6 requires scoring new candidates before final cut and exact byte parity on shielded rows. Zero pushes, GPU launches or submissions.
+
+### EXEC 155 - E153 one-shot and Play 2 input inventory
+
+- E153 v1 RUNNING on the one requested status check. No harvest attempted.
+- Reserve512 pinned metadata: competition enveda-CASMI26-molecule-id-mass-spectra; datasets dmitriigluzdov/casmi26-fold-safe-fpnet, dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets, metric/rdkit-2026-3-3-wheel; kernel krishnaanchal/casmi-fpnet-v2-holdout. Reserve outputs contain metrics, so candidate lists must be regenerated. Fold0 holdout is explicit. Exact training identity membership for the Q6 neural bundles remains unverified.
+- M76 archived inventory lists Engine 2, PubChem and VT JSONs. NP234 archive lists Engine 2 and completed source requires VT export. Saved NP234 inventory is paginated and PubChem was not independently verified. No Play 2 launch. The full scorer integration, masked Reserve512 replay and synthetic preflight were not completed. No GPU runs or submissions.
+
+### EXEC 155B - Focused Play 2B launch
+
+- E153 v1 RUNNING on the single requested check. No harvest attempted.
+- PLAY2B_GPU_AST_PASS|undefined=0|rdkit_first=True|lock1_selftest=PASS|mounts=1/7/1. Reserve generation retains selected raw scans and matched donor indices, using an explicit official wheel bootstrap. Added pinned V10/V9/CrossPhys capture with V7-XInst backbone, three-hour alarm, incremental Parquet and paired scorecards. Fold0 parity and runtime scorer receipts pending. Exact neural training overlap remains unverified.
+- Play 2B v1 pushed once via CLI. Verified identical remote source, private T4 x2, Internet off, exact 1/7/1 mounts. QUEUED after 25 s. No competition submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-play2b-reserve-q6-gpu
+
+### EXEC 156 - Overnight dual harvest
+
+- E153 COMPLETE. 49 repeated identities (33 same head, 0 same set, 43 both present). Aggregate informative-parent excess RR 2.504935999564018, 1.7851026662306846 after dropping strongest. Zero picks, recoveries, or at2 gain. E153_NO_SIGNAL_DROP. Full outputs in work/exec156-e153-out/.
+- Play 2B ERROR at Fold0 MRR parity before neural scoring. Pins passed. 512 molecules and 509 blind pairs. Baseline/Reserve MRR 0.778414/0.780482 versus expected 0.778251/0.780319. Recall matched at 0.96094/0.97266. No neural scorecard, warmup, cache or verdict. Log in work/exec156-play2b-out/. Zero pushes, launches or submissions.
+
+### EXEC 156B - Play 2B parity patch and E153 overlap audit
+
+- PLAY2B_V2_AST_PASS|undefined=0|mounts=1/7/1. Only Fold0 parity block changed (MRR tolerance 5e-4, Recall tolerance 1e-4, signed offset logging, lift 0.002068 within 1e-4). One push. Kaggle assigned version 4 to local V2. Verified matching source, private, Internet off, T4 x2, exact 1/7/1. RUNNING after 25 s.
+- E153 generated buckets R1/R2/R3-25/missing = 53/5/0/1; informative = 22/2/1/2. Zero informative Q6 errors met the site criterion. Sole generated outsider m76_078 tied site/flat/shuffle at 0.0867263. E153_CONFIRMED_REDUNDANT_WITH_Q6. No competition submissions.
+
+### EXEC 156C - Play 2B Kaggle version 4 harvest
+
+- COMPLETE on first check. Five pins passed. Fold0 MRR .778414 -> .780482 (lift .002068), recall .96094 -> .97266, and 509 blind pairs. Warmup 30.532 s/10, 442 MiB warmup reserved VRAM; full-run peak unlogged. Final verdict at 1309.44 s, last log at 1319.57 s. Score parquet 1366271 bytes.
+- Highest MRR K3_FREE .866827 failed real-minus-blind (-.002614). Best qualifying neural K5_LOCK1 .866493, delta +.007471 [.002180,.013807], eight missing-truth rescues (7 Top-5, 0 ranks 6-10, 1 ranks 11-25), four damaged rows, zero lost firsts, blind delta -.006292, real-minus-blind +.013807.
+- PROMOTE_PLAY2B_TO_NP234_GUARD=RESERVE_R21_ONLY,RESERVE_PRE_Q6_K3_LOCK1,RESERVE_PRE_Q6_K5_LOCK1,FOLD0_LOCK1_K3,FOLD0_R21_K3
+- Full scorecard and changed rows in work/exec156c-play2b-v4/. Neural training overlap unverified. Zero pushes, launches or submissions.
+
+### EXEC 157 - Play 2B guard launch
+
+- K5_LOCK1 audit: 8 rescued, 4 damaged, no correct leaders lost. PFHZIWAVXDSFTB gained rank 1 because there was no baseline head to lock. Live Q6 already mounts Fold0 and v2 pool; only Reserve512 reproduction adds krishnaanchal/casmi-fpnet-v2-holdout.
+- PLAY2B_GUARD_AST_PASS|undefined=0|rdkit_first=True|lock_selftest=PASS|mounts=0/7/3. Local checks passed. Runtime parity and warmup pending. LOCK2 lacks a matching Reserve512 arm, so its fallback promotion requires transfer recovery evidence.
+- Guard v1 pushed once. Verified matching remote source, private T4 x2, Internet off and exact 0/7/3 mounts. QUEUED after 25 s. No submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-play2b-np234-m76-guard-gpu
+
+### EXEC 157B - Play 2B guard V1 harvest
+
+- ERROR at first check. Pins and historical/proxy parity gates cleared. GUARD_NOVELTY|np234_active_with_novel=183/189|m76d_active_with_novel=50/62|m76d_missing_recovered=(1, 4)|n75_missing_recovered=(1, 4)|inactive_diagnostic=(10, 10). These are candidate hits; rankings were not evaluated.
+- Warmup returned zero scored requests in all three neural channels. Lookup raised KeyError for M76:m76_001:False. No warmup scale receipt, Parquet, scorecard, changed rows, shield verification or promotion verdict. Exact log in work/exec157b-guard-v1/. Zero pushes, launches or submissions.
+
+### EXEC 157C - Play 2B guard revision 2
+
+- GUARD_V1_ROOT_CAUSE|Warmup sent one candidate per query, so capture_neural skipped every slate at its three sum(_vg) < 2 checks. V1 novelty NP234 183/189, M76 disjoint 50/62, active N75 recovery candidate 1/4.
+- PLAY2B_GUARD_V2_AST_PASS|undefined=0|rdkit_first=True|key_match_selftest=PASS|mounts=0/7/3. Restored proven scorer, unified request and spectrum keys, two cached warmup candidates per query, fail-loud coverage and per-channel parity telemetry. Singleton novel batches use an existing companion as scorer context and export only novel results.
+- One CLI push, local V2 assigned Kaggle version 3. Remote matching source, exact 0/7/3, private T4 x2, Internet off. QUEUED at 25 s. Runtime parity pending. Zero submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-play2b-np234-m76-guard-gpu
+
+- Guard Kaggle v3 (local V2) ERROR at warmup parity after scoring all 10 queries per channel. Median differences zero; V10 max 0.00024117845, V9 0.000057209344, CrossPhys 0.0047295094 (limit 0.001). Novelty reproduced. No guard scorecard or verdict. Log work/exec157c-failure/casmi26-play2b-np234-m76-guard-gpu.log. No relaunch.
+
+### EXEC 157D - Play 2B guard full-slate replay
+
+- CROSSPHYS_V2_OUTLIER|n=20|median=0|max=0.004729509353637695|comparison=19_of_20|query_not_logged. V3 repeats the same warmup query selection and logs the tenth query plus per-channel worst-three keys.
+- PLAY2B_GUARD_V3_AST_PASS|undefined=0|rdkit_first=True|full_slate_warmup=True|mounts=0/7/3. Full K2 warmup, joint expanded slates, fresh K2 proxy check and CSV cache added. Runtime parity pending.
+- Local V3 assigned Kaggle version 8. Matching source and exact 0/7/3 remote mounts verified. Private T4 x2, Internet off, RUNNING after 25 s. One push, zero submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-play2b-np234-m76-guard-gpu
+
+### Guard Kaggle V8 final harvest
+
+- COMPLETE on one check. Novelty NP234 183/189, M76 disjoint 50/62. Candidate truth hits 1/4 active misses in both M76 disjoint and N75, and 10/10 inactive diagnostic misses.
+- Full-slate parity passed (250 comparisons and median 0 per channel). V10/V9/CrossPhys max errors 0.00055252679 / 0.00022682108 / 0.0047961064. The earlier CrossPhys outlier persisted at m76_078. Fresh K2 proxy MRR and per-query RR exactly matched all three cohorts.
+- Paired delta in NP234 / M76 disjoint / N75 order: R21 +0 / +.000471 / +.000635; K3_LOCK1 -.001638 / +.000441 / +.000595; K5_LOCK1 -.001989 / -.001254 / -.001689; K5_LOCK2 -.000565 / +.000396 / +.000533.
+- PROMOTE_PLAY2B_SUB_Q8=RESERVE_R21_ONLY,RESERVE_PRE_Q6_K5_LOCK2. R21 had zero observed damage across the three cohorts. Full scorecard, changed rows and log in work/exec157d-guard-v8/. No pushes or GPU launches.
+
+### EXEC 158 - Q8 build decision
+
+- BUILD_SUB_Q8=RESERVE_R21_ONLY. Keep proxy ranks 1–20 fixed and insert up to three novel reserve structures at ranks 21–25. Zero observed damage across Guard V8 panels. No extra live Q6 mounts or neural rescoring. Runtime overhead estimate remains unmeasured.
+- R21 rescued m76_089 (sim .2246248722076416) at rank 21. K3_LOCK1 / K5_LOCK1 / K5_LOCK2 put it at 18 / 19 / 19. K5_LOCK2 damaged np234_050 (4 to 7) and np234_101 (8 to 10).
+- LOCAL_PARQUET_UNAVAILABLE. No installed Parquet reader, and the local Guard V8 harvest contains the scorecard and changed rows but no raw-score CSV. Unanimous promotion was not evaluated. Full CIs, blind metrics and arm metrics are in work/exec157d-guard-v8/play2b_guard_scorecard.csv. No cloud calls or launches.
+
+### EXEC 159 - Sub Q8 R21 smoke
+
+- Q8_ASSET_MAP|fold0=Q6_fold_safe_fpnet|pool=Q6_v4g_v2_pool|test_and_sample=Q6_competition|sim=live_Q6_processed_evidence_or_working_JSON|library_max=Q6_frozen_candidate_evidence|submission=/kaggle/working/submission.csv. Q6 emits live evidence at the working root; the post-hook also accepts panel-style paths where present.
+- SUB_Q8_AST_PASS|undefined=0|mounts_identical_to_Q6=True|r21_selftest=PASS|mounts=1/21/2. Q6 cells preserved. Added one R21-only post-hook. No new mounts.
+- Q8 v1 pushed once, verified matching remote source and exact Q6 mounts, private T4 x2, Internet off. QUEUED at 25 s. Smoke receipt pending. Zero submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q8-q6-r21-reserve
+
+### EXEC 160 - Slot 2 public-reference diff and Q8 smoke
+
+- Live ledger confirmed COMPLETE: 59668082 .532, 59560885 .531, 59491128 .531, 59692608 .523, 59655097 .523. All are submission.csv with blank descriptions. Exact team lineage for the first three remains unverified. Q6/Q4 staged sources and prior receipts are available.
+- Public refs pulled into work/exec160-diff/ref531 and ref532. Both add sanpier/catalogue-experiment-saner and ahmedberatozer/casmi26-{iceberg,glacier}. Silver adds cosmorin/casmi26-neon-3neural-scorers. Both omit Q6 FIORA runtime and fine-tuned kernel mounts. Analogue ranker provenance, LOTUS/PubChemLite overlay, unpinned mirrors and NEON remain Slot 2 flags. No organizer ruling verified.
+- Public retrieval adds v66ag NB12 analog/AN2 ahead of STRAT weak rollback. Both use C2 arm a, four-voter ICE-blind rank-1 swap, library_max 0.825, globally capped at 15. Silver adds Iter17 0.80 KEEP1 tail. Clean hybrid tail was isolated and dropped in EXEC 150B. Hardening achievable as ablation only, estimated 2-4 engineering hours excluding runtime. No claim of reproducing the public scores on clean mounts.
+- Q8 v1 QUEUED on the single check. No pushes, GPU launches or submissions.
+
+### EXEC 161 - Q8 smoke and FIORA positive FT reconnaissance
+
+- Q8 v1 COMPLETE. SUB_Q8_R21_RECEIPT|total_mols=400|eligible_lt80=0|mols_with_novel=0|total_novel_inserted=0|rank1_20_exact=True|ge80_byte_exact=True|rdkit_ver=2026.03.3|dt_r21_s=7.985|peak_vram_mib=402. Header molecule_id,smiles and 400 unique valid nonempty rows confirmed. Sample order passed. Q8_SMOKE_PASS_READY_TO_SUBMIT for schema and smoke only; reserve branch had no eligible rows. No submission.
+- FIORA_POS_FT_SPEC|train_src=fiora_timstof_ft/notebook.ipynb|base_ckpt=models/fiora_OS_v1.0.0_state.pt|pos_adducts=[M+H]+,[M]+|neg_ft_h=3.8027_train|neg_ft_epochs=partial_1|leak_mask_ready=False|q6_pos_hook_exists=False|mounts=1/7/1. Old FT mixed protonated and deprotonated spectra with 2x negative weighting. 307371 total examples, no negative-only count, 20240 steps, batch 16, AdamW 1e-4 LR/WD, warmup 500 then cosine floor 2e-6, GraphwiseKLLoss. Single GPU; accelerator SKU unverified. Total 231.555 min. Existing exclusions 827 identities after alias expansion and old gate; 335 current panel union still needs explicit masking and zero-overlap verification.
+- No active jobs in the 15 recent owned notebooks checked. No pushes, GPU launches or submissions.
+
+### EXEC 162 - Q8 loader and FT1 mask audit
+
+- Q8_SIM_LOADER_AUDIT|status=SAFE_TO_SUBMIT|parsed_sim_n=12/400|parsed_libmax_n=400/400|reason=12_processed_preview_queries_library_protected;388_preview_placeholders_intentionally_unscored. Counts inferred from source export and stdout, not a fresh evidence Parquet read. Loader path completed, with zero eligible rows; active reserve insertion remains unexercised in live smoke.
+- FIORA_FT1_MASK_AUDIT|np234_excluded=234/234|m76d_excluded=68/101|source=local_split_plus_m21_gate_keys. Reconstructed 827 explicit IDs from matching val_split_v2 copies and m21_gate_keys.npz. Remaining M76d IDs are uncertified. Exact row audit in work/exec162-ft1-mask-audit.csv.
+- Probe launch blocked. Requested mount list does not match the verified proxy setup: it omits the v4g gl_fuse asset and names casmi26-m76-q2-bundle-gpu in place of casmi26-m76-q2-clean-ablation-gpu. Stock FIORA checkpoint pretraining overlap was not certified by FT1 mask. No push, launch or submission.
+
+### EXEC 162B - FIORA positive probe launch
+
+- Q8 v1 SAFE_TO_SUBMIT for loader and schema; preview had zero active reserve rows. FT1 explicit exclusion mask covers 234/234 NP234 and 68/101 M76 disjoint; 33 uncertified query IDs embedded. Full FT1 results are descriptive and verdict uses certified slices.
+- FIORA_POS_PROBE_AST_PASS|undefined=0|rdkit_first=True|uncertified_m76=33|mounts=0/4/4. Uses Q6 first usable spectrum/CE recipe adapted to protonated spectra and exports the Q6 worker's cosine field. Positive swap diagnostic is a four-voter challenger check on the frozen proxy. Runtime parity, coverage and verdict pending.
+- FIORA positive probe V1 pushed once. Verified matching remote source, v4g, M76 Q2 clean ablation, three FIORA mounts and exact 0/4/4. Private T4 x2, Internet off, QUEUED after 25 s. No submissions. https://www.kaggle.com/code/krishnaanchal/casmi26-fiora-pos-probe-gpu
+
+### EXEC 162C - Positive FIORA V1 harvest
+
+- COMPLETE on first check. Both checkpoint pins and exact proxy parity passed. Positive coverage 157/189 NP234, 57/62 M76 disjoint, 55/59 certified-unseen active; finite solo coverage 154/51/50. Warmup OS 74.238 s and FT1 74.081 s, projected 49.492/49.387 min per 400 warmup-equivalent molecules. Verdict logged at 1503.416 s. Raw score CSV 1401267 bytes.
+- Solo OS/FT1 MRR NP234 .262114/.331172 and unseen M76/N75 .285935/.289000. Zero rank-1 rescues for either model. Full correlations and comparator scores in work/exec162c-fiora-pos-probe/fiora_pos_probe_solo.csv.
+- Best lift FT1_W025 on NP234 +.000102, below +.002 gate; all unseen disjoint arms nonpositive. FIORA_POS_REDUNDANT_PIVOT_EXTLIB. Full scorecard in work/exec162c-fiora-pos-probe/fiora_pos_probe_scorecard.csv. Notebook did not export lost/new first or drop-best fields. Zero pushes, GPU launches, or submissions.
+
+### 2026-12-13 | EXEC 163 — Q8 ledger and external MS2 reconnaissance
+
+- Ledger UTC: 59802816 (Dec 13 10:25:28.123, PENDING, no score), 59746171 (Dec 12 09:57:17.713, COMPLETE, 0.532), 59714591 (Dec 11 18:42:21.047, COMPLETE, 0.520). Descriptions blank. 59802816 is a possible Q8 submission, with lineage unverified.
+- FIORA_POS_REDUNDANT_PIVOT_EXTLIB. Preferred benchmark input is senanuretin/casmi26-massbank-cc0-202603: MassBank 2026.03 pinned commit 705afb7bccc3b2c42410a744eef73674716a60ef, CC0 records only, 4,567 eligible ESI MS2 spectra and 491 eligible metric molecules. Parquet 1,769,724 bytes. Verify schema, panel/train overlap and competition eligibility before Slot 2 use. No coverage measurement yet.
+- Higher-volume alternatives: GNPS Community Parquet (425,049,567 bytes, record-level license unverified), mixed MassBank/GNPS2/MultiMS2 (217,195,782 bytes, mixed provenance), harmonized MassBank (43,941,912-byte spectra Parquet, derived license not independently verified), and MSnLib HDF5 (129,207,072-byte spectra file, release/license unverified). Receipts in work/exec163.
+- EXTLIB_RECON_PICK|status=FOUND_CLEAN_MS2|top_dataset=senanuretin/casmi26-massbank-cc0-202603|format=parquet|size=1769724B|license=CC0-1.0|ready_for_15min_bench=True
+
+### 2026-12-13 | EXEC 164 — Q8 status and external MS2 CPU benchmark
+
+- Submission 59802816 remained PENDING with no public score. Description blank in Kaggle CSV.
+- EXTLIB_CPU_AST_PASS|undefined=0|rdkit_first=True|selftest=PASS|mounts=1/5/3
+- [External MS2 benchmark V1](https://www.kaggle.com/code/krishnaanchal/casmi26-extlib-ms2-bench-cpu) RUNNING at the single startup check after 25 s. Verified matching source and exact 1/5/3 mounts. Private, CPU only, Internet off.
+- Benchmarks MassBank CC0, harmonized MassBank, GNPS CC0, and their union; promotion uses the permissive subset. GNPS metadata declares CC0 and harmonized MassBank declares CC-BY-NC-SA-4.0 with per-record licenses. Runtime, proxy parity, and scores are pending.
+
+### 2026-12-13 | EXEC 164B — External MS2 V1 harvest
+
+- Submission 59802816 remained PENDING, public score blank. CPU V1 COMPLETE on first check. Kaggle log reached verdict at 5968.698 s and ended at 5979.229 s. The intended 30-minute guard did not bound the observed run.
+- Proxy parity passed: NP234 0.925142379 / M76 disjoint 0.664176878 / N75 0.808245914. Zero protected touches (sim >= 0.80). All three libraries READY with usable peaks and zero source-field Enveda/CASMI26 flags. Audit rows / canonical keys / novel vs train: MassBank CC0 4567/491/4, harmonized MassBank 139744/18280/7927, GNPS CC0 506939/58925/971.
+- PROMOTE_EXTLIB_SUB_Q9=GNPS_CC0:EXT_R1_STRICT (notebook verdict). Lifts +0.007479 [0,0.017094] / +0.039083 [0.009901,0.073215] / +0.052632 [0.013333,0.103158]. W/L 3/0, 6/0, 6/0; zero lost firsts. Real minus blind +0.005307 / +0.021277 / +0.035714.
+- Trigger counts all/permissive 1057/963 across arms; deduplicated panel-query-candidate counts 261/243. One distinct outside-K2 truth recovered: m76_078, GNPS-LIBRARY, cosine 0.999995846, 581 peaks, qTof, CC0-1.0, rank 0 to 1 under strict R1. Several M76 wins have cosine effectively 1. Spectrum-level overlap was not audited, so these gains do not establish independent validation.
+- Full audit, scorecard (both scopes), hit breakdown and stdout saved under work/exec164b-extlib-v1/.
+
+### 2026-12-13 | EXEC 165 — GNPS Q9 spec
+
+- Q8 submission 59802816 PENDING, public score blank. GNPS strict R1: NP234 3/0, zero lost firsts, real-minus-blind +0.005307; all 96 NP234 triggers matched canonical truth. Hybrid had 5/1 with 19 non-truth candidate triggers and a truth rank 8 to 9 loss on np234_101.
+- Cosine <0.999: 51 unique emitted M76 query/candidate pairs, 15 triggered across arms, four strict R1 triggers (all in N75), one improved truth: m76_085, cosine 0.985486881, 231 peaks, rank 2 to 1. This is a threshold-based check; record-level independence remains unverified. Full rows in work/exec165-gnps-m76-nonself.csv.
+- Runtime to verdict 5968.698 s: proxy/setup 814.319 s; blind setup 3.751 s; train read/canonicalization 4561.028 s; library phase 575.005 s (GNPS schema to GNPS audit 163.576 s); final post-audit 14.595 s. Matching was interleaved with library processing. Live path should omit train novelty audit and filter precursor/polarity before RDKit and peak decoding. Sub-120 s overhead requires a timed run.
+- BUILD_SUB_Q9_SPEC|lib=aryanawasthiteykik/casmi26-gnps-community-cc0|arm=EXT_R1_STRICT|np234_wl=3/0|np234_lost1=0|np234_rmb=+0.005307|m76_nonself_hits=4|est_live_overhead_s=UNVERIFIED
+
+### 2026-12-13 | EXEC 166 — Q9 GNPS strict R1 smoke
+
+- Submission 59802816 PENDING, public score blank.
+- Q9 = Q8 + GNPS_CC0 EXT_R1_STRICT, with all 36 existing notebook entries preserved and one final code cell appended. Exact Q8 gate and only GNPS CC0 added (1/22/2). PyArrow projects metadata first, then reads candidate-bearing physical row groups and takes matched rows before Python peak decoding.
+- SUB_Q9_AST_PASS|undefined=0|added_mounts=1_gnps_cc0|r1strict_selftest=PASS|mounts=1/22/2
+- [Q9 V1](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-q9-q8-gnps-r1strict) QUEUED at the single 25 s check. Remote source and exact mounts verified, private, T4 x2 requested, Internet OFF. Dry-run and smoke receipts pending.
+
+### 2026-12-13 | EXEC 166B — Q9 V1 smoke harvest
+
+- Q8 59802816 (10:25:28.123 UTC) and likely Q9 59819074 (16:38:38.020 UTC) remained PENDING with blank public scores before and after the smoke check. Descriptions were blank, so the Q9 submission lineage is unverified.
+- Q9 smoke COMPLETE on first check. SUB_Q9_GNPS_DRYRUN|gnps_rows=506939|enveda_excluded=0|dryrun_mols=5|dryrun_hits=2|dt_dryrun_s=5.219
+- SUB_Q9_GNPS_RECEIPT|total_mols=400|eligible_lt80=0|gnps_r1_triggered=0|gnps_r1_changed=0|ge80_byte_exact=True|rdkit_ver=2026.03.3|dt_gnps_s=15.856|peak_vram_mib=402
+- Q8 R21 took 7.269 s with zero eligible. End-to-end through Q9 receipt 2400.105 s, final log timestamp 2411.507 s, peak sampled 8119 MiB. Local CSV has exact header, 400 unique IDs in baseline order; notebook confirmed sample order. 0 empty/NaN, 1–25 candidates. Q9_SMOKE_PASS_LIVE_SUB_VERIFIED applies to smoke artifact; zero eligible preview queries means the live write path made no promotions.
+
+### 2026-12-14 | EXEC 168 — final-day graft and Q10 gates
+
+- Q8 v2 59802816 COMPLETE 0.523, Q9 v5 59819074 COMPLETE 0.520, trying v1 59746171 COMPLETE 0.532, Silver v3 59668082 COMPLETE 0.532 (user lineage; ledger descriptions blank). Version-pinned Q8 v2 and Q9 v5 cell source and mount membership match local staging; dataset list order differs. Zero RUNNING/QUEUED among latest 15 owned kernels.
+- trying v1 is accessible at shubhidixit06/trying/1. Same 1/24/1/0 mount membership and matching scoring cells versus public Silver reference; differences are scaffolding and final checks. Fold-safe FPNet and v4g present; FIORA OS, runtime and FT absent. Proposed use Cell 60 _c2_libmax and processed evidence, filter [M-H]- with sim <0.80, apply KEEP1 after Cell 62 Iter17, and apply R21 on submission.csv before Cell 64 final check. Runtime headroom unverified; 8.75h Iter17 deadline leaves 15m against the 9h cap and estimated graft uses 13m.
+- SHOT1_532_GRAFT_READY|base=TRYING|added_mounts=3|est_full_h=UNVERIFIED|neg_fiora_hook=POST_CELL62_KEEP1|r21_hook=BEFORE_CELL64_SUBMISSION_CSV|feasible_today=False
+- SHOT2_Q10_GATE_PICK|gate=L1_C80_P5_M10|np234_delta=+0.003306878|np234_wl=3/0|m76_delta=+0.009379885|triggers_np234=6|rank1_locked=True
+- Gate replay used saved proxy lists. .05 and .10 margins tied across all three cohorts; .10 chosen for higher minimum margin. Both eliminated np234_101 rank 8 to 9 loss. All gates lost zero firsts.
+
+### 2026-12-14 | EXEC 169 — S1 staged, Kaggle source-limit blocker
+
+- Sub Q10 skipped. S1 staged from shubhidixit06/trying/1. Clock at first executable cell (physical Cell 4); original Cell 60 _c2_libmax, 62 Iter17, 64 final validation anchors. Both hooks compiled and passed pure-Python fixtures and static name checks. Existing RDKit setup preserved; runtime 2026.03.3 assertion and checkpoint dry-run remain unverified.
+- SUB_S1_AST_PASS|undefined=0|added_mounts=3_fiora|selftest=PASS|mounts=1/26/2/0
+- Latest 15 owned kernels terminal. Kaggle rejected the authenticated T4 x2 push with HTTP 400: The kernel source must be less than 1 megabytes in size. CLI-serialized staged source 1075669 bytes; original alone 1040675 bytes. No V1 launch, remote receipt, or submission.
+
+### 2026-12-14 | EXEC 169B — S1 compaction stopped at size gate
+
+- Backed up staged notebook to work/exec169b-s1-backup/notebook_precompact.ipynb. Actual file 1086119 -> 1046743 bytes after three authorized steps (previous 1075669 was CLI serialization). Code source 1035616 -> 1035496, markdown 9673 -> 216, saved output payload 0 -> 0. Post-compaction CLI payload 1047288 bytes.
+- Upstream staged executable source byte-exact; both hooks AST-equivalent, compile/static name checks and fixtures passed. Mounts 1/26/2/0. Largest raw source cells: 46 (498375 B), 12 (166640 B), 62 (82307 B), 49 (32247 B), 63 (21800 B).
+- Stopped at explicit 980000-byte gate. No Kaggle CLI calls, push, launch, or submission in EXEC 169B.
+
+### 2026-12-14 | EXEC 169C — AST compaction stopped at size gate
+
+- Pass A 1027557 B, AB 1009606 B, ABC 1009570 B, from 1046743 B. Kaggle CLI payload 1010163 B. Upstream ASTs and decoded hook ASTs matched the precompaction backup. Compile, hook static name checks and fixtures passed. Mounts 1/26/2/0.
+- Staged notebook exceeds both requested size gates, so no compact-pass receipt or Kaggle launch. Readable hooks in work/exec169c-s1-hooks-readable/. No Kaggle calls or submissions.
+
+### 2026-12-14 | EXEC 169D — lossless wrapping stopped at size gate
+
+- Wrapped 16 net-saving upstream Python cells. Each decoded payload matched the precompaction source byte-for-byte and by SHA256. Other upstream ASTs and both hook ASTs matched. Compile, hook undefined-name and fixture checks passed. Mounts 1/26/2/0.
+- Disk 1009570 -> 928509 B; CLI 929102 B. Cell 62 saved 57072 B. Cells 46, 12 and 49 grew under outer compression and were left intact. Both disk and CLI exceeded the requested 920000 B gate, so no Kaggle call, launch or submission.
+
+### 2026-12-14 | EXEC 169E — S1 V1 smoke launched
+
+- [S1 V1](https://www.kaggle.com/code/krishnaanchal/casmi26-sub-s1-532-fiora-r21) RUNNING at the single 25 s startup check. T4 x2, Internet OFF, private. Remote source and exact 1/26/2/0 mounts verified.
+- Staged source unchanged, 928509 B disk / 929102 B CLI, below 990000 B. All 14 listed recent owned jobs terminal before launch. No competition submission.

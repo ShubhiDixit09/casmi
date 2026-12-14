@@ -1,0 +1,3 @@
+SUBQ1_PREFLIGHT_PASS|bundles=5|checkpoints=7|ICEBERG=PASS|GLACIER=PASS|FIORA=PASS|secs=15.73
+SUBQ7_UNLOCKED_SELFTEST_PASS|msagg_shield=0.80|swap70=True|unan8090=True|voters=V10,V9,CrossPhys,V11,ICE,GL|tau=0.30|lock90=True
+Q3_MSAGG|shield=0.8|alpha=2.0|spec_form=0.3|rank1_flips=0
